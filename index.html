@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作業研究期末複習</title>
-<meta name="claude:search" content="An interactive final exam review site for two courses, Operations Research and Marketing, covering market segmentation, targeting, positioning, product and service management, plus inventory models, waiting line models, simulation with Excel, decision analysis and time series forecasting. Readers study key concepts and formulas in Traditional Chinese with English textbook terms, try live calculators, and answer English multiple-choice practice questions with instant feedback. Looks like a clean study guide with a mock exam and a wrong-answer notebook.">
+<meta name="claude:search" content="An interactive final exam review site for three courses, Operations Research, Marketing, and Organizational Behavior (attitudes, emotions, personality, perception, motivation, groups, communication, leadership, conflict, culture, change and stress), covering market segmentation, targeting, positioning, product and service management, plus inventory models, waiting line models, simulation with Excel, decision analysis and time series forecasting. Readers study key concepts and formulas in Traditional Chinese with English textbook terms, try live calculators, and answer English multiple-choice practice questions with instant feedback. Looks like a clean study guide with a mock exam and a wrong-answer notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -115,7 +115,7 @@ footer{color:var(--mut);font-size:14px}
 <body>
 <header class="band">
 <div class="wrap">
-<div class="course" role="tablist"><a href="#home" id="cOR">作業研究</a><a href="#mk" id="cMK">行銷學</a></div>
+<div class="course" role="tablist"><a href="#home" id="cOR">作業研究</a><a href="#mk" id="cMK">行銷學</a><a href="#ob" id="cOB">組織行為</a></div>
 <h1 id="htitle">作業研究期末複習</h1>
 <p class="sub" id="hsub"></p>
 </div>
@@ -126,6 +126,7 @@ footer{color:var(--mut);font-size:14px}
 <nav id="navMK" hidden><div class="scroll">
 <a href="#mk">總覽</a><a href="#mk-w7">W7 區隔與目標</a><a href="#mk-w11">W11 價值與定位</a><a href="#mk-w13">W13 產品</a><a href="#mk-w14">W14 服務</a><a href="#mk-quiz">練習題</a>
 </div></nav>
+<nav id="navOB" hidden><div class="scroll"><a href="#ob">總覽</a><a href="#ob-1">Ch1 什麼是OB</a><a href="#ob-2">Ch2 多元</a><a href="#ob-3">Ch3 態度與滿意度</a><a href="#ob-4">Ch4 情緒與心情</a><a href="#ob-5">Ch5 人格與價值觀</a><a href="#ob-6">Ch6 知覺與決策</a><a href="#ob-7">Ch7 動機</a><a href="#ob-9">Ch9 群體行為</a><a href="#ob-11">Ch11 溝通</a><a href="#ob-12">Ch12 領導</a><a href="#ob-14">Ch14 衝突與談判</a><a href="#ob-16">Ch16 組織文化</a><a href="#ob-17">Ch17 變革與壓力</a><a href="#ob-quiz">練習題</a></div></nav>
 
 <main>
 <!-- HOME -->
@@ -1359,8 +1360,1123 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <div id="mkqbox"></div>
 </div></section>
 
+<!-- OB HOME -->
+<section data-view="ob" class="band"><div class="wrap">
+<h2>組織行為：13 章重點地圖</h2>
+<p>課本是 Robbins &amp; Judge《Essentials of Organizational Behavior》。範圍依你上傳的投影片：Ch1、2、3、4、5、6、7、9、11、12、14、16、17（沒有 Ch8、10、13、15）。考試日期與正式範圍請以老師公告為準。</p>
+<div class="must">
+<div class="mcard"><h3>OB 模型三層次</h3><p style="font-size:16px;color:var(--ink)"><b>Individual</b> → <b>Group</b> → <b>Organizational</b></p><p>Inputs → Processes → Outcomes，三個層次都有。</p></div>
+<div class="mcard"><h3>Big Five 人格</h3><p style="font-size:16px;color:var(--ink)">Openness、Conscientiousness、Extraversion、Agreeableness、Emotional stability</p><p>口訣：<b>OCEAN</b>（N = neuroticism，反過來就是 emotional stability）</p></div>
+<div class="mcard"><h3>對不滿的 4 種反應</h3><p style="font-size:16px;color:var(--ink)">Exit、Voice、Loyalty、Neglect</p><p>口訣：<b>EVLN</b>。主動/被動 × 建設/破壞</p></div>
+<div class="mcard"><h3>歸因三線索</h3><p style="font-size:16px;color:var(--ink)">Distinctiveness、Consensus、Consistency</p><p>決定是 internal 還是 external 歸因</p></div>
+</div>
+<h2 style="margin-top:28px">各章進度</h2>
+<p class="note">進度依你在組織行為練習題答對的題數計算，和其他兩科分開記。</p>
+<div class="chaps" id="obchaps"></div>
+<div class="box red" style="margin-top:22px">
+<h3>組織行為選擇題的出題習慣</h3>
+<ul>
+<li>最常考<strong>定義辨認</strong>：給一段描述，問是哪個英文術語（例如 escalation of commitment、groupthink、surface acting）。</li>
+<li>第二常考<strong>情境分類</strong>：給一個職場小故事，問屬於哪一種（例如 EVLN 的哪一種、哪一種 justice、哪一種 conflict-handling intention）。</li>
+<li>第三是<strong>研究結論</strong>：例如「工作滿意度和績效的相關」、「Big Five 中哪一個最能預測績效」（conscientiousness）。</li>
+<li>每章最後都有「易混淆對照」和「考試陷阱」，考前優先看這兩塊。</li>
+</ul>
+</div>
+</div></section>
+
+<!-- CH1 -->
+<section data-view="ob-1" class="band"><div class="wrap">
+<h2>Ch1 What Is Organizational Behavior?</h2>
+<p><b>Organizational behavior (OB)</b>：研究 individuals、groups、structure 對組織內行為的影響，目的是把這些知識應用在讓組織更有效（effectiveness）。重點在「人」的技能，也就是 interpersonal skills（people skills）。</p>
+<div class="grid2">
+<div>
+<h3>管理者在做什麼</h3>
+<ul>
+<li><b>Manager</b>：透過他人把事情完成的人，負責決策、分配資源、指揮他人活動以達成目標。</li>
+<li><b>Organization</b>：有意識協調的社會單位，由兩人以上組成，持續運作以達成共同目標。</li>
+<li>Luthans 研究：<b>effective</b> 管理者（績效好）花最多時間在 <b>communication</b>；<b>successful</b> 管理者（升遷快）花最多時間在 <b>networking</b>（社交、政治）。</li>
+</ul>
+</div>
+<div>
+<h3>Systematic study vs. intuition</h3>
+<ul>
+<li><b>Intuition</b>（直覺）：本能的感覺，不一定有研究支持。</li>
+<li><b>Systematic study</b>：看關係、找因果、根據科學證據下結論。</li>
+<li><b>Evidence-based management (EBM)</b>：用最好的科學證據做管理決策。</li>
+<li><b>Big data</b> 與 AI：大量資料幫助預測行為，但要注意隱私與過度依賴。</li>
+</ul>
+</div>
+</div>
+<h3>貢獻 OB 的行為科學學科</h3>
+<div class="stack"><table>
+<tr><th>學科</th><th>主要貢獻</th><th>分析層次</th></tr>
+<tr><td><b>Psychology</b></td><td>學習、動機、人格、情緒、知覺、訓練、領導效能、工作滿意度、決策、績效評估、甄選、壓力</td><td>Individual</td></tr>
+<tr><td><b>Social psychology</b></td><td>行為改變、態度改變、溝通、群體歷程、群體決策</td><td>Group</td></tr>
+<tr><td><b>Sociology</b></td><td>群體動態、團隊、溝通、權力、衝突、組織文化、組織結構與理論</td><td>Group / Organization</td></tr>
+<tr><td><b>Anthropology</b></td><td>比較價值觀、比較態度、跨文化分析、組織文化與環境</td><td>Group / Organization</td></tr>
+</table></div>
+<p class="note">Social psychology 是 psychology 與 sociology 的混合，專門看「人如何影響彼此」。</p>
+<h3>Few absolutes in OB：Contingency variables</h3>
+<p>OB 幾乎沒有放諸四海皆準的法則。結論通常是「看情況（it depends）」：<b>contingency variables</b> 是會調節兩個變數關係的情境因素。</p>
+<h3>OB 面臨的挑戰與機會</h3>
+<div class="grid2">
+<div><ul>
+<li><b>Economic pressures</b>：景氣差時更需要好的管理。</li>
+<li><b>Continuing globalization</b>：外派、跨文化合作、在低成本國家營運。</li>
+<li><b>Workforce demographics</b>：年齡、性別、族群組成改變。</li>
+<li><b>Workforce diversity</b>：組織內人員的異質性。</li>
+<li><b>Social media</b>：員工在網路上的言行、公司政策。</li>
+<li><b>Employee well-being at work</b>：工作與生活界線模糊。</li>
+</ul></div>
+<div><ul>
+<li><b>Positive work environment</b>：<b>Positive organizational scholarship（POS）</b>研究組織如何發展人的優勢、韌性、潛能。</li>
+<li><b>Ethical behavior</b>：<b>ethical dilemmas</b> 是需要分辨對錯的情境。</li>
+<li><b>Customer service</b>、<b>people skills</b>、<b>networked organizations</b>。</li>
+<li><b>Employment options</b>：類別（full-time、part-time、contingent、entrepreneur…）、地點（anchored、virtual、expatriate、<b>flexpatriate</b>）、條件、薪酬（salary、hourly、overtime…）。</li>
+</ul></div>
+</div>
+<h3>OB 模型：Inputs → Processes → Outcomes</h3>
+<div class="stack"><table>
+<tr><th>層次</th><th>Inputs</th><th>Processes</th><th>Outcomes</th></tr>
+<tr><td>Individual</td><td>Diversity、personality、values</td><td>Emotions &amp; moods、motivation、perception、decision making</td><td>Attitudes &amp; stress、task performance、<b>citizenship behavior</b>、<b>withdrawal behavior</b></td></tr>
+<tr><td>Group</td><td>Group structure、roles、team responsibilities</td><td>Communication、leadership、power &amp; politics、conflict &amp; negotiation</td><td>Group cohesion、group functioning</td></tr>
+<tr><td>Organizational</td><td>Structure、culture</td><td>Change practices</td><td>Productivity、<b>survival</b></td></tr>
+</table></div>
+<h3>主要 outcomes 的定義</h3>
+<ul>
+<li><b>Task performance</b>：完成核心工作職責的效能與效率。</li>
+<li><b>Organizational citizenship behavior (OCB)</b>：非正式職責要求、但有助於組織心理社會環境的自主行為（discretionary behavior），例如主動幫同事。</li>
+<li><b>Withdrawal behavior</b>：員工讓自己與組織保持距離的行為，例如遲到、缺勤、離職。</li>
+<li><b>Group cohesion</b>：成員彼此支持、認同的程度。</li>
+<li><b>Productivity</b>：同時有 <b>effectiveness</b>（達成目標）和 <b>efficiency</b>（以低成本達成）。</li>
+<li><b>Survival</b>：組織能長期存續、成長的證據。</li>
+</ul>
+<h3>Employability skills（OB 能培養的跨科系能力）</h3>
+<p>Critical thinking、Communication、Collaboration、Knowledge application and analysis、Social responsibility。</p>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Effective manager ≠ successful manager：effective 重 communication；successful 重 networking。</li>
+<li>Effectiveness = 達成目標；efficiency = 投入產出比。生產力要兩者都有。</li>
+<li>Withdrawal behavior 是 individual-level outcome；survival 和 productivity 是 organizational-level outcome。</li>
+<li>Contingency variable 就是「it depends」的那個情境因素，不是 dependent variable。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="1">做 Ch1 練習題 →</a></p>
+</div></section>
+
+<!-- CH2 -->
+<section data-view="ob-2" class="band"><div class="wrap">
+<h2>Ch2 Diversity in Organizations</h2>
+<h3>兩個層次的多元</h3>
+<div class="stack"><table>
+<tr><th>概念</th><th>定義</th><th>例子</th></tr>
+<tr><td><b>Surface-level diversity</b></td><td>容易看到的特徵差異，不一定反映人的想法或感受，但可能觸發刻板印象</td><td>年齡、性別、種族、族群、身障</td></tr>
+<tr><td><b>Deep-level diversity</b></td><td>價值觀、人格、工作偏好的差異；相處越久越重要</td><td>價值觀、人格、工作習慣</td></tr>
+</table></div>
+<p class="note">研究發現：認識越久，surface-level 差異的影響越小，deep-level 相似性越重要。</p>
+<h3>Discrimination 與 stereotyping</h3>
+<ul>
+<li><b>Discrimination</b>：注意到差異本身不是問題；<b>unfair discrimination</b> 是根據刻板印象評斷人，而不是看個人特質。</li>
+<li><b>Stereotyping</b>：用對方所屬群體的看法來評斷一個人。</li>
+<li><b>Stereotype threat</b>：擔心自己被用負面刻板印象評價，結果表現真的變差。</li>
+<li>職場歧視形式：<b>discriminatory policies or practices</b>、<b>sexual harassment</b>、<b>intimidation</b>、<b>mockery and insults</b>、<b>exclusion</b>、<b>incivility</b>（不尊重的對待，例如打斷、無視）。</li>
+</ul>
+<h3>Biographical characteristics（從人事資料就看得到）</h3>
+<div class="stack"><table>
+<tr><th>特徵</th><th>研究結論</th></tr>
+<tr><td><b>Age</b></td><td>年齡和工作績效幾乎無關；年長員工在 OCB、安全行為上表現更好，缺勤少；年齡與離職率負相關</td></tr>
+<tr><td><b>Sex</b></td><td>男女在問題解決、分析、動機、學習等工作能力上沒有一致差異；但女性仍面對薪資與升遷不平等</td></tr>
+<tr><td><b>Race &amp; ethnicity</b></td><td>員工在評估時對同族群者評分較高（similar-to-me 偏誤）；需要注意招募與評估中的偏見</td></tr>
+<tr><td><b>Disabilities</b></td><td>包含 <b>hidden disabilities</b>（看不見的感官、慢性病、心理障礙）；需要合理調整（accommodation）</td></tr>
+</table></div>
+<h3>其他差異特徵</h3>
+<p>Religion、sexual orientation &amp; gender identity、<b>cultural identity</b>（與某個文化連結的自我認同）、tenure（年資：年資與績效正相關，與缺勤、離職負相關）。</p>
+<h3>Ability（能力）</h3>
+<p><b>Ability</b>：一個人能執行某工作中各項任務的能力（capacity）。分成兩類：</p>
+<div class="grid2">
+<div>
+<h3>Intellectual abilities</h3>
+<p>思考、推理、解決問題的心智能力。整體因素稱為 <b>general mental ability (GMA)</b>。</p>
+<p>七個構面：number aptitude、verbal comprehension、perceptual speed、<b>inductive reasoning</b>（找出問題的邏輯順序後解決）、<b>deductive reasoning</b>（用邏輯評估論點）、spatial visualization、memory。</p>
+<p class="note">Intellectual ability 是所有工作績效最好的預測因子之一，越複雜的工作越重要。</p>
+</div>
+<div>
+<h3>Physical abilities</h3>
+<p>做需要耐力、靈巧、力量等任務的能力。</p>
+<p>九項：Strength factors（dynamic、trunk、static、explosive strength）、Flexibility factors（extent、dynamic flexibility）、Other factors（body coordination、balance、stamina）。</p>
+</div>
+</div>
+<h3>管理多元：Diversity management</h3>
+<ul>
+<li><b>Diversity management</b>：讓每個人更意識到並敏感於他人需求與差異的過程。</li>
+<li>Attracting &amp; selecting：針對代表性不足的族群招募；結構化面試減少偏見。</li>
+<li>Diversity in groups：多元團隊在需要多元觀點的任務上較好，但若 <b>faultlines</b>（依人口特徵把群體切成次群體的分界線）明顯，會傷害合作。</li>
+<li>Diversity programs：最好是長期、全面的承諾，而不是一次性訓練。</li>
+</ul>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>年齡越大≠績效越差；研究顯示兩者幾乎無關。</li>
+<li>Inductive reasoning（由問題找邏輯順序）vs. deductive reasoning（用邏輯評估論證）。</li>
+<li>Faultline 是「依特徵自然分裂成小群」，不是 surface vs. deep diversity。</li>
+<li>Stereotype threat 是「被刻板印象的人」自己擔心，不是評價者的偏見。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="2">做 Ch2 練習題 →</a></p>
+</div></section>
+
+<!-- CH3 -->
+<section data-view="ob-3" class="band"><div class="wrap">
+<h2>Ch3 Attitudes and Job Satisfaction</h2>
+<p><b>Attitudes</b>：對事物、人或事件的評價性陳述（favorable 或 unfavorable）。</p>
+<h3>態度的三成分</h3>
+<div class="stack"><table>
+<tr><th>成分</th><th>意思</th><th>例子</th></tr>
+<tr><td><b>Cognitive component</b></td><td>意見或信念</td><td>「我主管升了一個比我不夠格的人，他不公平。」</td></tr>
+<tr><td><b>Affective component</b></td><td>情緒或感受</td><td>「我討厭我主管！」</td></tr>
+<tr><td><b>Behavioral component</b></td><td>以某種方式對待某人／事的意圖</td><td>「我要去找別的工作。」</td></tr>
+</table></div>
+<h3>Attitudes 與 behavior</h3>
+<ul>
+<li>一般來說態度能預測行為。關係更強的條件：態度重要、與行為對應（specific）、容易想起（accessible）、社會壓力小、有親身經驗。</li>
+<li><b>Cognitive dissonance</b>（Festinger）：態度之間或態度與行為之間的不一致。人會想減少不一致：改態度、改行為、或找理由合理化。</li>
+<li>減少失調的動機取決於：元素的<b>重要性</b>、自己對元素的<b>影響力</b>、以及<b>報酬</b>。</li>
+</ul>
+<h3>主要的工作態度</h3>
+<div class="stack"><table>
+<tr><th>態度</th><th>定義</th></tr>
+<tr><td><b>Job satisfaction</b></td><td>對工作的正面感受，來自對工作特性的評估</td></tr>
+<tr><td><b>Job involvement</b></td><td>認同工作、積極參與、認為工作績效對自我價值很重要的程度</td></tr>
+<tr><td><b>Psychological empowerment</b></td><td>相信自己能影響工作環境、能力、工作意義與自主性</td></tr>
+<tr><td><b>Organizational commitment</b></td><td>認同某組織及其目標，並希望留在組織的程度</td></tr>
+<tr><td><b>Perceived organizational support (POS)</b></td><td>員工相信組織重視他的貢獻、關心他的福祉的程度</td></tr>
+<tr><td><b>Employee engagement</b></td><td>員工對工作的投入、滿意與熱情</td></tr>
+</table></div>
+<h3>測量 job satisfaction 的兩種方法</h3>
+<div class="grid2">
+<div class="box"><h3>Single global rating</h3><p>只問一題：「整體來說，你對工作有多滿意？」1 到 5 分。簡單、省時。</p></div>
+<div class="box"><h3>Summation of job facets</h3><p>分別評估 work itself、pay、promotion、supervision、coworkers 等面向後加總。能看出哪裡有問題。</p></div>
+</div>
+<p class="note">兩種方法效果差不多；各面向中，人們通常對 work itself 最滿意，對 pay 和 promotion 最不滿意。</p>
+<h3>Job satisfaction 的成因</h3>
+<ul>
+<li><b>Job conditions</b>：工作本身（有趣、有挑戰、自主）最重要；社交互動與主管支持也有影響。</li>
+<li><b>Personality</b>：<b>core self-evaluation (CSE)</b> 高的人（相信自己有價值、有能力）較滿意。</li>
+<li><b>Pay</b>：薪水在達到舒適生活水準後，與滿意度的關係就變弱。</li>
+<li><b>Corporate social responsibility (CSR)</b>：組織自願對社會與環境負責的行動，讓員工覺得工作有意義。</li>
+</ul>
+<h3>Job satisfaction 的結果</h3>
+<ul>
+<li><b>Job performance</b>：滿意的員工績效較好；組織層級的滿意度也和組織績效有關。</li>
+<li><b>Organizational citizenship behavior (OCB)</b>：滿意的員工較會做 OCB，原因與公平感有關。</li>
+<li><b>Customer satisfaction</b>：第一線員工的滿意度提升顧客滿意與忠誠。</li>
+<li><b>Life satisfaction</b>：工作滿意與生活滿意互相影響。</li>
+</ul>
+<h3>不滿時的反應：EVLN 架構</h3>
+<div class="stack"><table>
+<tr><th></th><th>Constructive（建設）</th><th>Destructive（破壞）</th></tr>
+<tr><td><b>Active（主動）</b></td><td><b>Voice</b>：主動、建設性地改善狀況（提出建議、找主管談、參加工會）</td><td><b>Exit</b>：離開組織（找新工作、辭職）</td></tr>
+<tr><td><b>Passive（被動）</b></td><td><b>Loyalty</b>：被動但樂觀地等待改善（對外替公司說話、相信管理層）</td><td><b>Neglect</b>：被動地讓狀況惡化（長期缺勤、遲到、減少努力、錯誤增加）</td></tr>
+</table></div>
+<ul>
+<li><b>Counterproductive work behavior (CWB)</b>：主動破壞組織的行為，例如偷竊、攻擊同事、遲到；不滿是重要預測因子。</li>
+<li>Exit 和 neglect 與生產力、缺勤、離職等績效變數有關。</li>
+</ul>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>EVLN 象限：Voice = active + constructive；Loyalty = passive + constructive；Exit = active + destructive；Neglect = passive + destructive。</li>
+<li>Cognitive dissonance 是「態度跟著行為改變」的例子，代表行為也能影響態度。</li>
+<li>Pay 對滿意度的影響在收入足夠後會變小（不是越多越滿意）。</li>
+<li>POS 是員工覺得「組織在乎我」；organizational commitment 是員工「認同並想留下」。方向相反，別搞混。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="3">做 Ch3 練習題 →</a></p>
+</div></section>
+
+<!-- CH4 -->
+<section data-view="ob-4" class="band"><div class="wrap">
+<h2>Ch4 Emotions and Moods</h2>
+<div class="stack"><table>
+<tr><th>名詞</th><th>定義</th></tr>
+<tr><td><b>Affect</b></td><td>泛指人經歷的各種感受，包含 emotions 和 moods</td></tr>
+<tr><td><b>Emotions</b></td><td>對某人或某事的<b>強烈</b>感受；有明確對象、短暫、常伴隨明顯臉部表情、偏向行動</td></tr>
+<tr><td><b>Moods</b></td><td>比 emotions <b>較不強烈</b>、通常<b>沒有特定起因</b>、持續較久、偏向認知</td></tr>
+</table></div>
+<ul>
+<li>情緒可以導致心情：一個強烈事件過了之後，可能留下一整天的壞心情。</li>
+<li>Basic emotions：anger、fear、sadness、happiness、disgust、surprise。</li>
+<li><b>Moral emotions</b>：對道德情境的情緒反應，例如對不公平的憤怒、內疚、羞愧。</li>
+<li><b>Positive affect</b>（興奮、自信、愉悅）vs. <b>negative affect</b>（緊張、壓力、焦慮）。低 positive affect 不等於高 negative affect。</li>
+<li><b>Positivity offset</b>：沒什麼特別事情發生時，大多數人會處在輕微的正面心情。</li>
+</ul>
+<h3>情緒的功能</h3>
+<p>情緒和理性不是對立的：情緒幫助做決策、讓思考聚焦；缺乏情緒反應的人（腦傷者）反而無法做好決策。</p>
+<h3>情緒和心情的來源</h3>
+<div class="stack"><table>
+<tr><th>來源</th><th>重點</th></tr>
+<tr><td>Personality</td><td><b>Affect intensity</b>：人在情緒反應強度上的個別差異</td></tr>
+<tr><td>Time of day</td><td>正面情緒通常在中午前後最高，晚上下降</td></tr>
+<tr><td>Day of the week</td><td>週末心情較好；週一不一定最差</td></tr>
+<tr><td>Weather</td><td>天氣和心情幾乎無關。以為有關是 <b>illusory correlation</b>（錯覺相關）</td></tr>
+<tr><td>Stress</td><td>累積的壓力讓心情變差</td></tr>
+<tr><td>Sleep</td><td>睡眠品質差 → 疲勞、生氣、判斷力下降</td></tr>
+<tr><td>Exercise</td><td>運動能小幅提升正面心情</td></tr>
+<tr><td>Age / Sex</td><td>年長者負面情緒較少；女性情緒表達較強烈，但不代表較不理性</td></tr>
+</table></div>
+<h3>Emotional labor（情緒勞務）</h3>
+<p>員工在人際互動中表達組織期望的情緒（例如空服員要微笑）。</p>
+<ul>
+<li><b>Felt emotions</b>：真正感受到的情緒。</li>
+<li><b>Displayed emotions</b>：組織要求、在工作中被認為適當的情緒。</li>
+<li><b>Emotional dissonance</b>：felt 與 displayed 不一致，長期會導致 burnout。</li>
+<li><b>Surface acting</b>：隱藏內心感受、只改變外在表情（假笑）。壓力大、傷害較大。</li>
+<li><b>Deep acting</b>：試著真的改變內心感受去符合要求。負面效果較小。</li>
+</ul>
+<h3>Affective events theory (AET)</h3>
+<p>工作環境中的事件（work events）引發員工的情緒反應，進而影響態度與行為（績效、滿意度）。重點：</p>
+<ul>
+<li>一個情緒事件可以由很多小事件累積而成。</li>
+<li>人格與心情會調節對事件的反應強度。</li>
+<li>管理者不能忽略員工的情緒與造成情緒的事件，即使看起來很小。</li>
+</ul>
+<h3>Emotional intelligence (EI)</h3>
+<p>EI：察覺自己與他人情緒、理解情緒意義、並據此調節自己情緒的能力。<b>Cascading model</b> 三步：</p>
+<ol class="step">
+<li><b>Perceive</b> emotions in self and others（察覺）＝ 受 conscientiousness 影響</li>
+<li><b>Understand</b> the meaning of emotions（理解）＝ 受 cognitive ability 影響</li>
+<li><b>Regulate</b> emotions（調節）＝ 受 emotional stability 影響</li>
+</ol>
+<p class="note">EI 與需要大量社交互動的工作績效正相關。批評：概念模糊、測量困難、和人格／智力重疊。</p>
+<h3>Emotion regulation（情緒調節）</h3>
+<p>辨識並調整自己感受到的情緒。</p>
+<ul>
+<li><b>Emotional suppression</b>：壓抑初始情緒反應；短期有助於實際思考，一般效果較差，危機中有用。</li>
+<li><b>Cognitive reappraisal</b>：重新詮釋情境（例如被裁員 → 轉職的機會）；在無法控制壓力源時最有用。</li>
+<li><b>Social sharing</b>（venting）：向他人傾訴；能減少憤怒。</li>
+<li>其他：mindfulness、寫下感受、讓自己參與正面活動。</li>
+</ul>
+<h3>OB 應用</h3>
+<ul>
+<li>Selection（甄選考慮 EI）、Decision making（正面心情 → 決策較快；負面心情 → 分析較仔細）、Creativity（正面心情較有創意）、Motivation、Leadership（情緒感染）、Customer service（<b>emotional contagion</b>：被他人情緒「傳染」）、Work–life satisfaction、Deviant workplace behaviors（嫉妒 → 偏差行為）、Safety。</li>
+</ul>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Emotions = 強、短、有對象；moods = 弱、長、沒特定原因。</li>
+<li>天氣影響心情是 illusory correlation（研究不支持）。</li>
+<li>Surface acting 是「假裝」；deep acting 是「真的去感受」。Surface acting 對員工傷害較大。</li>
+<li>Emotional dissonance 是 felt ≠ displayed；cognitive dissonance 是態度 ≠ 行為（Ch3）。</li>
+<li>AET 的順序：work events → emotional reactions → attitudes &amp; behaviors。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="4">做 Ch4 練習題 →</a></p>
+</div></section>
+
+<!-- CH5 -->
+<section data-view="ob-5" class="band"><div class="wrap">
+<h2>Ch5 Personality and Individual Differences</h2>
+<h3>兩種「適配」</h3>
+<div class="grid2">
+<div class="box"><h3>Person–job fit</h3><p>人格與工作要求的配合。代表理論：Holland 的 <b>personality–job fit theory</b>，六種人格類型（realistic、investigative、social、conventional、enterprising、artistic，RIASEC）。</p></div>
+<div class="box"><h3>Person–organization fit</h3><p>人與組織文化、價值觀的配合。fit 好 → 滿意度高、承諾高、離職低。</p></div>
+</div>
+<h3>Personality 是什麼</h3>
+<ul>
+<li><b>Personality</b>：一個人對他人反應與互動方式的總和。<b>Personality traits</b>：持久、能描述一個人行為的特徵。</li>
+<li>測量：<b>self-report surveys</b>（最常用，但可能說謊或印象管理）、<b>observer-ratings</b>（同事、朋友評；預測力常更好）。</li>
+<li><b>Heredity</b>（遺傳）：雙胞胎研究顯示人格約有一半來自遺傳；人格在成年後相對穩定，但平均而言會隨年齡更成熟。</li>
+</ul>
+<h3>MBTI（Myers–Briggs Type Indicator）</h3>
+<p>四個二分構面，組成 16 型：<b>E/I</b>（Extraverted / Introverted）、<b>S/N</b>（Sensing / Intuitive）、<b>T/F</b>（Thinking / Feeling）、<b>J/P</b>（Judging / Perceiving）。</p>
+<p class="note">缺點：把人硬分成兩類、和工作績效關係弱，不適合用在甄選。優點：有助於自我了解與溝通。</p>
+<h3>Big Five Model（OCEAN）</h3>
+<div class="stack"><table>
+<tr><th>特質</th><th>高分的人</th><th>工作上的意義</th></tr>
+<tr><td><b>Extraversion</b></td><td>外向、愛社交、果斷</td><td>人際技巧好、容易成為領導者、滿意度高；可能較衝動</td></tr>
+<tr><td><b>Agreeableness</b></td><td>合作、溫暖、信任他人</td><td>人緣好、較會做 OCB、較少偏差行為；談判時可能吃虧、薪水較低</td></tr>
+<tr><td><b>Conscientiousness</b></td><td>負責、可靠、有條理、堅持</td><td><b>最能預測工作績效</b>的 Big Five 特質；學得多、績效好</td></tr>
+<tr><td><b>Emotional stability</b>（反面：neuroticism）</td><td>冷靜、自信、有安全感</td><td>滿意度高、壓力小；最強烈與生活滿意度相關</td></tr>
+<tr><td><b>Openness to experience</b></td><td>有想像力、好奇、有藝術感</td><td>創意、適應改變；在模糊情境中表現好</td></tr>
+</table></div>
+<h3>Dark Triad（社會不期望的三特質）</h3>
+<ul>
+<li><b>Machiavellianism</b>（Mach）：務實、保持情緒距離、相信目的可以合理化手段。</li>
+<li><b>Narcissism</b>：自我重要感過高、需要大量讚美、有特權感、傲慢。</li>
+<li><b>Psychopathy</b>：缺乏對他人的關心，傷害他人也沒有罪惡感或悔意。</li>
+</ul>
+<p class="note">其他架構：<b>HEXACO</b> 在 Big Five 外加上 Honesty-humility。</p>
+<h3>其他與 OB 有關的人格屬性</h3>
+<div class="stack"><table>
+<tr><th>屬性</th><th>定義與重點</th></tr>
+<tr><td><b>Core self-evaluation (CSE)</b></td><td>對自己能力、價值的底層結論。高 CSE → 工作滿意、績效好</td></tr>
+<tr><td><b>Self-monitoring</b></td><td>依外部情境因素調整自己行為的能力。高 self-monitor 適應力強、易升遷、易成為領導者</td></tr>
+<tr><td><b>Proactive personality</b></td><td>主動找機會、採取行動、堅持到改變發生。與創業、領導、職涯成功有關</td></tr>
+</table></div>
+<h3>Personality 與情境</h3>
+<ul>
+<li><b>Situation strength theory</b>：人格轉換成行為的程度取決於情境強度。<b>強情境</b>（規則明確）→ 人格影響小；<b>弱情境</b> → 人格影響大。</li>
+<li>情境強度四要素：<b>clarity</b>（規則清楚）、<b>consistency</b>（規則一致）、<b>constraints</b>（限制個人決策）、<b>consequences</b>（後果重大）。</li>
+<li><b>Trait activation theory (TAT)</b>：某些情境會「啟動」某些特質（例如業績獎金情境啟動外向性）。</li>
+</ul>
+<h3>Values（價值觀）</h3>
+<ul>
+<li><b>Values</b>：基本信念，認為某種行為方式或終極狀態比相反的更可取。<b>Value system</b>：依重要性排列的價值觀。</li>
+<li>Rokeach Value Survey：<b>Terminal values</b>（想達到的終極狀態，例如 a comfortable life、family security）vs. <b>Instrumental values</b>（達成終極狀態的偏好方式，例如 honest、ambitious）。</li>
+</ul>
+<h3>跨文化價值觀：Hofstede 五構面</h3>
+<div class="stack"><table>
+<tr><th>構面</th><th>意思</th></tr>
+<tr><td><b>Power distance</b></td><td>一個國家的人接受權力不平均分配的程度</td></tr>
+<tr><td><b>Individualism vs. collectivism</b></td><td>重視個人還是群體</td></tr>
+<tr><td><b>Masculinity vs. femininity</b></td><td>重視成就、權力、控制（男性化）還是性別角色平等、關懷（女性化）</td></tr>
+<tr><td><b>Uncertainty avoidance</b></td><td>偏好結構化、避免模糊情境的程度</td></tr>
+<tr><td><b>Long-term vs. short-term orientation</b></td><td>重視未來、節儉、堅持 vs. 重視過去與現在、傳統、社會責任</td></tr>
+</table></div>
+<p><b>GLOBE framework</b>：延伸 Hofstede，構面包括 assertiveness、future orientation、gender differentiation、uncertainty avoidance、power distance、individualism/collectivism、in-group collectivism、performance orientation、humane orientation。</p>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>預測績效最好的 Big Five 是 <b>conscientiousness</b>；預測生活滿意度最強的是 <b>emotional stability</b>。</li>
+<li>MBTI 不適合用於甄選。</li>
+<li>強情境 → 人格影響「小」。</li>
+<li>Terminal = 目的；instrumental = 手段。</li>
+<li>Machiavellianism = 目的合理化手段；narcissism = 自大要讚美；psychopathy = 無悔意。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="5">做 Ch5 練習題 →</a></p>
+</div></section>
+
+<!-- CH6 -->
+<section data-view="ob-6" class="band"><div class="wrap">
+<h2>Ch6 Perception and Individual Decision Making</h2>
+<p><b>Perception</b>：個人組織並詮釋感官印象，替環境賦予意義的過程。人的行為依據的是「他們眼中的現實」，不是現實本身。</p>
+<h3>影響知覺的三類因素</h3>
+<div class="stack"><table>
+<tr><th>因素</th><th>內容</th></tr>
+<tr><td><b>Perceiver</b>（知覺者）</td><td>態度、動機、興趣、經驗、期望</td></tr>
+<tr><td><b>Target</b>（被知覺的對象）</td><td>新奇、動作、聲音、大小、背景、距離、相似性</td></tr>
+<tr><td><b>Situation</b>（情境）</td><td>時間、工作環境、社會環境</td></tr>
+</table></div>
+<h3>Attribution theory（歸因理論）</h3>
+<p>判斷一個人行為的原因是 <b>internal</b>（個人能控制）還是 <b>external</b>（外在情境逼的）。依三個線索：</p>
+<div class="stack"><table>
+<tr><th>線索</th><th>問的問題</th><th>高 → 歸因</th><th>低 → 歸因</th></tr>
+<tr><td><b>Distinctiveness</b></td><td>這個人在<b>不同情境</b>是否表現不同？</td><td>External</td><td>Internal</td></tr>
+<tr><td><b>Consensus</b></td><td><b>其他人</b>在同情境下是否也一樣？</td><td>External</td><td>Internal</td></tr>
+<tr><td><b>Consistency</b></td><td>這個人<b>長期</b>是否都這樣？</td><td>Internal</td><td>External</td></tr>
+</table></div>
+<p class="note">例：小明今天遲到。他平常從不遲到（consistency 低）、今天大家都遲到（consensus 高）→ external（塞車）。</p>
+<ul>
+<li><b>Fundamental attribution error</b>：判斷<b>別人</b>的行為時，低估外在因素、高估內在因素。</li>
+<li><b>Self-serving bias</b>：把<b>自己的</b>成功歸功於內在因素，失敗怪外在因素。</li>
+</ul>
+<h3>判斷他人的常見捷徑</h3>
+<div class="stack"><table>
+<tr><th>捷徑</th><th>定義</th></tr>
+<tr><td><b>Selective perception</b></td><td>依自己的興趣、背景、經驗、態度，選擇性地解讀看到的東西</td></tr>
+<tr><td><b>Halo effect</b></td><td>根據<b>單一正面</b>特質（聰明、外貌）形成整體好印象</td></tr>
+<tr><td><b>Horns effect</b></td><td>根據<b>單一負面</b>特質形成整體壞印象</td></tr>
+<tr><td><b>Contrast effects</b></td><td>評價一個人時受到最近遇到的其他人影響（面試排在很差的人後面 → 看起來比較好）</td></tr>
+<tr><td><b>Stereotyping</b></td><td>依對方所屬群體的看法評斷他</td></tr>
+</table></div>
+<h3>Perception 與 decision making</h3>
+<ul>
+<li><b>Decisions</b>：從兩個以上方案中做選擇。<b>Problem</b>：現狀與期望狀態之間的差距（discrepancy）。</li>
+<li><b>Rational decision-making model</b>：六步驟：define the problem → identify decision criteria → allocate weights → develop alternatives → evaluate alternatives → select the best。假設資訊完整、能找出所有方案、偏好清楚穩定、沒有時間成本限制。</li>
+<li><b>Bounded rationality</b>（Simon）：人只能處理有限資訊，所以建構簡化模型，找「夠好」的方案 → <b>satisfice</b>（不是 optimize）。</li>
+<li><b>Intuitive decision making</b>：從經驗提煉出的非意識過程；快速、帶情緒；專家較準。</li>
+</ul>
+<h3>常見決策偏誤</h3>
+<div class="stack"><table>
+<tr><th>偏誤</th><th>定義</th><th>例子</th></tr>
+<tr><td><b>Overconfidence bias</b></td><td>對自己的判斷過度有信心</td><td>能力最差的人最容易高估自己</td></tr>
+<tr><td><b>Anchoring bias</b></td><td>固著在最初資訊，無法根據後續資訊調整</td><td>談判開價、上一份薪水</td></tr>
+<tr><td><b>Confirmation bias</b></td><td>只找支持自己既有選擇的資訊（selective perception 的一種）</td><td>只看贊成自己意見的新聞</td></tr>
+<tr><td><b>Availability bias</b></td><td>依容易想到的資訊做判斷</td><td>空難新聞多 → 高估搭飛機危險</td></tr>
+<tr><td><b>Escalation of commitment</b></td><td>明明有負面資訊，仍加碼投入先前的決定</td><td>失敗專案越投越多錢</td></tr>
+<tr><td><b>Randomness error</b></td><td>以為自己能預測隨機事件的結果</td><td>迷信、幸運襯衫</td></tr>
+<tr><td><b>Risk aversion</b></td><td>寧可要確定的中等收益，也不要有風險但期望值更高的結果</td><td>選固定薪不選獎金制</td></tr>
+<tr><td><b>Hindsight bias</b></td><td>事後以為自己早就能準確預測結果</td><td>「我早就知道會這樣」</td></tr>
+</table></div>
+<h3>影響決策的個人差異與組織限制</h3>
+<ul>
+<li>Individual differences：personality（conscientiousness 高 → 較少 escalation、較少 hindsight bias；self-esteem 高 → self-serving bias 較強）、gender、mental ability、culture、<b>nudging</b>（輕推別人做選擇）。</li>
+<li>Organizational constraints：<b>performance evaluation</b>、<b>reward systems</b>、<b>formal regulations</b>、<b>system-imposed time constraints</b>、<b>historical precedents</b>（過去的決定限制現在的選擇）。</li>
+</ul>
+<h3>Ethics in decision making：三個倫理準則</h3>
+<div class="stack"><table>
+<tr><th>準則</th><th>意思</th><th>優缺點</th></tr>
+<tr><td><b>Utilitarianism</b></td><td>追求最多數人的最大利益</td><td>重效率、生產力、利潤；可能忽略少數人的權利</td></tr>
+<tr><td><b>Rights</b></td><td>尊重並保護個人基本權利（隱私、言論自由、正當程序）</td><td>保護 whistle-blowers；可能妨礙效率</td></tr>
+<tr><td><b>Justice</b></td><td>公平公正地制定與執行規則，平均分配利益與成本</td><td>保護弱勢；可能降低冒險與創新</td></tr>
+</table></div>
+<p><b>Behavioral ethics</b>：研究人在面對倫理困境時「實際上」怎麼做。<b>Whistle-blowers</b>：揭發雇主不道德行為的人。</p>
+<h3>Creativity 三階段模型</h3>
+<ol class="step">
+<li><b>Causes of creative behavior</b>：<b>creative potential</b>（智力、openness、專業知識、倫理）＋ <b>creative environment</b>（動機、信任、鼓勵新想法的文化）。</li>
+<li><b>Creative behavior</b> 四步：<b>problem formulation</b>（定義問題）→ <b>information gathering</b>（解法在腦中醞釀）→ <b>idea generation</b>（從資訊發展出可能解法）→ <b>idea evaluation</b>（評估並選出最好的）。</li>
+<li><b>Creative outcomes（innovation）</b>：要同時 <b>novel</b>（新穎）和 <b>useful</b>（有用）。</li>
+</ol>
+<p><b>Creativity</b>：產生新穎且有用想法的能力。</p>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>歸因口訣：Consistency 高 → internal；distinctiveness 高或 consensus 高 → external。</li>
+<li>Fundamental attribution error 是看「別人」；self-serving bias 是看「自己」。</li>
+<li>Halo = 一個好特質推全部好；horns = 一個壞特質推全部壞；contrast = 和別人比較。</li>
+<li>Bounded rationality 的結果是 satisfice，不是 optimize。</li>
+<li>Escalation of commitment vs. confirmation bias：前者是「加碼投入」，後者是「只找支持的資訊」。</li>
+<li>Creative behavior 的第二步 information gathering 是「醞釀」，第三步 idea generation 才是「想出解法」。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="6">做 Ch6 練習題 →</a></p>
+</div></section>
+
+<!-- CH7 -->
+<section data-view="ob-7" class="band"><div class="wrap">
+<h2>Ch7 Motivation Concepts</h2>
+<p><b>Motivation</b>：解釋一個人朝目標努力時的 <b>intensity</b>（多努力）、<b>direction</b>（努力方向是否有利組織）、<b>persistence</b>（能維持多久）的過程。</p>
+<h3>早期理論（有名但實證支持弱）</h3>
+<div class="stack"><table>
+<tr><th>理論</th><th>重點</th></tr>
+<tr><td><b>Maslow 的 hierarchy of needs</b></td><td>五層：physiological → safety → social → esteem → self-actualization。下層滿足後，上一層才變成主導。<b>Lower-order needs</b>（生理、安全）靠外在滿足；<b>higher-order needs</b>（社會、尊重、自我實現）靠內在滿足</td></tr>
+<tr><td><b>Herzberg 的 two-factor theory</b>（motivation–hygiene theory）</td><td><b>Motivators</b>（內在因素：成就、認同、工作本身、責任、成長）帶來滿意；<b>hygiene factors</b>（外在因素：公司政策、監督、薪水、人際關係、工作條件）只能消除不滿。滿意的反面是「沒有滿意」，不滿的反面是「沒有不滿」</td></tr>
+<tr><td><b>McClelland 的 theory of needs</b></td><td><b>nAch</b>（need for achievement，追求卓越）、<b>nPow</b>（need for power，想影響別人）、<b>nAff</b>（need for affiliation，想要友好人際）。高 nAch 喜歡<b>中等難度</b>、有個人責任、有回饋的工作。好的管理者常是高 nPow、低 nAff</td></tr>
+</table></div>
+<h3>當代理論</h3>
+<h3>Self-determination theory (SDT)</h3>
+<ul>
+<li>人想要掌控自己的行動。三個需求：<b>autonomy</b>、<b>competence</b>、<b>relatedness</b>。</li>
+<li><b>Cognitive evaluation theory (CET)</b>：對原本有內在興趣的工作給<b>外在獎酬</b>，會<b>降低</b>內在動機（因為感覺被控制）。</li>
+<li><b>Self-concordance</b>：追求目標的理由和自己的興趣、核心價值一致的程度。為內在理由工作的人較滿意、較融入。</li>
+</ul>
+<h3>Goal-setting theory（Locke）</h3>
+<ul>
+<li><b>Specific</b> 且 <b>difficult</b> 的目標 + <b>feedback</b> → 績效較高（比「盡力就好」好）。</li>
+<li>Self-generated feedback（自己監控進度）比外部回饋更有力。</li>
+<li>影響目標與績效關係的因素：<b>goal commitment</b>、<b>task characteristics</b>（簡單、熟悉、獨立的任務效果較好）、<b>national culture</b>。</li>
+<li><b>Promotion focus</b>（追求成長與成就、接近目標）vs. <b>prevention focus</b>（履行責任、避免失敗）。</li>
+<li><b>Management by objectives (MBO)</b>：上下共同設定具體、可衡量的目標，四要素：goal specificity、participation in decision making、explicit time period、performance feedback。</li>
+<li>缺點：太難或互相衝突的目標可能導致不道德行為、冒太多險。</li>
+</ul>
+<h3>Self-efficacy theory（Bandura；social cognitive theory）</h3>
+<p><b>Self-efficacy</b>：相信自己能完成某任務。四種提升方法：</p>
+<ol class="step">
+<li><b>Enactive mastery</b>：親身做過這件事的經驗（<b>最重要</b>）。</li>
+<li><b>Vicarious modeling</b>：看別人做。</li>
+<li><b>Verbal persuasion</b>：有人告訴你「你做得到」。</li>
+<li><b>Arousal</b>：讓人「振奮起來」。</li>
+</ol>
+<ul>
+<li><b>Pygmalion effect</b>：別人對你的高期望讓你表現更好（自我應驗預言）。</li>
+<li><b>Galatea effect</b>：自己對自己的高期望讓表現更好。</li>
+</ul>
+<h3>Reinforcement theory</h3>
+<ul>
+<li>行為是<b>環境造成的</b>，重點在行為的後果，而不是內在認知。</li>
+<li><b>Operant conditioning</b>（Skinner）：被增強的行為會重複；沒有被獎勵或被懲罰的行為較少重複。</li>
+<li><b>Behaviorism</b>：行為是刺激的反射，不需要思考。</li>
+<li><b>Social learning theory</b>：人可以透過觀察別人以及直接經驗來學習。</li>
+</ul>
+<h3>Expectancy theory（Vroom）</h3>
+<p>行動傾向取決於「行動會帶來某結果」的期望強度以及該結果的吸引力。三個關係：</p>
+<div class="stack"><table>
+<tr><th>關係</th><th>名稱</th><th>問的問題</th></tr>
+<tr><td>Effort → Performance</td><td><b>Expectancy</b></td><td>我努力就能有好績效嗎？</td></tr>
+<tr><td>Performance → Rewards</td><td><b>Instrumentality</b></td><td>績效好就會有獎酬嗎？</td></tr>
+<tr><td>Rewards → Personal goals</td><td><b>Valence</b></td><td>這個獎酬是我想要的嗎？</td></tr>
+</table></div>
+<h3>Equity theory 與 organizational justice</h3>
+<p><b>Equity theory</b>（Adams）：員工比較自己的投入產出比（outcomes/inputs）和 <b>referent</b>（參照對象）的比例。不公平時會：改變投入、改變產出、扭曲對自己的看法、扭曲對他人的看法、換參照對象、離職。</p>
+<p><b>Organizational justice</b>：對職場公平的整體感受。</p>
+<div class="stack"><table>
+<tr><th>類型</th><th>關心什麼</th><th>例子</th></tr>
+<tr><td><b>Distributive justice</b></td><td>結果（outcomes）的分配是否公平</td><td>加薪金額是否合理</td></tr>
+<tr><td><b>Procedural justice</b></td><td>決定結果的<b>程序</b>是否公平；有 <b>process control</b>（voice）和 <b>explanations</b> 時較公平</td><td>評估流程一致、無偏見、可申訴</td></tr>
+<tr><td><b>Informational justice</b></td><td>員工是否得到真實、充分的解釋</td><td>裁員前誠實說明原因</td></tr>
+<tr><td><b>Interpersonal justice</b></td><td>是否受到尊嚴與尊重的對待</td><td>主管有禮貌、不羞辱人</td></tr>
+</table></div>
+<p class="note">Informational + interpersonal 合稱 <b>interactional justice</b>。研究發現 procedural justice 與組織承諾、對主管的信任關係較強；distributive justice 與滿意度、對結果的反應關係較強。</p>
+<h3>Job engagement</h3>
+<p>員工在工作中投入身體、認知、情緒能量的程度。來源：工作有意義（meaningfulness）、安全感、有資源；結果：較高的績效與 OCB。</p>
+<h3>整合</h3>
+<p>各理論互補：目標設定 → 努力；能力與機會 → 績效；公平的獎酬與 valence → 滿足個人目標；高 nAch 的人較不受外部獎酬影響。</p>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Herzberg：薪水是 <b>hygiene factor</b>，不是 motivator。</li>
+<li>高 nAch 偏好「中等」難度，不是最難。</li>
+<li>CET：外在獎酬可能「降低」內在動機。</li>
+<li>Expectancy theory 三關係：E→P = expectancy；P→R = instrumentality；R→G = valence。</li>
+<li>Self-efficacy 最強來源是 enactive mastery。Pygmalion 是「別人的期望」，Galatea 是「自己的期望」。</li>
+<li>Procedural = 過程；distributive = 結果；informational = 說明；interpersonal = 尊重。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="7">做 Ch7 練習題 →</a></p>
+</div></section>
+
+<!-- CH9 -->
+<section data-view="ob-9" class="band"><div class="wrap">
+<h2>Ch9 Foundations of Group Behavior</h2>
+<p><b>Group</b>：兩人以上、互動且相互依賴、為達成特定目標而聚在一起。</p>
+<div class="grid2">
+<div class="box"><h3>Formal group</h3><p>由組織結構指定的工作群體，有明確任務（例如飛機機組員）。</p></div>
+<div class="box"><h3>Informal group</h3><p>非正式結構、非組織決定，因社交需求自然形成（例如一起吃午餐的同事）。</p></div>
+</div>
+<ul>
+<li><b>Social identity theory</b>：人會因群體成就產生情緒反應，自尊與群體表現連結。</li>
+<li><b>Ingroup favoritism</b>：覺得自己群體的人比較好、其他人都差不多（<b>outgroup</b>）。</li>
+</ul>
+<h3>Punctuated-equilibrium model（群體發展）</h3>
+<ol class="step">
+<li><b>第一次會議</b>就決定群體方向。</li>
+<li>第一階段：<b>inertia</b>（慣性），照第一次的方向進行。</li>
+<li>到了<b>可用時間的一半</b>時發生 <b>transition</b>（轉折）。</li>
+<li>轉折帶來重大改變。</li>
+<li>轉折後是第二段 inertia。</li>
+<li>最後一次會議時活動明顯加速（completion）。</li>
+</ol>
+<h3>Group property 1：Roles（角色）</h3>
+<div class="stack"><table>
+<tr><th>名詞</th><th>定義</th></tr>
+<tr><td><b>Role</b></td><td>一個人在社會單位中被期待的一組行為模式</td></tr>
+<tr><td><b>Role perception</b></td><td>個人認為自己在某情境中「應該」怎麼做</td></tr>
+<tr><td><b>Role expectations</b></td><td><b>別人</b>認為你在某情境中應該怎麼做</td></tr>
+<tr><td><b>Psychological contract</b></td><td>雇主和員工之間不成文的相互期望</td></tr>
+<tr><td><b>Role conflict</b></td><td>遵守一個角色要求時很難遵守另一個角色要求</td></tr>
+<tr><td><b>Interrole conflict</b></td><td>不同群體的期望互相衝突（例如工作 vs. 家庭）</td></tr>
+</table></div>
+<p class="note">Zimbardo 的 Stanford prison experiment：普通大學生被分配為獄卒或犯人後，很快就學會並表現出角色行為。</p>
+<h3>Group property 2：Norms（規範）</h3>
+<ul>
+<li><b>Norms</b>：群體成員共享、可接受的行為標準。最常見的是 <b>performance norms</b>（要多努力、產量多少）。</li>
+<li><b>Hawthorne studies</b>：工作者的行為與情緒高度相關；群體規範強烈影響個人產出。</li>
+<li><b>Conformity</b>：為了被群體接受而調整自己的行為。<b>Asch</b> 的線段實驗：約三分之一的人跟著明顯錯誤的多數答案。</li>
+<li><b>Reference groups</b>：一個人認同、想成為其成員、覺得規範很重要的群體。</li>
+<li><b>Deviant workplace behavior</b>（counterproductive behavior）：故意違反組織規範、威脅組織或成員的行為。類型：production（早退、故意慢工）、property（偷竊、破壞）、political（八卦、責怪同事）、personal aggression（性騷擾、言語辱罵）。群體規範會放大或抑制偏差行為。</li>
+</ul>
+<h3>Group property 3 &amp; 4：Status 與 Size</h3>
+<ul>
+<li><b>Status</b>：社會定義的地位或排名。<b>Status characteristics theory</b>：地位來自三個來源：<b>power</b>（控制他人的能力）、<b>ability to contribute</b> 到群體目標、<b>personal characteristics</b>（外貌、智力、金錢、友善）。</li>
+<li>高地位者較可能偏離規範、較果斷、發言多；<b>status inequity</b>（地位不公平）會讓人沮喪、降低生產力。</li>
+<li><b>Size</b>：小團體完成任務較快；大團體在解決問題、蒐集多元意見上較好。</li>
+<li><b>Social loafing</b>：在群體中工作時比自己單獨做花更少力氣。對策：設定團體目標、增加團體間競爭、同儕評估、讓個人貢獻可被辨認。</li>
+</ul>
+<h3>Group property 5 &amp; 6：Cohesiveness 與 Diversity</h3>
+<ul>
+<li><b>Cohesiveness</b>：成員彼此吸引、想留在群體的程度。效果取決於 performance norms：</li>
+</ul>
+<div class="stack"><table>
+<tr><th></th><th>高 performance norms</th><th>低 performance norms</th></tr>
+<tr><td><b>高 cohesiveness</b></td><td>生產力<b>高</b></td><td>生產力<b>低</b>（最糟）</td></tr>
+<tr><td><b>低 cohesiveness</b></td><td>中等生產力</td><td>中低生產力</td></tr>
+</table></div>
+<ul>
+<li><b>Diversity</b>：群體成員彼此相似或不同的程度。可能增加衝突，但也帶來多元觀點。<b>Faultlines</b>：依特徵把群體自然分成次群體的界線。</li>
+</ul>
+<h3>Group decision making</h3>
+<div class="grid2">
+<div class="box"><h3>Strengths</h3><ul><li>更完整的資訊與知識</li><li>更多元的觀點</li><li>決策更容易被接受</li></ul></div>
+<div class="box"><h3>Weaknesses</h3><ul><li>耗時</li><li>從眾壓力</li><li>少數人主導</li><li>責任模糊</li></ul></div>
+</div>
+<p class="note">效能：群體決策比個人平均更準確，但比最好的個人差；個人較快、較有效率。</p>
+<ul>
+<li><b>Groupthink</b>：從眾規範太強，導致不尋常、少數或不受歡迎的意見得不到評估。症狀：合理化反對意見、對懷疑者施壓、自我審查、假裝全體一致。</li>
+<li><b>Groupshift</b>（group polarization）：群體討論後，成員的立場變得比原本<b>更極端</b>（更保守或更冒險）。</li>
+</ul>
+<h3>群體決策技術</h3>
+<div class="stack"><table>
+<tr><th>技術</th><th>做法</th></tr>
+<tr><td><b>Interacting groups</b></td><td>面對面依賴口頭與非口頭互動；最常見，但從眾壓力大</td></tr>
+<tr><td><b>Brainstorming</b></td><td>鼓勵提出任何點子、不批評；但會發生 <b>production blocking</b>（輪流說話時忘記點子）</td></tr>
+<tr><td><b>Nominal group technique</b></td><td>成員先<b>各自獨立寫下</b>想法 → 輪流分享（不討論）→ 討論 → 各自<b>獨立排序</b>，最高者勝出。限制討論、避免從眾</td></tr>
+</table></div>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Punctuated equilibrium 的轉折點在「一半時間」。</li>
+<li>Role perception = 自己的看法；role expectations = 別人的期望。</li>
+<li>高 cohesiveness + 低 performance norms = 生產力最低。</li>
+<li>Groupthink 是「壓抑異議」；groupshift 是「變得更極端」。</li>
+<li>Nominal group technique 的重點是「先獨立思考、獨立投票」。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="9">做 Ch9 練習題 →</a></p>
+</div></section>
+
+<!-- CH11 -->
+<section data-view="ob-11" class="band"><div class="wrap">
+<h2>Ch11 Communication</h2>
+<p><b>Communication</b>：意義的<b>傳遞</b>與<b>理解</b>。</p>
+<h3>溝通的功能</h3>
+<p>Management（管理控制，例如規範、命令）、Feedback（讓員工知道做得如何）、Emotional sharing（表達感受）、Persuasion（說服）、Information exchange（交換資訊）。</p>
+<h3>Communication process</h3>
+<ol class="step">
+<li><b>Sender</b>（發送者）把想法 <b>encoding</b>（編碼）成訊息。</li>
+<li><b>Message</b> 透過 <b>channel</b>（媒介）傳送。</li>
+<li><b>Receiver</b>（接收者）<b>decoding</b>（解碼）。</li>
+<li><b>Feedback</b>：檢查訊息是否被正確理解。</li>
+<li><b>Noise</b>：扭曲訊息的干擾（知覺、資訊過載、語意、文化差異）。</li>
+</ol>
+<ul>
+<li><b>Formal channels</b>：組織建立的、傳遞與工作相關的訊息。</li>
+<li><b>Informal channels</b>：自發性、個人或社交的訊息。</li>
+</ul>
+<h3>溝通的方向</h3>
+<div class="stack"><table>
+<tr><th>方向</th><th>內容</th></tr>
+<tr><td><b>Downward</b></td><td>從上往下：指派目標、說明工作、政策、回饋。最好說明「為什麼」</td></tr>
+<tr><td><b>Upward</b></td><td>從下往上：回報進度、問題、建議。主管容易分心；要簡短、有行動項目</td></tr>
+<tr><td><b>Lateral</b></td><td>同層級之間：節省時間、協調；但可能繞過正式管道</td></tr>
+</table></div>
+<h3>Formal small-group networks</h3>
+<div class="stack"><table>
+<tr><th>標準</th><th>Chain</th><th>Wheel</th><th>All-channel</th></tr>
+<tr><td>Speed</td><td>Moderate</td><td>Fast</td><td>Fast</td></tr>
+<tr><td>Accuracy</td><td>High</td><td>High</td><td>Moderate</td></tr>
+<tr><td>Emergence of a leader</td><td>Moderate</td><td>High</td><td>None</td></tr>
+<tr><td>Member satisfaction</td><td>Moderate</td><td>Low</td><td>High</td></tr>
+</table></div>
+<p class="note">Chain 照指揮鏈；wheel 靠一個中心人物（像強勢領導的團隊）；all-channel 所有人都能互相溝通（像自主團隊）。</p>
+<h3>The grapevine（小道消息）</h3>
+<ul>
+<li>組織的非正式溝通網絡。三特性：<b>不受管理層控制</b>、多數員工覺得它<b>比正式公告更可信</b>、主要<b>服務內部人的私利</b>。</li>
+<li>謠言在情況<b>重要、模糊、讓人焦慮</b>時最容易出現。</li>
+<li>管理者可藉由公開資訊、解釋決策、不迴避壞消息來減少負面影響。</li>
+</ul>
+<h3>溝通方式</h3>
+<ul>
+<li><b>Oral</b>：速度快、有即時回饋；但經過多人傳遞容易失真。</li>
+<li><b>Written</b>：有形、可查證、較周延；但費時、沒有即時回饋。包含 email、IM、社群媒體。</li>
+<li><b>Nonverbal</b>：肢體語言、語調、臉部表情、距離。和口語不一致時，人們更相信非語言訊息。</li>
+</ul>
+<h3>Channel richness（媒介豐富度）</h3>
+<p>一個媒介在一次溝通中能傳遞的資訊量。豐富的媒介能：同時處理多種線索、快速回饋、非常個人化。</p>
+<p><b>由豐富到貧乏</b>：面對面 → 視訊 → 電話 → 即時訊息 → email → 備忘錄、信件 → 公告、一般報告。</p>
+<ul>
+<li><b>Routine</b>（例行、清楚）的訊息 → 用 lean（貧乏）媒介即可。</li>
+<li><b>Nonroutine</b>（複雜、可能被誤解）的訊息 → 用 rich 媒介，例如面對面告知壞消息。</li>
+</ul>
+<h3>Persuasive communication：automatic vs. controlled processing</h3>
+<div class="grid2">
+<div class="box"><h3>Automatic processing</h3><p>對證據與資訊做相對<b>表面</b>的考量，靠捷徑（heuristics）。省力但容易被騙。</p></div>
+<div class="box"><h3>Controlled processing</h3><p>對證據與資訊做<b>詳細</b>的考量，靠事實、數字與邏輯。費力但較不易被騙。</p></div>
+</div>
+<p>決定用哪一種的因素：<b>interest level</b>（越在乎 → controlled）、<b>prior knowledge</b>（越懂 → controlled）、<b>personality</b>（<b>need for cognition</b> 高 → controlled）、<b>message characteristics</b>（較被動的媒介 → controlled）、<b>mood</b>（心情好 → automatic）。</p>
+<h3>有效溝通的障礙</h3>
+<div class="stack"><table>
+<tr><th>障礙</th><th>定義</th></tr>
+<tr><td><b>Filtering</b></td><td>發送者故意操弄資訊，讓接收者覺得好看（報喜不報憂）</td></tr>
+<tr><td><b>Selective perception</b></td><td>接收者依自己的需求、動機、經驗選擇性地看與聽</td></tr>
+<tr><td><b>Information overload</b></td><td>資訊量超過處理能力</td></tr>
+<tr><td><b>Emotions</b></td><td>同一訊息在生氣或高興時解讀不同</td></tr>
+<tr><td><b>Language</b></td><td>同一個字對不同人有不同意思（行話、年齡、文化）</td></tr>
+<tr><td><b>Silence</b></td><td>員工不說出問題（怕被報復），使管理者缺乏資訊</td></tr>
+<tr><td><b>Communication apprehension</b></td><td>對口語或書面溝通（或兩者）過度緊張與焦慮</td></tr>
+<tr><td><b>Lying</b></td><td>直接的不實陳述</td></tr>
+</table></div>
+<h3>跨文化溝通</h3>
+<ul>
+<li>Cultural barriers：<b>semantics</b>（字義不同）、<b>word connotations</b>（字的言外之意）、<b>tone differences</b>（正式／非正式語氣）、<b>tolerance for conflict and methods for resolving conflicts</b>。</li>
+<li><b>High-context cultures</b>（中國、越南、日本、阿拉伯）：大量依賴<b>非語言、情境線索</b>，地位、身分重要；口頭承諾就有分量。</li>
+<li><b>Low-context cultures</b>（北美、北歐、德國）：主要依賴<b>文字與明確的話語</b>；書面合約最重要。</li>
+<li>建議：先假設有差異、重描述不重詮釋、練習同理、把自己的詮釋當成假設。</li>
+</ul>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Wheel 的 leader emergence 最高、satisfaction 最低；all-channel 沒有 leader、satisfaction 最高。</li>
+<li>Filtering 是「發送者」故意的；selective perception 是「接收者」的。</li>
+<li>Need for cognition 高 → controlled processing。</li>
+<li>非例行、敏感的訊息要用 rich channel（面對面）。</li>
+<li>High-context = 看情境；low-context = 看文字。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="11">做 Ch11 練習題 →</a></p>
+</div></section>
+
+<!-- CH12 -->
+<section data-view="ob-12" class="band"><div class="wrap">
+<h2>Ch12 Leadership</h2>
+<p><b>Leadership</b>：影響一個群體去達成願景或一組目標的能力。影響力可以來自正式職位（formal），也可以來自正式結構以外（<b>nonsanctioned leadership</b>）。不是所有 leaders 都是 managers，反之亦然。</p>
+<h3>1. Trait theories（特質論）</h3>
+<ul>
+<li>用人格特質區分 leaders 與 nonleaders。</li>
+<li>Big Five：<b>extraversion</b> 最能預測 <b>leader emergence</b>（成為領導者）；<b>conscientiousness</b> 對領導效能很重要；agreeableness、emotional stability 也有關。</li>
+<li>Dark Triad 中等程度時反而可能有幫助（例如中等 narcissism）。</li>
+<li>高 <b>EI</b> 的人較容易成為領導者。</li>
+<li>結論：特質較能預測 <b>emergence</b>（誰會成為領導者），較不能區分 effective 和 ineffective 的領導者。</li>
+</ul>
+<h3>2. Behavioral theories（行為論）</h3>
+<p>主張領導行為可以被訓練。Ohio State 研究歸納出兩構面：</p>
+<div class="grid2">
+<div class="box"><h3>Initiating structure</h3><p>領導者定義並組織自己與員工的角色，以達成目標（排工作、訂期限、要求績效）。偏 task-oriented。與<b>群體生產力、績效</b>關係較強。</p></div>
+<div class="box"><h3>Consideration</h3><p>領導者與員工的關係有互信、尊重想法、關心感受。偏 people-oriented。與<b>員工滿意度、對領導者的尊重</b>關係較強。</p></div>
+</div>
+<p class="note">文化差異：在某些國家（如中國）兩者都重要。行為論的限制是忽略情境。</p>
+<h3>3. Contingency theories（權變論）</h3>
+<h3>Fiedler contingency model</h3>
+<ul>
+<li>群體績效取決於<b>領導風格</b>與<b>情境控制程度</b>的配合。</li>
+<li>用 <b>least preferred coworker (LPC) questionnaire</b> 測風格：用正面詞描述最不喜歡的同事（high LPC）→ <b>relationship-oriented</b>；用負面詞（low LPC）→ <b>task-oriented</b>。Fiedler 認為風格是<b>固定的</b>。</li>
+<li>三個情境構面：<b>leader–member relations</b>（成員對領導者的信任尊重）、<b>task structure</b>（工作程序化程度）、<b>position power</b>（領導者對雇用、獎懲等的影響力）。</li>
+<li>情境非常有利或非常不利 → task-oriented 較好；中等 → relationship-oriented 較好。風格不合時要<b>改變情境</b>或<b>換領導者</b>。</li>
+</ul>
+<h3>Situational leadership theory (SLT)</h3>
+<p>依追隨者的 <b>readiness</b>（是否 able 和 willing 完成任務）選擇領導行為：</p>
+<div class="stack"><table>
+<tr><th>追隨者</th><th>領導者應</th></tr>
+<tr><td>Unable &amp; unwilling</td><td>給清楚具體的指示（telling）</td></tr>
+<tr><td>Unable but willing</td><td>高 task + 高 relationship（selling）</td></tr>
+<tr><td>Able but unwilling</td><td>支持與參與（participating）</td></tr>
+<tr><td>Able &amp; willing</td><td>不需要做太多（delegating）</td></tr>
+</table></div>
+<h3>Path–goal theory（House）</h3>
+<p>結合 initiating structure、consideration 與 expectancy theory：領導者的工作是提供資訊、支持與資源，<b>清楚指出路徑</b>並<b>移除障礙</b>，幫助追隨者達成目標。例：任務模糊或壓力大時，directive 行為最好；任務高度結構化時，directive 行為多餘。</p>
+<h3>Leader-participation model</h3>
+<p>把領導行為與「參與決策」連結：「如何做決定」與「做什麼決定」一樣重要。依情境決定讓部屬參與多少。</p>
+<h3>4. Contemporary theories（當代理論）</h3>
+<h3>Leader–member exchange (LMX) theory</h3>
+<ul>
+<li>領導者與每位追隨者有獨特的一對一關係；時間壓力讓領導者早期就把部屬分成 <b>in-group</b>（信任、更多注意與特權）和 <b>out-group</b>。</li>
+<li>In-group 成員通常和領導者特質相似、能力好、較外向。</li>
+<li>高 LMX → 績效評等高、OCB 多、離職低、滿意度高。</li>
+</ul>
+<h3>Charismatic leadership</h3>
+<p><b>Charismatic leadership theory</b>：追隨者觀察到某些行為後，把英雄般的領導能力歸因給領導者。四個特徵：</p>
+<ol class="step">
+<li><b>Vision and articulation</b>：有願景，且能讓人理解。</li>
+<li><b>Personal risk</b>：願意承擔個人風險與自我犧牲。</li>
+<li><b>Sensitivity to follower needs</b>：察覺並回應他人需求。</li>
+<li><b>Unconventional behavior</b>：表現出新奇、打破常規的行為。</li>
+</ol>
+<ul>
+<li><b>Vision</b>：連結現在與更好未來的長期策略。<b>Vision statement</b>：願景的正式陳述。</li>
+<li>Dark side：可能為了自身利益、把組織目標換成自己的目標、讓人不敢質疑。</li>
+</ul>
+<h3>Transactional vs. transformational leadership</h3>
+<div class="stack"><table>
+<tr><th>類型</th><th>行為</th></tr>
+<tr><td><b>Transactional</b>：釐清角色與任務要求，引導追隨者朝既定目標</td><td><b>Contingent reward</b>（以獎酬交換努力）、<b>Management by exception (active)</b>（主動找偏差並糾正）、<b>Management by exception (passive)</b>（只在標準未達時介入）、<b>Laissez-faire</b>（放棄責任、避免做決定，最被動最無效）</td></tr>
+<tr><td><b>Transformational</b>：激勵追隨者超越個人利益，對組織產生深遠影響</td><td>四個 I：<b>Idealized influence</b>（提供願景與使命、贏得尊重信任）、<b>Inspirational motivation</b>（傳達高期望、用符號凝聚努力）、<b>Intellectual stimulation</b>（鼓勵用新方法思考與解決問題）、<b>Individualized consideration</b>（個別關心、教練與建議）</td></tr>
+</table></div>
+<p class="note"><b>Full range of leadership model</b>：由最被動無效的 laissez-faire，到 management by exception、contingent reward，再到最主動有效的四個 transformational 行為。Transformational 是建立在 transactional 之上，不是取代。</p>
+<h3>Responsible leadership</h3>
+<ul>
+<li><b>Authentic leadership</b>：了解自己是誰、相信什麼，並公開坦誠依價值觀行事；建立信任。</li>
+<li><b>Ethical leadership</b>：以身作則、用倫理方式達成目標。</li>
+<li><b>Servant leadership</b>：超越自身利益，著重追隨者成長與發展的機會（傾聽、同理、說服、承擔責任）。</li>
+</ul>
+<h3>Positive leadership：trust 與 mentoring</h3>
+<ul>
+<li><b>Trust</b>：願意在對他人意圖或行為有正面期待的情況下承受風險（變得脆弱）的心理狀態。</li>
+<li>Leader trustworthiness 三要素：<b>integrity</b>（誠實、言行一致）、<b>benevolence</b>（真心關心你的利益）、<b>ability</b>（專業能力）。</li>
+<li><b>Trust propensity</b>：一個人信任他人的傾向（受個性影響）。信任帶來 risk taking、information sharing、群體效能與生產力。</li>
+<li><b>Mentor</b>：資深員工支持、贊助較資淺的員工（protégé）。功能分 career functions（爭取曝光、指派挑戰）和 psychosocial functions（諮詢、角色模範）。</li>
+</ul>
+<h3>挑戰我們對領導的理解</h3>
+<ul>
+<li><b>Attribution theory of leadership</b>：領導只是人們對別人做的歸因。組織成功或失敗時，人們傾向把原因歸給領導者。</li>
+<li><b>Substitutes</b>（替代品）：讓領導者的影響變得不必要（例如經驗、訓練、專業、高度結構化任務、提供自身回饋的工作、內在滿足的工作、正式目標、嚴格規章、有凝聚力的群體）。</li>
+<li><b>Neutralizers</b>（抵銷物）：讓領導者無法發揮影響（例如對獎酬不在乎、領導者與部屬距離遠）。</li>
+<li>Online leadership 與跨文化領導也需要不同技巧。</li>
+</ul>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Trait 預測 emergence 比預測 effectiveness 好；extraversion 最能預測 emergence。</li>
+<li>Fiedler：high LPC = relationship-oriented；風格固定，所以要改情境或換人。</li>
+<li>SLT 看追隨者的 readiness（able + willing）。</li>
+<li>Path–goal 結合了 expectancy theory。</li>
+<li>Contingent reward 是 transactional，不是 transformational。</li>
+<li>Substitute = 讓領導不必要；neutralizer = 讓領導無法發揮。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="12">做 Ch12 練習題 →</a></p>
+</div></section>
+
+<!-- CH14 -->
+<section data-view="ob-14" class="band"><div class="wrap">
+<h2>Ch14 Conflict and Negotiation</h2>
+<p><b>Conflict</b>：一個過程，開始於一方察覺另一方已經或即將對自己在乎的事情造成負面影響。衝突是知覺問題：沒人察覺就沒有衝突。</p>
+<div class="grid2">
+<div class="box"><h3>Functional conflict</h3><p>支持群體目標、改善績效的建設性衝突。</p></div>
+<div class="box"><h3>Dysfunctional conflict</h3><p>阻礙群體績效的破壞性衝突。</p></div>
+</div>
+<h3>三種衝突類型</h3>
+<div class="stack"><table>
+<tr><th>類型</th><th>內容</th><th>效果</th></tr>
+<tr><td><b>Task conflict</b></td><td>工作內容與目標的衝突</td><td>低到中度可能有益（尤其高階團隊、高心理安全感時）；整體平均與績效關係接近 0 或略負</td></tr>
+<tr><td><b>Relationship conflict</b></td><td>人際關係的衝突（個性不合、敵意）</td><td>幾乎總是 <b>dysfunctional</b></td></tr>
+<tr><td><b>Process conflict</b></td><td>工作<b>如何完成</b>的衝突（分工、責任）</td><td>通常不好，會造成角色不確定與拖延</td></tr>
+</table></div>
+<h3>三個衝突發生的位置（loci）</h3>
+<ul>
+<li><b>Dyadic conflict</b>：兩個人之間。</li>
+<li><b>Intragroup conflict</b>：一個群體或團隊內部。</li>
+<li><b>Intergroup conflict</b>：群體或團隊之間。</li>
+</ul>
+<h3>The conflict process（五階段）</h3>
+<ol class="step">
+<li><b>Potential opposition or incompatibility</b>（antecedent conditions）：<b>communication</b>（語意困難、誤解、雜訊；太少或太多溝通都會）、<b>structure</b>（群體大小、專業化、管轄權模糊、目標不一致、獎酬制度、依賴程度）、<b>personal variables</b>（人格、情緒、價值觀）。</li>
+<li><b>Cognition and personalization</b>：<b>perceived conflict</b>（察覺到有衝突條件）→ <b>felt conflict</b>（情緒上投入，產生焦慮、緊張、敵意）。這一步「定義」衝突是什麼。</li>
+<li><b>Intentions</b>：以特定方式行動的決定（見下表）。</li>
+<li><b>Behavior</b>：雙方實際的言行；可放在 <b>conflict-intensity continuum</b>（從輕微誤解到企圖毀滅對方）。<b>Conflict management</b>：用解決或刺激的技巧把衝突維持在想要的程度。</li>
+<li><b>Outcomes</b>：functional（提升決策品質、創意、自我反省）或 dysfunctional（溝通差、凝聚力下降、內鬥）。</li>
+</ol>
+<h3>Conflict-handling intentions（兩構面）</h3>
+<p><b>Assertiveness</b>（滿足自己利益的程度）× <b>Cooperativeness</b>（滿足對方利益的程度）</p>
+<div class="stack"><table>
+<tr><th>意圖</th><th>Assertive</th><th>Cooperative</th><th>說明</th></tr>
+<tr><td><b>Competing</b></td><td>高</td><td>低</td><td>不管對方，只滿足自己（win-lose）</td></tr>
+<tr><td><b>Collaborating</b></td><td>高</td><td>高</td><td>雙方都想完全滿足彼此（win-win），澄清差異、找互利方案</td></tr>
+<tr><td><b>Avoiding</b></td><td>低</td><td>低</td><td>逃避或壓抑衝突</td></tr>
+<tr><td><b>Accommodating</b></td><td>低</td><td>高</td><td>把對方利益放在自己之上（讓步）</td></tr>
+<tr><td><b>Compromising</b></td><td>中</td><td>中</td><td>雙方各讓一些</td></tr>
+</table></div>
+<h3>Negotiation（談判）</h3>
+<p><b>Negotiation</b>：兩方以上決定如何分配稀少資源的過程。</p>
+<div class="stack"><table>
+<tr><th>特徵</th><th><b>Distributive bargaining</b></th><th><b>Integrative bargaining</b></th></tr>
+<tr><td>目標</td><td>盡量分到最多的餅</td><td>把餅做大，雙方都滿意</td></tr>
+<tr><td>動機</td><td>Win-lose</td><td>Win-win</td></tr>
+<tr><td>焦點</td><td><b>Positions</b>（立場）</td><td><b>Interests</b>（利益）</td></tr>
+<tr><td>資源</td><td><b>Fixed pie</b>（固定）</td><td>可擴大</td></tr>
+<tr><td>資訊分享</td><td>低</td><td>高</td></tr>
+<tr><td>關係長度</td><td>短期</td><td>長期</td></tr>
+</table></div>
+<ul>
+<li>Distributive 名詞：<b>target point</b>（想達成的）、<b>resistance point</b>（最低可接受）、<b>settlement range</b>（雙方 aspiration range 重疊的區間）。<b>First offer</b> 很重要：先開價且開得積極能產生 anchoring 效果。</li>
+<li>Integrative 較能建立長期關係，但需要開放資訊、信任、彈性。</li>
+</ul>
+<h3>Negotiation process（五步）</h3>
+<ol class="step">
+<li><b>Preparation and planning</b>：了解衝突本質、對方、自己的目標，以及 <b>BATNA</b>（best alternative to a negotiated agreement，談不成時的最佳替代方案，決定你可接受的最低值）。</li>
+<li><b>Definition of ground rules</b>：誰談、在哪談、時間限制、議題範圍。</li>
+<li><b>Clarification and justification</b>：說明、補強、解釋自己的立場。</li>
+<li><b>Bargaining and problem solving</b>：真正的討價還價與讓步。</li>
+<li><b>Closure and implementation</b>：把協議正式化、執行。</li>
+</ol>
+<h3>個人差異與社會脈絡</h3>
+<ul>
+<li>Personality：agreeable 的人在 distributive 談判吃虧；extraverts 在 integrative 中可能較好。</li>
+<li>Moods/emotions：表現憤怒在對方選擇少時可能有效；失望可能讓對方讓步。</li>
+<li>Culture、gender：女性為他人談判時表現與男性一樣好，為自己談判時常較保守。</li>
+<li>Social context：<b>reputation</b>（誠信聲譽）和 <b>relationships</b>（長期關係）會影響談判。</li>
+</ul>
+<h3>Third-party negotiations</h3>
+<div class="stack"><table>
+<tr><th>角色</th><th>做什麼</th></tr>
+<tr><td><b>Mediator</b></td><td>中立第三方，用推理、說服、建議替代方案促成協議；<b>沒有決定權</b></td></tr>
+<tr><td><b>Arbitrator</b></td><td>有權<b>做出決定</b>的第三方（可以是自願或強制）</td></tr>
+<tr><td><b>Conciliator</b></td><td>受信任的第三方，在談判雙方間建立<b>非正式溝通</b>聯繫</td></tr>
+</table></div>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Relationship conflict 幾乎都是 dysfunctional。</li>
+<li>Collaborating（高高）≠ compromising（中中）。Accommodating = 低 assertive、高 cooperative。</li>
+<li>Perceived conflict 是「察覺」；felt conflict 是「情緒投入」。</li>
+<li>Distributive = fixed pie、positions；integrative = interests、win-win。</li>
+<li>BATNA 決定你可接受的最低值。</li>
+<li>Mediator 不能做決定；arbitrator 可以。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="14">做 Ch14 練習題 →</a></p>
+</div></section>
+
+<!-- CH16 -->
+<section data-view="ob-16" class="band"><div class="wrap">
+<h2>Ch16 Organizational Culture</h2>
+<p><b>Organizational culture</b>：成員共享的意義系統，讓這個組織和其他組織有所區別。是描述性的（describe），不是評價性的（不同於 job satisfaction）。</p>
+<h3>Competing Values Framework</h3>
+<p>兩個軸：<b>internal vs. external</b> focus，<b>flexibility vs. control</b>。</p>
+<div class="stack"><table>
+<tr><th></th><th>Flexibility</th><th>Control</th></tr>
+<tr><td><b>Internal</b></td><td><b>Clan</b>（collaborate）：像家庭，重團隊、參與、員工發展</td><td><b>Hierarchy</b>（control）：重程序、效率、穩定、一致</td></tr>
+<tr><td><b>External</b></td><td><b>Adhocracy</b>（create）：重創新、冒險、彈性</td><td><b>Market</b>（compete）：重競爭、成果、市場佔有率</td></tr>
+</table></div>
+<h3>Cultures 與 subcultures</h3>
+<ul>
+<li><b>Dominant culture</b>：多數成員共享的 <b>core values</b>（主要價值）。</li>
+<li><b>Subcultures</b>：部門或地區的小文化，反映共同問題或經驗，但保留 dominant culture 的核心價值。</li>
+<li><b>Strong culture</b>：核心價值被強烈持有、廣泛共享。強文化對行為影響大、離職率低，就像 <b>formalization</b>（正式化）的替代品。</li>
+</ul>
+<h3>文化的功能</h3>
+<ul>
+<li>界定邊界（boundary-defining）、給成員認同感（identity）、讓人投入超越自我的事（commitment）、提升社會系統穩定（stability）、作為塑造態度行為的 sense-making 與 control 機制。</li>
+<li><b>Organizational climate</b>：成員對組織與工作環境的共同知覺（例如 safety climate）。文化創造氣候。</li>
+<li>文化影響 innovation 與 <b>sustainability</b>（能長期維持的商業實務）。</li>
+</ul>
+<h3>Culture as a liability（文化的負面）</h3>
+<ul>
+<li><b>Institutionalization</b>：組織本身被賦予價值、不再只是提供產品或服務的工具，讓人難以接受改變。</li>
+<li><b>Barriers to change</b>：環境變化快時，強文化會阻礙改變。</li>
+<li><b>Barriers to diversity</b>：強文化要求從眾，可能排擠不同背景的人。</li>
+<li><b>Barriers to mergers and acquisitions</b>：文化不相容是併購失敗主因。</li>
+</ul>
+<h3>Creating and sustaining culture</h3>
+<ul>
+<li>文化起源於<b>創辦人</b>：雇用想法相同的人、灌輸他們的思考方式、以身作則。</li>
+<li>維持文化三力量：<b>selection</b>（選出 fit 的人；<b>attraction–selection–attrition (ASA)</b>：人會被相似的組織吸引、被選上、不合的人離開）、<b>top management</b>（高層的言行建立規範）、<b>socialization</b>。</li>
+</ul>
+<h3>Socialization 三階段</h3>
+<ol class="step">
+<li><b>Prearrival stage</b>：加入前就已經有的價值觀、態度、期望。</li>
+<li><b>Encounter stage</b>：新進員工看到組織真實樣貌，面對期望與現實落差。</li>
+<li><b>Metamorphosis stage</b>：新進員工調整自己以符合工作團隊價值與規範，產生改變。</li>
+</ol>
+<h3>員工如何學習文化</h3>
+<div class="stack"><table>
+<tr><th>方式</th><th>例子</th></tr>
+<tr><td><b>Stories</b></td><td>創辦人的故事、打破規則的故事、面對危機的故事</td></tr>
+<tr><td><b>Rituals</b>：重複的一系列活動，表達並強化核心價值</td><td>年度頒獎典禮</td></tr>
+<tr><td><b>Symbols</b>（material symbols）</td><td>辦公室大小、公司車、穿著</td></tr>
+<tr><td><b>Language</b></td><td>公司內部的行話、縮寫</td></tr>
+</table></div>
+<h3>影響組織文化：ethical、positive、spiritual</h3>
+<ul>
+<li><b>Ethical culture</b>：高層以身作則、傳達倫理期望、提供倫理訓練、獎勵倫理行為與懲罰不倫理行為、提供保護機制。</li>
+<li><b>Positive organizational culture</b>：<b>building on employee strengths</b>、<b>rewarding more than punishing</b>、<b>emphasizing vitality and growth</b>。限制：不同文化接受度不同、可能被當成強迫。</li>
+<li><b>Workplace spirituality</b>：認識到人有內在生命，會被在社群中做有意義的工作滋養。特徵：<b>sense of purpose</b>、<b>trust and respect</b>、<b>humanistic work practices</b>、<b>toleration of employee expression</b>。批評：缺乏科學基礎、可能強加宗教、和利潤是否相容。</li>
+</ul>
+<h3>Global context</h3>
+<p>組織文化會因國家文化而有不同解讀；跨國公司要對當地規範敏感，同時保持核心價值。</p>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Culture 是「描述」，job satisfaction 是「評價」。</li>
+<li>Clan = internal + flexibility；adhocracy = external + flexibility；market = external + control；hierarchy = internal + control。</li>
+<li>Strong culture 可以取代 formalization。</li>
+<li>Socialization 順序：prearrival → encounter → metamorphosis。Encounter 是「期望與現實衝突」的階段。</li>
+<li>Institutionalization 是文化的 liability，不是 asset。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="16">做 Ch16 練習題 →</a></p>
+</div></section>
+
+<!-- CH17 -->
+<section data-view="ob-17" class="band"><div class="wrap">
+<h2>Ch17 Organizational Change and Stress Management</h2>
+<h3>Forces for change</h3>
+<p>Nature of the workforce、technology、economic shocks、competition、social trends、world politics。</p>
+<ul>
+<li><b>Planned change</b>：有意圖、目標導向的改變活動。目標：提升組織適應環境的能力、改變員工行為。</li>
+<li><b>Change agents</b>：負責管理改變活動的人（可以是內部經理或外部顧問）。</li>
+</ul>
+<h3>Resistance to change（抗拒改變）</h3>
+<div class="grid2">
+<div class="box"><h3>Individual sources</h3><ul><li><b>Habit</b>：依賴習慣</li><li><b>Security</b>：需要安全感</li><li><b>Economic factors</b>：擔心收入減少</li><li><b>Fear of the unknown</b>：怕不確定</li><li><b>Selective information processing</b>：只聽想聽的</li></ul></div>
+<div class="box"><h3>Organizational sources</h3><ul><li><b>Structural inertia</b>：組織內建的穩定機制</li><li><b>Limited focus of change</b>：系統互相牽動</li><li><b>Group inertia</b>：群體規範</li><li><b>Threat to expertise</b></li><li><b>Threat to established power relationships</b></li><li><b>Threat to established resource allocations</b></li></ul></div>
+</div>
+<p class="note">抗拒不一定是壞事：它帶來穩定與可預期性，公開的抗拒也能刺激討論。最好處理的是 <b>overt and immediate</b>（公開、立即）的抗拒；<b>implicit and deferred</b>（隱性、延遲）的最難處理。</p>
+<h3>Overcoming resistance（克服抗拒的戰術）</h3>
+<div class="stack"><table>
+<tr><th>戰術</th><th>說明</th></tr>
+<tr><td><b>Communication</b></td><td>說明改變的理由；抗拒來自資訊錯誤時最有效</td></tr>
+<tr><td><b>Participation</b></td><td>讓反對者參與決策；參與者有專業時有效，但耗時</td></tr>
+<tr><td><b>Building support and commitment</b></td><td>諮商、技能訓練、短期帶薪假</td></tr>
+<tr><td><b>Developing positive relationships</b></td><td>信任主管的人較接受改變</td></tr>
+<tr><td><b>Implementing changes fairly</b></td><td>程序公平、理由清楚</td></tr>
+<tr><td><b>Manipulation and cooptation</b></td><td><b>Manipulation</b>：隱蔽的影響（扭曲事實、選擇性提供資訊）；<b>Cooptation</b>：收買反對團體的領袖，讓他們在決策中擔任重要角色（結合 manipulation 和 participation）。便宜但被發現會失去信任</td></tr>
+<tr><td><b>Selecting people who accept change</b></td><td>選擇 openness 高、正向自我概念、容忍風險的人</td></tr>
+<tr><td><b>Coercion</b></td><td>直接威脅或強迫（調職、不升遷、差的推薦信）</td></tr>
+</table></div>
+<h3>管理組織改變的四種方法</h3>
+<h3>1. Lewin's three-step model</h3>
+<ol class="step">
+<li><b>Unfreezing</b>：打破現狀。增加 <b>driving forces</b>（推動改變的力量）、減少 <b>restraining forces</b>（阻礙改變的力量）、或兩者並用。</li>
+<li><b>Movement</b>：轉變到新狀態。</li>
+<li><b>Refreezing</b>：讓新狀態穩定、持久（用正式機制取代臨時力量）。</li>
+</ol>
+<h3>2. Kotter's eight-step plan</h3>
+<ol class="step">
+<li>建立急迫感（sense of urgency）。</li>
+<li>組成有足夠權力的聯盟（coalition）領導改變。</li>
+<li>建立新願景與策略。</li>
+<li>在組織中溝通願景。</li>
+<li>授權他人執行願景：移除障礙、鼓勵冒險與創意。</li>
+<li>規劃並創造短期勝利（short-term wins）。</li>
+<li>鞏固改善、重新評估、做必要調整。</li>
+<li>強化改變：讓新行為與組織成功連結（對應 Lewin 的 refreezing）。</li>
+</ol>
+<p class="note">Kotter 前四步延伸 unfreezing；5–7 步對應 movement；第 8 步對應 refreezing。</p>
+<h3>3. Action research</h3>
+<p>根據系統性蒐集的資料，選擇改變行動的改變過程。五步：<b>diagnosis → analysis → feedback → action → evaluation</b>。優點：以問題為中心、員工參與減少抗拒。</p>
+<h3>4. Organizational development (OD)</h3>
+<p>以人本、民主價值為基礎，促進組織效能與員工福祉的改變方法集合。</p>
+<div class="stack"><table>
+<tr><th>技術</th><th>說明</th></tr>
+<tr><td><b>Sensitivity training</b>（T-groups）</td><td>透過無結構的群體互動改變行為</td></tr>
+<tr><td><b>Survey feedback</b></td><td>用問卷找出成員認知的差異並解決</td></tr>
+<tr><td><b>Process consultation (PC)</b></td><td>外部顧問幫經理人察覺、理解、處理「流程」事件</td></tr>
+<tr><td><b>Team building</b></td><td>用高互動的群體活動增加信任與開放</td></tr>
+<tr><td><b>Intergroup development</b></td><td>改變群體彼此的態度、刻板印象與知覺</td></tr>
+<tr><td><b>Appreciative inquiry (AI)</b></td><td>找出組織的<b>優勢</b>並在此基礎上改善。四步：<b>discovery → dreaming → design → destiny</b></td></tr>
+</table></div>
+<h3>Facilitating change（促進改變的三種方法）</h3>
+<ul>
+<li><b>Managing paradox</b>：<b>paradox theory</b> 指出組織中的矛盾（例如穩定 vs. 改變）無法消除，要持續平衡。</li>
+<li><b>Stimulating innovation</b>：<b>innovation</b> 是應用在產品、流程或服務上的新點子。來源：structural variables（有機式結構、資源充足、部門間溝通多）、culture（鼓勵實驗、容許失敗）、human resources（訓練、工作保障）。<b>Idea champions</b>：積極推動新點子、爭取支持、克服抗拒的人。</li>
+<li><b>Creating a learning organization</b>：持續有能力適應與改變的組織。</li>
+</ul>
+<h3>Stress at work</h3>
+<p><b>Stress</b>：面對與想要的事物有關的需求、限制或機會時產生的不愉快心理歷程。</p>
+<div class="grid2">
+<div class="box"><h3>Challenge stressors</h3><p>與工作量、時間壓力、截止日期有關的壓力。可能帶來成長與較好績效。</p></div>
+<div class="box"><h3>Hindrance stressors</h3><p>阻礙達成目標的壓力（官僚、繁文縟節、辦公室政治、職責不清）。較傷害績效與滿意度。</p></div>
+</div>
+<ul>
+<li><b>Demands</b>：工作中需要持續身心努力的責任、壓力、義務、不確定性。</li>
+<li><b>Resources</b>：個人可控制、可用來解決需求的事物。資源充足能緩衝壓力。</li>
+<li><b>Allostasis</b>：為了回應壓力而調整行為與態度，以達成穩定狀態的過程。</li>
+</ul>
+<h3>Potential sources of stress</h3>
+<div class="stack"><table>
+<tr><th>來源</th><th>內容</th></tr>
+<tr><td><b>Environmental factors</b></td><td>Economic uncertainty、political uncertainty、technological change</td></tr>
+<tr><td><b>Organizational factors</b></td><td><b>Task demands</b>（工作設計、工作條件）、<b>role demands</b>（角色衝突、角色過載、角色模糊）、<b>interpersonal demands</b>（缺乏社會支持、人際關係差）</td></tr>
+<tr><td><b>Personal factors</b></td><td>Family issues、personal economic problems、personality</td></tr>
+</table></div>
+<p>Individual differences 會調節壓力：<b>perception</b>、<b>job experience</b>、<b>social support</b>、<b>personality</b>（neuroticism 高 → 較易感受壓力）。壓力是<b>累加</b>的。文化也有差異。</p>
+<h3>Consequences of stress（症狀）</h3>
+<ul>
+<li><b>Physiological symptoms</b>：心跳、血壓、頭痛、心臟病風險上升。</li>
+<li><b>Psychological symptoms</b>：工作不滿意（最簡單、最明顯）、焦慮、無聊、拖延、易怒。</li>
+<li><b>Behavioral symptoms</b>：生產力改變、缺勤、離職、飲食習慣改變、抽菸喝酒增加、說話變快、睡眠問題。</li>
+</ul>
+<h3>Managing stress</h3>
+<div class="grid2">
+<div class="box"><h3>Individual approaches</h3><ul><li>Time-management techniques</li><li>Physical exercise</li><li>Relaxation techniques（冥想、mindfulness）</li><li>Social support networks</li></ul></div>
+<div class="box"><h3>Organizational approaches</h3><ul><li>Selection and placement</li><li>Training</li><li>Goal setting</li><li>Redesigning jobs</li><li>Employee involvement</li><li>Organizational communication</li><li>Employee sabbaticals</li><li><b>Wellness programs</b>：組織支持的、關注員工整體身心狀況的計畫</li></ul></div>
+</div>
+<div class="box red">
+<h3>考試陷阱</h3>
+<ul>
+<li>Lewin 三步：unfreezing → movement → refreezing。增加 driving forces 或減少 restraining forces 都是 unfreezing。</li>
+<li>Cooptation = 收買反對者領袖讓他「參與」；manipulation = 隱蔽影響。</li>
+<li>Appreciative inquiry 看「優勢」，不是找問題；四步 4D：discovery、dreaming、design、destiny。</li>
+<li>Challenge stressors 可能是好的；hindrance stressors 是壞的。</li>
+<li>Role demands 屬於 organizational factors，不是 personal factors。</li>
+<li>工作不滿意是「psychological」症狀；缺勤離職是「behavioral」症狀。</li>
+</ul>
+</div>
+<p><a href="#ob-quiz" data-ob="17">做 Ch17 練習題 →</a></p>
+</div></section>
+
+<!-- OB QUIZ -->
+<section data-view="ob-quiz" class="band"><div class="wrap">
+<h2>Organizational Behavior practice questions</h2>
+<p class="note">英文單選題，答完立刻看中文解析。進度與錯題和其他兩科分開記。模擬考從全部題目隨機抽 40 題。</p>
+<div class="qhead" id="obfilters"></div>
+<div class="qhead"><button id="obmock" type="button">開始模擬考 40 題</button><button id="obreset" type="button" class="ghost">清除作答紀錄</button></div>
+<div id="obqbox"></div>
+</div></section>
+
 </main>
-<footer class="band"><div class="wrap">作業研究內容整理自課堂投影片（Anderson et al., An Introduction to Management Science, Ch10–13, 15）；行銷學內容整理自 W7、W11、W13、W14 課堂投影片。</div></footer>
+<footer class="band"><div class="wrap">作業研究內容整理自課堂投影片（Anderson et al., An Introduction to Management Science, Ch10–13, 15）；行銷學內容整理自 W7、W11、W13、W14 課堂投影片；組織行為內容整理自 Robbins &amp; Judge《Essentials of Organizational Behavior》Ch1–7、9、11、12、14、16、17。</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -1815,6 +2931,319 @@ const MQ=[
 ["W14","Top service companies that are 'customer obsessed' and see the world from the customer's point of view practice",["customer-centricity","internal marketing","differential pricing","line filling"],"Best practices 之一：customer-centricity。"]
 ];
 
+const OQ=[
+[1,"The field of study that investigates the impact that individuals, groups, and structure have on behavior within organizations is called",["organizational behavior","social psychology","human resource management","organizational development"],"OB 的定義：individuals、groups、structure 對組織內行為的影響。"],
+[1,"Someone who gets things done through other people, makes decisions, allocates resources, and directs the activities of others is a(n)",["manager","entrepreneur","change agent","mentor"],"Manager 的定義：透過他人完成工作。"],
+[1,"According to Luthans' research, managers who were promoted fastest (successful managers) spent most of their time on",["networking","communication","traditional management","human resource management"],"Successful = 升遷快 → networking；effective = 績效好 → communication。"],
+[1,"Effective managers (those with the best performance) spent the most time on",["communication","networking","traditional management","socializing outside work"],"Effective managers 花最多時間在 communication。"],
+[1,"Basing managerial decisions on the best available scientific evidence is called",["evidence-based management","intuitive decision making","bounded rationality","systematic intuition"],"EBM：用最好的科學證據做決策。"],
+[1,"Which behavioral science discipline has contributed most to OB at the individual level of analysis (learning, motivation, personality, perception)?",["psychology","sociology","anthropology","political science"],"Psychology 主要在 individual level。"],
+[1,"The discipline that blends concepts from psychology and sociology to focus on people's influence on one another is",["social psychology","anthropology","economics","sociology"],"Social psychology = psychology + sociology，看人如何影響彼此。"],
+[1,"The study of societies to learn about human beings and their activities, contributing comparative values and cross-cultural analysis to OB, is",["anthropology","psychology","social psychology","economics"],"Anthropology：比較價值觀、比較態度、跨文化分析。"],
+[1,"Situational factors that make the relationship between two variables change are called",["contingency variables","dependent variables","independent variables","constants"],"OB 很少有絕對法則，contingency variables 就是「看情況」的那些因素。"],
+[1,"An area of OB research that studies how organizations develop human strengths, foster vitality and resilience, and unlock potential is",["positive organizational scholarship","evidence-based management","organizational development","behavioral ethics"],"POS（positive organizational behavior）研究人的優勢與潛能。"],
+[1,"Discretionary behavior that is not part of an employee's formal job requirements but contributes to the psychological and social environment of the workplace is",["organizational citizenship behavior","task performance","withdrawal behavior","counterproductive work behavior"],"OCB：非正式要求、自發、有助組織的行為。"],
+[1,"Being late, absent, or quitting are all examples of",["withdrawal behavior","organizational citizenship behavior","task performance","group cohesion"],"Withdrawal behavior：員工讓自己與組織保持距離。"],
+[1,"An organization is productive if it achieves its goals by transforming inputs to outputs at the lowest cost. Achieving goals is called ____ and doing so at low cost is called ____.",["effectiveness; efficiency","efficiency; effectiveness","productivity; survival","performance; cohesion"],"Effectiveness = 達成目標；efficiency = 低成本。"],
+[1,"In the OB model, which of the following is an outcome at the organizational level?",["survival","withdrawal behavior","group cohesion","task performance"],"Organizational-level outcomes：productivity、survival。"],
+[1,"In the OB model, personality and values are best classified as",["inputs","processes","outcomes","contingencies"],"Individual-level inputs：diversity、personality、values。"],
+[1,"An employee who works abroad frequently on short-term assignments without relocating is called a(n)",["flexpatriate","expatriate","anchored employee","virtual employee"],"Flexpatriate：常出差到國外但不搬家。"],
+[1,"Situations in which individuals are required to define right and wrong conduct are called",["ethical dilemmas and ethical choices","contingency variables","attribution errors","conflicts of interest"],"Ethical dilemmas and ethical choices。"],
+[1,"Which of the following is NOT one of the employability skills emphasized in the OB text?",["programming","critical thinking","collaboration","social responsibility"],"五項：critical thinking、communication、collaboration、knowledge application and analysis、social responsibility。"],
+[2,"Differences in easily perceived characteristics, such as gender, race, ethnicity, age, or disability, are called",["surface-level diversity","deep-level diversity","cultural identity","faultlines"],"Surface-level：容易看到的特徵。"],
+[2,"Differences in values, personality, and work preferences that become progressively more important for determining similarity as people get to know one another are",["deep-level diversity","surface-level diversity","biographical characteristics","intellectual abilities"],"Deep-level：價值觀、人格、工作偏好。"],
+[2,"Noting a difference between things is not necessarily bad; however, judging someone on the basis of our perception about the group to which they belong is",["stereotyping","attribution","contrast effect","selective perception"],"Stereotyping：用群體印象評斷個人。"],
+[2,"A female engineer worries that she will be evaluated according to a negative stereotype about women in engineering, and her test performance suffers. This is",["stereotype threat","stereotyping","discrimination","incivility"],"Stereotype threat：被刻板印象者自己的擔心。"],
+[2,"Disrespectful treatment, including behaving in an aggressive manner, interrupting the person, or ignoring their opinions, is a form of discrimination called",["incivility","intimidation","exclusion","mockery and insults"],"Incivility：不尊重的對待。"],
+[2,"Research on age and job performance shows that",["age and job performance are largely unrelated","older workers perform much worse","younger workers have lower turnover","older workers are absent more often"],"年齡與績效幾乎無關；年長者 OCB 多、缺勤少、離職低。"],
+[2,"Personal characteristics such as age, sex, race, and length of tenure that are objective and easily obtained from personnel records are",["biographical characteristics","deep-level characteristics","personality traits","intellectual abilities"],"Biographical characteristics 從人事資料就能取得。"],
+[2,"An individual's current capacity to perform the various tasks in a job is called",["ability","aptitude","personality","motivation"],"Ability 的定義。"],
+[2,"The capacity to do mental activities such as thinking, reasoning, and problem solving is",["intellectual abilities","physical abilities","emotional intelligence","core self-evaluation"],"Intellectual abilities。"],
+[2,"An overall factor of intelligence, as suggested by the positive correlations among specific intellectual ability dimensions, is called",["general mental ability (GMA)","emotional intelligence","verbal comprehension","perceptual speed"],"GMA：整體的智力因素。"],
+[2,"The ability to use logic and assess the implications of an argument is",["deductive reasoning","inductive reasoning","spatial visualization","perceptual speed"],"Deductive：用邏輯評估論點。Inductive：找出問題的邏輯順序後解決。"],
+[2,"A market researcher who must identify a logical sequence in a problem and then solve it is using",["inductive reasoning","deductive reasoning","memory","number aptitude"],"Inductive reasoning：找出邏輯順序。"],
+[2,"Dynamic strength, trunk strength, static strength, and explosive strength are",["strength factors of physical ability","flexibility factors","intellectual abilities","deep-level characteristics"],"Physical abilities 的 strength factors。"],
+[2,"Perceived divisions that split groups into two or more subgroups based on individual differences such as sex, race, age, or work experience are called",["faultlines","subcultures","outgroups","stereotypes"],"Faultlines：依特徵自然分成次群體的界線。"],
+[2,"The process and programs by which managers make everyone more aware of and sensitive to the needs and differences of others is called",["diversity management","affirmative action","socialization","organizational development"],"Diversity management 的定義。"],
+[2,"Disabilities that are not observable, such as sensory disabilities, chronic illness, or psychiatric impairments, are called",["hidden disabilities","deep-level diversity","faultlines","physical abilities"],"Hidden disabilities。"],
+[2,"Which statement about tenure is supported by research?",["Tenure is negatively related to absenteeism and turnover","Tenure is unrelated to performance","Tenure increases absenteeism","Longer tenure predicts higher turnover"],"年資與績效正相關，與缺勤、離職負相關。"],
+[3,"Evaluative statements, either favorable or unfavorable, about objects, people, or events are",["attitudes","values","emotions","perceptions"],"Attitudes 的定義。"],
+[3,"The statement 'My pay is low' reflects which component of an attitude?",["cognitive","affective","behavioral","evaluative"],"Cognitive = 意見或信念。"],
+[3,"The statement 'I am angry over how little I'm paid' reflects which component of an attitude?",["affective","cognitive","behavioral","normative"],"Affective = 情緒感受。"],
+[3,"'I'm going to look for another job that pays better' reflects which component of an attitude?",["behavioral","cognitive","affective","perceptual"],"Behavioral = 行為意圖。"],
+[3,"Incompatibility between two or more attitudes or between behavior and attitudes is called",["cognitive dissonance","emotional dissonance","role conflict","attribution error"],"Cognitive dissonance（Festinger）。"],
+[3,"The degree to which people identify with their job, actively participate in it, and consider their performance important to self-worth is",["job involvement","organizational commitment","job satisfaction","perceived organizational support"],"Job involvement 的定義。"],
+[3,"Employees' belief in the degree to which they affect their work environment, their competence, the meaningfulness of their job, and their perceived autonomy is",["psychological empowerment","job involvement","core self-evaluation","self-efficacy"],"Psychological empowerment。"],
+[3,"The degree to which employees believe the organization values their contribution and cares about their well-being is",["perceived organizational support","organizational commitment","employee engagement","job satisfaction"],"POS：員工覺得組織在乎他。"],
+[3,"The degree to which an employee identifies with a particular organization and its goals and wishes to maintain membership is",["organizational commitment","job involvement","employee engagement","perceived organizational support"],"Organizational commitment。"],
+[3,"Asking employees 'All things considered, how satisfied are you with your job?' on a 1 to 5 scale is the",["single global rating","summation of job facets","critical incident technique","360-degree feedback"],"只問一題 = single global rating。"],
+[3,"Which job facet do people typically report being most satisfied with?",["the work itself","pay","promotion opportunities","company policies"],"多數人對 work itself 最滿意，對 pay、promotion 最不滿。"],
+[3,"Research on pay and job satisfaction suggests that",["once an individual reaches a comfortable standard of living, the relationship between pay and satisfaction virtually disappears","more pay always increases satisfaction proportionally","pay is the strongest cause of job satisfaction","pay is unrelated to satisfaction at all income levels"],"達到舒適生活後，薪水與滿意度關係就變弱。"],
+[3,"People who believe in their inner worth and basic competence are higher in",["core self-evaluation","self-monitoring","Machiavellianism","need for affiliation"],"CSE 高的人較滿意。"],
+[3,"An organization's self-regulated actions to benefit society or the environment beyond what is required by law is",["corporate social responsibility","organizational citizenship behavior","perceived organizational support","sustainability reporting"],"CSR 的定義。"],
+[3,"A dissatisfied employee actively and constructively tries to improve conditions by suggesting improvements and discussing problems with superiors. This response is",["voice","loyalty","exit","neglect"],"Active + constructive = voice。"],
+[3,"A dissatisfied employee passively but optimistically waits for conditions to improve and speaks up for the organization. This response is",["loyalty","voice","neglect","exit"],"Passive + constructive = loyalty。"],
+[3,"Chronic absenteeism, lateness, reduced effort, and increased error rate are examples of which response to dissatisfaction?",["neglect","exit","voice","loyalty"],"Passive + destructive = neglect。"],
+[3,"A dissatisfied employee looks for a new position and then resigns. This is",["exit","voice","neglect","loyalty"],"Active + destructive = exit。"],
+[3,"Actions that actively damage the organization, including stealing, behaving aggressively toward coworkers, or being late or absent, are",["counterproductive work behavior","organizational citizenship behavior","withdrawal behavior only","task performance"],"CWB 的定義。"],
+[3,"In the exit-voice-loyalty-neglect framework, which two responses are constructive?",["voice and loyalty","exit and neglect","exit and voice","loyalty and neglect"],"Constructive：voice、loyalty。"],
+[4,"A broad range of feelings that people experience, encompassing both emotions and moods, is called",["affect","mood","emotional labor","affect intensity"],"Affect 是總稱。"],
+[4,"Intense feelings directed at someone or something are",["emotions","moods","attitudes","values"],"Emotions：強烈、有對象。"],
+[4,"Feelings that tend to be less intense than emotions and often arise without a specific event acting as a stimulus are",["moods","emotions","attitudes","felt emotions"],"Moods：較弱、沒有特定原因。"],
+[4,"Compared with moods, emotions are",["more brief, caused by a specific event, and more action-oriented","longer-lasting and more cognitive","less intense and general","rarely accompanied by facial expressions"],"Emotions 短暫、有原因、偏行動；moods 持久、偏認知。"],
+[4,"The finding that, at zero input (when nothing in particular is going on), most individuals experience a mildly positive mood is called",["positivity offset","positive affect","emotional contagion","illusory correlation"],"Positivity offset。"],
+[4,"Emotions that have moral implications because of our instant judgment of the situation that evokes them are",["moral emotions","felt emotions","displayed emotions","negative affect"],"Moral emotions。"],
+[4,"Individual differences in the strength with which individuals experience their emotions are called",["affect intensity","emotional intelligence","positivity offset","emotional stability"],"Affect intensity。"],
+[4,"The belief that weather strongly affects people's moods, which research does not support, is an example of",["illusory correlation","positivity offset","emotional contagion","hindsight bias"],"Illusory correlation：以為兩件事有關但實際上無關。"],
+[4,"An employee's expression of organizationally desired emotions during interpersonal transactions at work is",["emotional labor","emotional intelligence","emotion regulation","emotional contagion"],"Emotional labor。"],
+[4,"Emotions that an organization requires workers to show and considers appropriate in a given job are",["displayed emotions","felt emotions","moral emotions","basic emotions"],"Displayed emotions = 組織要求的。"],
+[4,"A flight attendant hides her irritation and smiles at a rude passenger without changing how she feels inside. This is",["surface acting","deep acting","cognitive reappraisal","emotional contagion"],"Surface acting：只改外表，不改內心。"],
+[4,"Trying to modify one's true inner feelings based on display rules is",["deep acting","surface acting","emotional suppression","social sharing"],"Deep acting：真的去改變感受。"],
+[4,"Inconsistencies between the emotions we feel and the emotions we project are called",["emotional dissonance","cognitive dissonance","role conflict","affect intensity"],"Emotional dissonance：felt ≠ displayed。"],
+[4,"A model suggesting that workplace events cause emotional reactions on the part of employees, which then influence workplace attitudes and behaviors, is",["affective events theory","the cascading model of emotional intelligence","attribution theory","social learning theory"],"AET：events → emotional reactions → attitudes & behaviors。"],
+[4,"The ability to detect and manage emotional cues and information is",["emotional intelligence","emotion regulation","affect intensity","self-monitoring"],"EI 的定義。"],
+[4,"In the cascading model of emotional intelligence, the step most influenced by emotional stability is",["regulating emotions","perceiving emotions","understanding emotions","displaying emotions"],"Perceive ← conscientiousness；understand ← cognitive ability；regulate ← emotional stability。"],
+[4,"After losing his job, Ken reframes the situation as an opportunity to pursue the career he always wanted. This emotion regulation technique is",["cognitive reappraisal","emotional suppression","social sharing","surface acting"],"Cognitive reappraisal：重新詮釋情境。"],
+[4,"Blocking or ignoring one's initial emotional responses to situations is",["emotional suppression","deep acting","cognitive reappraisal","social sharing"],"Emotional suppression；一般效果較差，危機中有用。"],
+[4,"Venting to a coworker after a heated exchange with your manager is an example of",["social sharing","emotional suppression","surface acting","cognitive reappraisal"],"Social sharing（venting）。"],
+[4,"The ability of emotions to pass from one person to another, such as a customer catching an employee's good mood, is",["emotional contagion","emotional labor","affect intensity","positivity offset"],"Emotional contagion。"],
+[5,"The sum of ways in which an individual reacts to and interacts with others is",["personality","values","attitudes","ability"],"Personality 的定義。"],
+[5,"Holland's personality–job fit theory identifies how many personality types?",["six","four","five","sixteen"],"RIASEC 六型。"],
+[5,"The fit between an individual's values and the culture of an organization is",["person–organization fit","person–job fit","trait activation","situation strength"],"Person–organization fit。"],
+[5,"Which personality assessment classifies people into 16 types using four dichotomies such as E/I and S/N?",["Myers-Briggs Type Indicator","Big Five Model","Dark Triad","HEXACO"],"MBTI：E/I、S/N、T/F、J/P。"],
+[5,"A major criticism of the MBTI is that",["it forces people into one type or another and is not a valid predictor of job performance","it has too many dimensions","it measures only abilities","it is based on observer ratings only"],"MBTI 硬分兩類、不適合甄選。"],
+[5,"Which Big Five trait is the best predictor of job performance across occupations?",["conscientiousness","extraversion","openness to experience","agreeableness"],"Conscientiousness 最能預測績效。"],
+[5,"A person who is responsible, dependable, persistent, and organized scores high on",["conscientiousness","agreeableness","emotional stability","openness to experience"],"Conscientiousness 的描述。"],
+[5,"A person who is calm, self-confident, and secure scores high on",["emotional stability","extraversion","agreeableness","conscientiousness"],"Emotional stability（反面 neuroticism）。"],
+[5,"A person who is cooperative, warm, and trusting scores high on",["agreeableness","extraversion","openness to experience","conscientiousness"],"Agreeableness。"],
+[5,"A person who is imaginative, artistically sensitive, and intellectual scores high on",["openness to experience","conscientiousness","emotional stability","agreeableness"],"Openness to experience。"],
+[5,"The degree to which an individual is pragmatic, maintains emotional distance, and believes that ends can justify means is",["Machiavellianism","narcissism","psychopathy","self-monitoring"],"Mach：目的合理化手段。"],
+[5,"The tendency to be arrogant, have a grandiose sense of self-importance, require excessive admiration, and have a sense of entitlement is",["narcissism","Machiavellianism","psychopathy","proactive personality"],"Narcissism。"],
+[5,"The tendency for a lack of concern for others and a lack of guilt or remorse when one's actions cause harm is",["psychopathy","narcissism","Machiavellianism","low agreeableness"],"Psychopathy。"],
+[5,"A personality trait that measures an individual's ability to adjust behavior to external, situational factors is",["self-monitoring","core self-evaluation","proactive personality","emotional stability"],"Self-monitoring。"],
+[5,"People who identify opportunities, show initiative, take action, and persevere until meaningful change occurs have a",["proactive personality","high self-monitoring personality","Type A personality","high Machiavellian personality"],"Proactive personality。"],
+[5,"According to situation strength theory, personality translates into behavior most strongly in",["weak situations","strong situations","highly regulated jobs","situations with severe consequences"],"弱情境 → 人格影響大。"],
+[5,"Which is NOT one of the components of situation strength?",["creativity","clarity","consistency","consequences"],"四要素：clarity、consistency、constraints、consequences。"],
+[5,"A theory that predicts some situations, events, or interventions 'activate' a trait more than others is",["trait activation theory","situation strength theory","attribution theory","social learning theory"],"TAT。"],
+[5,"Desirable end-states of existence, such as a comfortable life or family security, are",["terminal values","instrumental values","core values","espoused values"],"Terminal = 終極狀態。"],
+[5,"Preferable modes of behavior or means of achieving one's terminal values, such as being honest or ambitious, are",["instrumental values","terminal values","cultural values","work values"],"Instrumental = 手段。"],
+[5,"In Hofstede's framework, the extent to which people in a country accept that power in institutions is distributed unequally is",["power distance","uncertainty avoidance","masculinity","long-term orientation"],"Power distance。"],
+[5,"A national culture attribute describing the extent to which people prefer structured over unstructured situations is",["uncertainty avoidance","power distance","collectivism","short-term orientation"],"Uncertainty avoidance。"],
+[5,"A national culture that emphasizes the future, thrift, and persistence is high on",["long-term orientation","masculinity","power distance","individualism"],"Long-term orientation。"],
+[5,"Which framework extended Hofstede's work with dimensions such as assertiveness, humane orientation, and performance orientation?",["GLOBE","MBTI","HEXACO","Rokeach Value Survey"],"GLOBE framework。"],
+[6,"The process by which individuals organize and interpret their sensory impressions to give meaning to their environment is",["perception","attribution","decision making","cognition"],"Perception 的定義。"],
+[6,"An attempt to determine whether an individual's behavior is internally or externally caused is",["attribution theory","selective perception","contrast effect","expectancy theory"],"Attribution theory。"],
+[6,"Whether an individual displays different behaviors in different situations refers to",["distinctiveness","consensus","consistency","stability"],"Distinctiveness：不同情境是否不同。"],
+[6,"If everyone who faces a similar situation responds in the same way, the behavior shows high",["consensus","distinctiveness","consistency","reliability"],"Consensus：其他人也一樣 → 高 consensus → external。"],
+[6,"An employee has been late every day for months. In attribution theory, this high ____ leads observers to make an ____ attribution.",["consistency; internal","consistency; external","distinctiveness; internal","consensus; internal"],"高 consistency → internal。"],
+[6,"The tendency to underestimate the influence of external factors and overestimate the influence of internal factors when judging others' behavior is",["fundamental attribution error","self-serving bias","halo effect","hindsight bias"],"Fundamental attribution error：判斷別人時。"],
+[6,"The tendency for individuals to attribute their own successes to internal factors and put the blame for failures on external factors is",["self-serving bias","fundamental attribution error","overconfidence bias","confirmation bias"],"Self-serving bias：看自己時。"],
+[6,"Drawing a general positive impression about an individual on the basis of a single characteristic such as intelligence is the",["halo effect","horns effect","contrast effect","stereotyping"],"Halo：一個好特質推全部好。"],
+[6,"A job candidate receives a better evaluation because she was interviewed right after several weak candidates. This is a",["contrast effect","halo effect","self-serving bias","stereotype"],"Contrast effect：受其他人比較影響。"],
+[6,"People selectively interpreting what they see on the basis of their interests, background, experience, and attitudes is",["selective perception","stereotyping","projection","anchoring"],"Selective perception。"],
+[6,"A discrepancy between the current state of affairs and some desired state is a",["problem","decision","constraint","criterion"],"Problem 的定義。"],
+[6,"A decision-making model that describes how individuals should behave to maximize some outcome, assuming complete information and clear preferences, is the",["rational decision-making model","bounded rationality model","intuitive model","garbage-can model"],"Rational model 的假設。"],
+[6,"Making decisions by constructing simplified models that extract essential features from problems without capturing all their complexity is",["bounded rationality","intuition","utilitarianism","escalation of commitment"],"Bounded rationality（Simon）。"],
+[6,"Seeking solutions that are satisfactory and sufficient rather than optimal is called",["satisficing","optimizing","anchoring","nudging"],"Bounded rationality → satisfice。"],
+[6,"An unconscious process created out of distilled experience is",["intuitive decision making","rational decision making","bounded rationality","confirmation bias"],"Intuitive decision making。"],
+[6,"A tendency to fixate on initial information and fail to adequately adjust for subsequent information is",["anchoring bias","availability bias","confirmation bias","randomness error"],"Anchoring bias。"],
+[6,"A manager seeks out only information that reaffirms her past choice and discounts information that contradicts it. This is",["confirmation bias","anchoring bias","hindsight bias","risk aversion"],"Confirmation bias（selective perception 的一種）。"],
+[6,"Overestimating the risk of air travel after hearing news of a plane crash reflects",["availability bias","anchoring bias","escalation of commitment","contrast effect"],"Availability bias：依容易想到的資訊判斷。"],
+[6,"Continuing to invest more money in a failing project despite clear evidence that it is not working is",["escalation of commitment","overconfidence bias","risk aversion","hindsight bias"],"Escalation of commitment。"],
+[6,"Believing that we can predict the outcome of random events, such as wearing a lucky shirt to an important meeting, is",["randomness error","hindsight bias","availability bias","anchoring bias"],"Randomness error。"],
+[6,"The tendency to believe falsely, after the outcome is known, that one would have accurately predicted it is",["hindsight bias","overconfidence bias","confirmation bias","randomness error"],"Hindsight bias。"],
+[6,"Preferring a sure thing over a risky outcome with a higher expected value is",["risk aversion","escalation of commitment","anchoring bias","utilitarianism"],"Risk aversion。"],
+[6,"An ethical perspective in which decisions are made solely on the basis of their outcomes, ideally to provide the greatest good for the greatest number, is",["utilitarianism","rights","justice","behavioral ethics"],"Utilitarianism。"],
+[6,"An ethical criterion that protects whistle-blowers by respecting basic rights such as privacy, free speech, and due process is",["rights","utilitarianism","justice","efficiency"],"Rights 準則。"],
+[6,"In the three-stage model of creativity, the stage when possible solutions to a problem incubate in an individual's mind is",["information gathering","problem formulation","idea generation","idea evaluation"],"Information gathering = 醞釀。"],
+[6,"Creative outcomes (innovation) must be both",["novel and useful","cheap and fast","radical and risky","popular and simple"],"Creativity：novel + useful。"],
+[6,"Which of the following is an organizational constraint on decision making?",["system-imposed time constraints","conscientiousness","gender","mental ability"],"Organizational constraints：performance evaluation、reward systems、formal regulations、time constraints、historical precedents。"],
+[7,"The processes that account for an individual's intensity, direction, and persistence of effort toward attaining a goal are",["motivation","engagement","self-efficacy","job involvement"],"Motivation 三要素。"],
+[7,"The element of motivation that describes how long a person can maintain effort is",["persistence","intensity","direction","valence"],"Persistence = 能維持多久。"],
+[7,"In Maslow's hierarchy of needs, the highest level is",["self-actualization","esteem","social","safety"],"Physiological → safety → social → esteem → self-actualization。"],
+[7,"In Maslow's hierarchy, which needs are satisfied mainly externally (lower-order)?",["physiological and safety needs","social and esteem needs","esteem and self-actualization needs","social and self-actualization needs"],"Lower-order = physiological、safety。"],
+[7,"According to Herzberg's two-factor theory, salary, supervision, and company policies are",["hygiene factors","motivators","growth needs","intrinsic factors"],"Hygiene factors 只能消除不滿。"],
+[7,"According to Herzberg, the opposite of 'satisfaction' is",["no satisfaction","dissatisfaction","neglect","no dissatisfaction"],"滿意的反面是沒有滿意；不滿的反面是沒有不滿。"],
+[7,"People with a high need for achievement prefer jobs that",["offer personal responsibility, feedback, and moderate risk","are extremely difficult with low odds of success","are very easy and certain","involve close supervision and little feedback"],"高 nAch 偏好中等難度、個人責任、回饋。"],
+[7,"The need to make others behave in a way they would not have otherwise is",["need for power","need for achievement","need for affiliation","need for autonomy"],"nPow。"],
+[7,"Self-determination theory proposes that people need",["autonomy, competence, and relatedness","safety, esteem, and achievement","existence, relatedness, and growth","power, affiliation, and achievement"],"SDT 三需求。"],
+[7,"A theory suggesting that introducing extrinsic rewards for work that was previously intrinsically rewarding tends to decrease overall motivation is",["cognitive evaluation theory","self-concordance theory","reinforcement theory","equity theory"],"CET。"],
+[7,"The degree to which people's reasons for pursuing goals are consistent with their interests and core values is",["self-concordance","self-efficacy","self-monitoring","self-actualization"],"Self-concordance。"],
+[7,"According to goal-setting theory, the highest performance results from goals that are",["specific and difficult, with feedback","vague and easy","general such as 'do your best'","set only by managers without feedback"],"Specific + difficult + feedback。"],
+[7,"Employees who strive for advancement and accomplishment and approach conditions that move them closer to desired goals have a",["promotion focus","prevention focus","need for affiliation","external locus of control"],"Promotion focus vs. prevention focus（履行責任、避免失敗）。"],
+[7,"A program that encompasses specific goals, participatively set, for an explicit time period, with feedback on goal progress, is",["management by objectives (MBO)","job enrichment","management by exception","action research"],"MBO 四要素。"],
+[7,"An individual's belief that he or she is capable of performing a task is",["self-efficacy","self-esteem","core self-evaluation","self-concordance"],"Self-efficacy。"],
+[7,"According to Bandura, the most important source of increasing self-efficacy is",["enactive mastery","vicarious modeling","verbal persuasion","arousal"],"Enactive mastery：親身經驗。"],
+[7,"A manager's high expectations of an employee lead the employee to perform better. This is the",["Pygmalion effect","Galatea effect","halo effect","Hawthorne effect"],"Pygmalion = 別人的期望；Galatea = 自己的期望。"],
+[7,"A theory that argues behavior is a function of its consequences and that reinforced behavior tends to be repeated is",["operant conditioning","expectancy theory","goal-setting theory","self-determination theory"],"Operant conditioning（Skinner）。"],
+[7,"The view that people can learn through both observation and direct experience is",["social learning theory","behaviorism","cognitive evaluation theory","equity theory"],"Social learning theory。"],
+[7,"In expectancy theory, the degree to which an individual believes that performing at a particular level will lead to a desired outcome is",["instrumentality","expectancy","valence","equity"],"Performance → reward = instrumentality。"],
+[7,"In expectancy theory, the degree to which organizational rewards satisfy an individual's personal goals and are attractive is",["valence","expectancy","instrumentality","referent"],"Rewards → personal goals = valence。"],
+[7,"In expectancy theory, the perceived probability that exerting effort will lead to performance is",["expectancy","instrumentality","valence","self-concordance"],"Effort → performance = expectancy。"],
+[7,"A theory that says individuals compare their job inputs and outcomes with those of others and then respond to eliminate any inequities is",["equity theory","expectancy theory","two-factor theory","reinforcement theory"],"Equity theory（Adams）。"],
+[7,"The perceived fairness of the amount and allocation of rewards among individuals is",["distributive justice","procedural justice","informational justice","interpersonal justice"],"Distributive = 結果。"],
+[7,"The perceived fairness of the process used to determine the distribution of rewards is",["procedural justice","distributive justice","interpersonal justice","informational justice"],"Procedural = 過程。"],
+[7,"The degree to which employees are provided truthful explanations for decisions is",["informational justice","procedural justice","distributive justice","interpersonal justice"],"Informational justice。"],
+[7,"The degree to which employees are treated with dignity and respect is",["interpersonal justice","informational justice","distributive justice","procedural justice"],"Interpersonal justice。"],
+[7,"The investment of an employee's physical, cognitive, and emotional energies into job performance is",["job engagement","job involvement","organizational commitment","psychological empowerment"],"Job engagement。"],
+[9,"Two or more individuals, interacting and interdependent, who have come together to achieve particular objectives are a",["group","team","network","coalition"],"Group 的定義。"],
+[9,"A designated work group defined by an organization's structure is a(n)",["formal group","informal group","reference group","outgroup"],"Formal group。"],
+[9,"A group that is neither formally structured nor organizationally determined and forms in response to the need for social contact is a(n)",["informal group","formal group","task force","command group"],"Informal group。"],
+[9,"A perspective that considers when and why individuals consider themselves members of groups and feel pride in group achievements is",["social identity theory","social learning theory","status characteristics theory","attribution theory"],"Social identity theory。"],
+[9,"Perspective in which we see members of our ingroup as better than other people, and people not in our group as all the same, is",["ingroup favoritism","groupthink","groupshift","social loafing"],"Ingroup favoritism。"],
+[9,"According to the punctuated-equilibrium model, a group's transition occurs",["when the group has used up about half its allotted time","at the very first meeting","right before the deadline","when a new leader emerges"],"轉折在一半時間。"],
+[9,"According to the punctuated-equilibrium model, the group's direction is established",["at the first meeting","at the transition point","at the last meeting","after the second phase of inertia"],"第一次會議就決定方向。"],
+[9,"A set of expected behavior patterns attributed to someone occupying a given position in a social unit is a",["role","norm","status","psychological contract"],"Role。"],
+[9,"An individual's view of how he or she is supposed to act in a given situation is",["role perception","role expectations","role conflict","norm"],"Role perception = 自己的看法。"],
+[9,"How others believe a person should act in a given situation is",["role expectations","role perception","role identity","psychological contract"],"Role expectations = 別人的期望。"],
+[9,"An unwritten agreement that sets out what management expects from an employee and vice versa is a",["psychological contract","role expectation","norm","performance appraisal"],"Psychological contract。"],
+[9,"A situation in which the expectations of an individual's different, separate groups are in opposition, such as work versus family, is",["interrole conflict","role ambiguity","groupshift","process conflict"],"Interrole conflict。"],
+[9,"Acceptable standards of behavior within a group that are shared by the group's members are",["norms","roles","values","rituals"],"Norms。"],
+[9,"The Hawthorne studies concluded that",["group norms are key in determining individual work behavior","lighting is the main determinant of productivity","pay is the only motivator","individuals ignore group standards"],"Hawthorne：群體規範影響個人產出。"],
+[9,"In Asch's line-length experiments, many subjects gave obviously wrong answers to match the group. This demonstrates",["conformity","social loafing","groupshift","status inequity"],"Conformity。"],
+[9,"Important groups to which individuals belong or hope to belong and with whose norms they are likely to conform are",["reference groups","formal groups","outgroups","nominal groups"],"Reference groups。"],
+[9,"Gossiping, spreading rumors, and blaming coworkers are examples of which category of deviant workplace behavior?",["political","production","property","personal aggression"],"Political deviance。"],
+[9,"According to status characteristics theory, status derives from power, ability to contribute to group goals, and",["personal characteristics","group size","cohesiveness","role conflict"],"三個來源：power、ability to contribute、personal characteristics。"],
+[9,"The tendency for individuals to expend less effort when working collectively than when working individually is",["social loafing","groupthink","conformity","groupshift"],"Social loafing。"],
+[9,"Which is a way to reduce social loafing?",["make individual contributions identifiable","increase group size","remove group goals","eliminate peer evaluation"],"讓個人貢獻可辨認、設團體目標、同儕評估。"],
+[9,"Productivity is likely to be LOWEST when",["cohesiveness is high and performance norms are low","cohesiveness is high and performance norms are high","cohesiveness is low and performance norms are high","cohesiveness is low and performance norms are moderate"],"高凝聚 + 低績效規範 = 最差。"],
+[9,"A phenomenon in which the norm for consensus overrides the realistic appraisal of alternative courses of action is",["groupthink","groupshift","social loafing","production blocking"],"Groupthink：壓抑異議。"],
+[9,"After group discussion, members' positions become more extreme than their initial positions. This is",["groupshift (group polarization)","groupthink","conformity","social loafing"],"Groupshift。"],
+[9,"Compared with individual decisions, group decisions tend to be",["more accurate than the average individual but less efficient","faster and more efficient","always better than the best individual","less accurate than the average individual"],"群體比平均個人準，但比最好的個人差，且較慢。"],
+[9,"A group decision-making method in which members first write ideas independently, then present them, discuss, and finally rank them independently is",["nominal group technique","brainstorming","interacting groups","Delphi groups"],"Nominal group technique。"],
+[9,"An idea-generation process that encourages any and all alternatives while withholding criticism is",["brainstorming","nominal group technique","groupthink","interacting group"],"Brainstorming。"],
+[11,"The transfer and the understanding of meaning is",["communication","encoding","channel richness","feedback"],"Communication 的定義。"],
+[11,"Converting a communicated message to symbolic form is",["encoding","decoding","filtering","channeling"],"Sender 編碼 = encoding。"],
+[11,"Communication barriers and distractions that may distort the clarity of a message, such as perceptual problems and information overload, are",["noise","filtering","channel","feedback"],"Noise。"],
+[11,"Communication channels established by an organization to transmit messages related to members' professional activities are",["formal channels","informal channels","the grapevine","lateral channels"],"Formal channels。"],
+[11,"Communication that flows from one level of a group or organization to a lower level is",["downward communication","upward communication","lateral communication","diagonal communication"],"Downward。"],
+[11,"Communication among members of the same work group or among managers at the same level is",["lateral communication","upward communication","downward communication","formal network"],"Lateral。"],
+[11,"In which small-group network is the emergence of a leader HIGH but member satisfaction LOW?",["wheel","chain","all-channel","grapevine"],"Wheel 依賴中心人物。"],
+[11,"Which small-group network has the highest member satisfaction and no leader emergence?",["all-channel","wheel","chain","circle"],"All-channel：所有人都能互相溝通。"],
+[11,"The organization's informal communication network is the",["grapevine","chain network","formal channel","communication process"],"Grapevine。"],
+[11,"Which is a characteristic of the grapevine?",["Most employees perceive it as more believable than formal communiques","It is controlled by management","It is rarely used for self-interest","It is always inaccurate"],"Grapevine：不受管理層控制、被認為較可信、服務私利。"],
+[11,"Rumors are most likely to emerge when a situation is",["important, ambiguous, and anxiety-producing","trivial and clear","formally announced","routine and predictable"],"重要、模糊、焦慮。"],
+[11,"The amount of information that can be transmitted during a communication episode is",["channel richness","channel noise","information overload","bandwidth filtering"],"Channel richness。"],
+[11,"Which channel has the HIGHEST richness?",["face-to-face conversation","email","formal report","bulletin"],"面對面最豐富。"],
+[11,"Telling an employee about a layoff, which is nonroutine and emotionally charged, is best done through",["a rich channel such as face-to-face conversation","a lean channel such as a bulletin","a general company memo","a text message"],"Nonroutine 訊息用 rich channel。"],
+[11,"A relatively superficial consideration of evidence and information making use of heuristics is",["automatic processing","controlled processing","filtering","selective perception"],"Automatic processing。"],
+[11,"A detailed consideration of evidence and information relying on facts, figures, and logic is",["controlled processing","automatic processing","channel richness","decoding"],"Controlled processing。"],
+[11,"People high in need for cognition are more likely to use",["controlled processing","automatic processing","the grapevine","filtering"],"Need for cognition 高 → controlled。"],
+[11,"A sender's manipulation of information so that it will be seen more favorably by the receiver is",["filtering","selective perception","information overload","communication apprehension"],"Filtering：發送者故意的。"],
+[11,"A condition in which information inflow exceeds an individual's processing capacity is",["information overload","filtering","noise","communication apprehension"],"Information overload。"],
+[11,"Undue tension and anxiety about oral communication, written communication, or both is",["communication apprehension","information overload","silence","emotional labor"],"Communication apprehension。"],
+[11,"Cultures that rely heavily on nonverbal and subtle situational cues in communication are",["high-context cultures","low-context cultures","individualistic cultures","short-term oriented cultures"],"High-context。"],
+[11,"In low-context cultures such as North America, people rely mainly on",["words and explicit written agreements","nonverbal cues and status","the grapevine","intuition and silence"],"Low-context：文字與書面。"],
+[11,"Which is NOT one of the communication functions?",["structural inertia","management","feedback","persuasion"],"功能：management、feedback、emotional sharing、persuasion、information exchange。"],
+[12,"The ability to influence a group toward the achievement of a vision or set of goals is",["leadership","management","power","politics"],"Leadership 的定義。"],
+[12,"Theories that consider personal qualities and characteristics that differentiate leaders from nonleaders are",["trait theories of leadership","behavioral theories","contingency theories","LMX theories"],"Trait theories。"],
+[12,"Which Big Five trait is the strongest predictor of leader emergence?",["extraversion","conscientiousness","agreeableness","openness to experience"],"Extraversion 最能預測 emergence。"],
+[12,"Trait theories are better at predicting",["leader emergence than leader effectiveness","leader effectiveness than leader emergence","follower satisfaction","situational favorableness"],"特質預測 emergence 較好。"],
+[12,"The extent to which a leader is likely to define and structure his or her role and those of employees in the search for goal attainment is",["initiating structure","consideration","contingent reward","position power"],"Initiating structure（task-oriented）。"],
+[12,"The extent to which a leader's job relationships are characterized by mutual trust, respect for employees' ideas, and regard for their feelings is",["consideration","initiating structure","leader–member relations","task structure"],"Consideration（people-oriented）。"],
+[12,"In the Fiedler model, a leader who describes the least preferred coworker in favorable terms is",["relationship-oriented","task-oriented","transformational","laissez-faire"],"High LPC = relationship-oriented。"],
+[12,"Which is NOT one of Fiedler's three situational dimensions?",["follower readiness","leader–member relations","task structure","position power"],"Follower readiness 是 SLT 的概念。"],
+[12,"Fiedler assumed that a leader's style is",["fixed, so the situation must be changed or the leader replaced","easily changed with training","determined by followers' readiness","irrelevant to performance"],"Fiedler：風格固定。"],
+[12,"A contingency theory that focuses on followers' readiness, the extent to which they are able and willing to accomplish a task, is",["situational leadership theory","path–goal theory","Fiedler contingency model","LMX theory"],"SLT。"],
+[12,"A theory stating that it is the leader's job to provide followers with information, support, or other resources to clear the path to their goals is",["path–goal theory","situational leadership theory","leader-participation model","trait theory"],"Path–goal：結合 expectancy theory。"],
+[12,"A leadership theory that relates leadership behavior and participation in decision making is the",["leader-participation model","path–goal theory","LMX theory","Fiedler model"],"Leader-participation model。"],
+[12,"A theory that supports leaders' creation of in-groups and out-groups, with in-group members having higher performance ratings and satisfaction, is",["leader–member exchange (LMX) theory","charismatic leadership theory","attribution theory of leadership","servant leadership"],"LMX。"],
+[12,"A theory stating that followers make attributions of heroic or extraordinary leadership abilities when they observe certain behaviors is",["charismatic leadership theory","transactional leadership","situational leadership","trait theory"],"Charismatic leadership theory。"],
+[12,"Which is NOT a key characteristic of charismatic leaders?",["strict adherence to conventional norms","vision and articulation","personal risk","sensitivity to follower needs"],"Charismatic 是 unconventional behavior。"],
+[12,"Leaders who guide or motivate followers toward established goals by clarifying role and task requirements are",["transactional leaders","transformational leaders","servant leaders","authentic leaders"],"Transactional。"],
+[12,"A leader who 'contracts exchange of rewards for effort and promises rewards for good performance' displays",["contingent reward","individualized consideration","inspirational motivation","idealized influence"],"Contingent reward 是 transactional 行為。"],
+[12,"A leader who promotes intelligence, rationality, and careful problem solving and encourages new ways of looking at problems displays",["intellectual stimulation","idealized influence","management by exception","contingent reward"],"Intellectual stimulation（transformational 的 I）。"],
+[12,"In the full range of leadership model, the most passive and least effective behavior is",["laissez-faire","management by exception (passive)","contingent reward","individualized consideration"],"Laissez-faire 最被動、最無效。"],
+[12,"Leaders who know who they are, know what they believe in, and act on those values openly and candidly are",["authentic leaders","charismatic leaders","transactional leaders","servant leaders"],"Authentic leadership。"],
+[12,"A leadership style marked by going beyond the leader's own self-interest and focusing on opportunities to help followers grow and develop is",["servant leadership","transactional leadership","laissez-faire leadership","charismatic leadership"],"Servant leadership。"],
+[12,"A psychological state that exists when you agree to make yourself vulnerable to another because you have positive expectations about how things will turn out is",["trust","trust propensity","benevolence","integrity"],"Trust 的定義。"],
+[12,"The three key characteristics of leader trustworthiness are",["integrity, benevolence, and ability","vision, risk, and sensitivity","structure, consideration, and power","honesty, charisma, and intelligence"],"Integrity、benevolence、ability。"],
+[12,"A senior employee who sponsors and supports a less-experienced employee is a",["mentor","protégé","change agent","idea champion"],"Mentor。"],
+[12,"The idea that leadership is merely an attribution people make about other individuals is the",["attribution theory of leadership","LMX theory","trait theory","path–goal theory"],"Attribution theory of leadership。"],
+[12,"Highly structured tasks, professional orientation, and cohesive work groups that make a leader's influence unnecessary are",["substitutes for leadership","neutralizers of leadership","contingency variables","hygiene factors"],"Substitutes = 讓領導不必要；neutralizers = 讓領導無法發揮。"],
+[14,"A process that begins when one party perceives that another party has affected or is about to negatively affect something the first party cares about is",["conflict","negotiation","competition","politics"],"Conflict 的定義。"],
+[14,"Conflict that supports the goals of the group and improves its performance is",["functional conflict","dysfunctional conflict","relationship conflict","process conflict"],"Functional conflict。"],
+[14,"Conflict based on interpersonal relationships, which is almost always dysfunctional, is",["relationship conflict","task conflict","process conflict","functional conflict"],"Relationship conflict 幾乎都 dysfunctional。"],
+[14,"Conflict over the content and goals of the work is",["task conflict","process conflict","relationship conflict","dyadic conflict"],"Task conflict。"],
+[14,"Conflict over how work gets done, such as delegation and roles, is",["process conflict","task conflict","relationship conflict","intergroup conflict"],"Process conflict。"],
+[14,"Conflict that occurs within a group or team is",["intragroup conflict","intergroup conflict","dyadic conflict","interrole conflict"],"Intragroup。"],
+[14,"Conflict between two people is",["dyadic conflict","intragroup conflict","intergroup conflict","process conflict"],"Dyadic。"],
+[14,"In the conflict process, communication, structure, and personal variables are sources of",["potential opposition or incompatibility","intentions","outcomes","felt conflict"],"Stage I：antecedent conditions。"],
+[14,"Awareness by one or more parties of the existence of conditions that create opportunities for conflict is",["perceived conflict","felt conflict","overt conflict","conflict intention"],"Perceived conflict。"],
+[14,"Emotional involvement in a conflict that creates anxiety, tension, frustration, or hostility is",["felt conflict","perceived conflict","dysfunctional conflict","process conflict"],"Felt conflict。"],
+[14,"Decisions to act in a given way in a conflict episode are",["intentions","outcomes","behaviors","antecedents"],"Stage III：intentions。"],
+[14,"A desire to satisfy one's own interests regardless of the impact on the other party to the conflict is",["competing","collaborating","accommodating","compromising"],"Competing：高 assertive、低 cooperative。"],
+[14,"A situation in which the parties to a conflict each desire to satisfy fully the concerns of all parties is",["collaborating","compromising","accommodating","avoiding"],"Collaborating：win-win。"],
+[14,"The willingness of one party in a conflict to place the opponent's interests above his or her own is",["accommodating","avoiding","compromising","competing"],"Accommodating：低 assertive、高 cooperative。"],
+[14,"A situation in which each party to a conflict is willing to give up something is",["compromising","collaborating","accommodating","avoiding"],"Compromising：中中。"],
+[14,"Using resolution and stimulation techniques to achieve the desired level of conflict is",["conflict management","negotiation","mediation","arbitration"],"Conflict management。"],
+[14,"A process in which two or more parties decide how to allocate scarce resources is",["negotiation","conflict","arbitration","conflict management"],"Negotiation。"],
+[14,"Negotiation that seeks to divide up a fixed amount of resources, a win-lose situation, is",["distributive bargaining","integrative bargaining","collaborating","mediation"],"Distributive：fixed pie。"],
+[14,"Negotiation that seeks one or more settlements that can create a win-win solution is",["integrative bargaining","distributive bargaining","competing","compromise"],"Integrative：expand the pie。"],
+[14,"Integrative bargaining focuses on ____, whereas distributive bargaining focuses on ____.",["interests; positions","positions; interests","short-term; long-term","fixed pie; expanding pie"],"Integrative = interests；distributive = positions。"],
+[14,"The lowest outcome that is acceptable to a negotiator is the",["resistance point","target point","settlement range","anchor"],"Resistance point。"],
+[14,"The range in which each negotiator's aspirations can be met is the",["settlement range","resistance point","target point","BATNA"],"Settlement range。"],
+[14,"The best alternative to a negotiated agreement, which determines the lowest value acceptable for an agreement, is",["BATNA","resistance point","target point","settlement range"],"BATNA。"],
+[14,"Which is the correct order of the negotiation process?",["preparation and planning, definition of ground rules, clarification and justification, bargaining and problem solving, closure and implementation","definition of ground rules, preparation and planning, bargaining and problem solving, clarification and justification, closure","bargaining, planning, ground rules, closure, clarification","clarification, preparation, bargaining, ground rules, closure"],"五步順序。"],
+[14,"A neutral third party who facilitates a negotiated solution by using reasoning and persuasion but has no authority to impose a decision is a(n)",["mediator","arbitrator","conciliator","consultant"],"Mediator 沒有決定權。"],
+[14,"A third party to a negotiation who has the authority to dictate an agreement is a(n)",["arbitrator","mediator","conciliator","facilitator"],"Arbitrator 能做決定。"],
+[14,"A trusted third party who provides an informal communication link between the negotiator and the opponent is a(n)",["conciliator","arbitrator","mediator","change agent"],"Conciliator。"],
+[16,"A system of shared meaning held by members that distinguishes the organization from other organizations is",["organizational culture","organizational climate","organizational structure","national culture"],"Organizational culture。"],
+[16,"Organizational culture is concerned with how employees perceive the organization's characteristics, so it is a(n) ____ term, unlike job satisfaction, which is ____.",["descriptive; evaluative","evaluative; descriptive","formal; informal","external; internal"],"Culture 描述；satisfaction 評價。"],
+[16,"In the Competing Values Framework, a culture with an internal focus and flexibility that emphasizes collaboration and employee development is a(n)",["clan culture","adhocracy culture","market culture","hierarchy culture"],"Clan = internal + flexibility。"],
+[16,"In the Competing Values Framework, a culture that emphasizes innovation, risk taking, and creating with an external focus and flexibility is a(n)",["adhocracy culture","clan culture","hierarchy culture","market culture"],"Adhocracy = external + flexibility。"],
+[16,"A culture focused on competition, results, and market share, with an external focus and control, is a(n)",["market culture","hierarchy culture","clan culture","adhocracy culture"],"Market = external + control。"],
+[16,"A culture that expresses the core values shared by a majority of the organization's members is the",["dominant culture","subculture","strong culture","counterculture"],"Dominant culture。"],
+[16,"Minicultures within an organization, typically defined by department designations and geographical separation, are",["subcultures","dominant cultures","core values","climates"],"Subcultures。"],
+[16,"A culture in which the core values are intensely held and widely shared is a",["strong culture","weak culture","dominant culture","subculture"],"Strong culture。"],
+[16,"A strong culture can act as a substitute for",["formalization","leadership traits","national culture","performance appraisal"],"強文化可取代 formalization。"],
+[16,"The shared perceptions organizational members have about their organization and work environment are called",["organizational climate","organizational culture","core values","socialization"],"Organizational climate。"],
+[16,"A condition that occurs when an organization takes on a life of its own, apart from any of its members, and acquires immortality is",["institutionalization","socialization","formalization","sustainability"],"Institutionalization（文化的 liability）。"],
+[16,"The ultimate source of an organization's culture is",["its founders","its customers","its competitors","government regulation"],"文化來自創辦人。"],
+[16,"The idea that people are attracted to, selected by, and stay with organizations that suit them is the",["attraction–selection–attrition (ASA) framework","person–job fit theory","social identity theory","punctuated equilibrium model"],"ASA framework。"],
+[16,"A process that adapts new employees to an organization's culture is",["socialization","institutionalization","acculturation training","onboarding only"],"Socialization。"],
+[16,"The period of learning in the socialization process that occurs before a new employee joins the organization is the",["prearrival stage","encounter stage","metamorphosis stage","institutionalization stage"],"Prearrival。"],
+[16,"The stage in which a new employee sees what the organization is really like and confronts the possibility that expectations and reality may diverge is the",["encounter stage","prearrival stage","metamorphosis stage","refreezing stage"],"Encounter stage。"],
+[16,"The stage in which a new employee changes and adjusts to the job, work group, and organization is the",["metamorphosis stage","encounter stage","prearrival stage","movement stage"],"Metamorphosis stage。"],
+[16,"Repetitive sequences of activities that express and reinforce the key values of the organization are",["rituals","stories","material symbols","language"],"Rituals。"],
+[16,"Office size, company cars, and dress attire that convey who is important are",["material symbols","rituals","stories","language"],"Material symbols。"],
+[16,"Building on employee strengths, rewarding more than punishing, and emphasizing vitality and growth characterize a(n)",["positive organizational culture","ethical culture","hierarchy culture","spiritual culture"],"Positive organizational culture。"],
+[16,"The recognition that people have an inner life that nourishes and is nourished by meaningful work in the context of community is",["workplace spirituality","positive organizational scholarship","organizational climate","job engagement"],"Workplace spirituality。"],
+[16,"Which is NOT a characteristic of a spiritual organization?",["strict control of employee expression","sense of purpose","trust and respect","humanistic work practices"],"特徵包含 toleration of employee expression。"],
+[16,"Business practices that can be sustained over a long period of time because the tools or structures that support them are not damaged by the processes are",["sustainability","institutionalization","formalization","socialization"],"Sustainability。"],
+[17,"Change activities that are intentional and goal oriented are",["planned change","resistance to change","structural inertia","organizational development"],"Planned change。"],
+[17,"Persons who act as catalysts and assume the responsibility for managing change activities are",["change agents","idea champions","mentors","arbitrators"],"Change agents。"],
+[17,"Which is an INDIVIDUAL source of resistance to change?",["fear of the unknown","structural inertia","threat to established power relationships","group inertia"],"Individual：habit、security、economic factors、fear of the unknown、selective information processing。"],
+[17,"Built-in mechanisms such as selection processes and formalized regulations that act as a counterbalance to sustain stability are",["structural inertia","group inertia","habit","institutionalization"],"Structural inertia（organizational source）。"],
+[17,"The easiest type of resistance for management to deal with is resistance that is",["overt and immediate","implicit and deferred","implicit and immediate","silent"],"Overt and immediate 最容易處理。"],
+[17,"'Buying off' the leaders of a resistance group by giving them a key role in the change decision is",["cooptation","manipulation","coercion","participation"],"Cooptation = manipulation + participation。"],
+[17,"Covert influence attempts such as twisting facts or withholding information to make change appear more attractive are",["manipulation","cooptation","education","coercion"],"Manipulation。"],
+[17,"The application of direct threats or force upon resisters is",["coercion","cooptation","manipulation","participation"],"Coercion。"],
+[17,"Lewin's three-step model of change consists of",["unfreezing, movement, and refreezing","diagnosis, action, and evaluation","discovery, dreaming, and design","planning, doing, and checking"],"Lewin：unfreezing → movement → refreezing。"],
+[17,"In Lewin's model, forces that direct behavior away from the status quo are",["driving forces","restraining forces","structural inertia","change agents"],"Driving forces。"],
+[17,"In Lewin's model, stabilizing a change by balancing driving and restraining forces is",["refreezing","unfreezing","movement","institutionalization"],"Refreezing。"],
+[17,"The first step of Kotter's eight-step plan is to",["establish a sense of urgency","form a coalition","create a new vision","plan for short-term wins"],"Kotter 第一步：sense of urgency。"],
+[17,"A change process based on the systematic collection of data and then selection of a change action based on what the analyzed data indicate is",["action research","appreciative inquiry","sensitivity training","Lewin's three-step model"],"Action research：diagnosis → analysis → feedback → action → evaluation。"],
+[17,"A collection of change methods that try to improve organizational effectiveness and employee well-being based on humanistic-democratic values is",["organizational development (OD)","action research","Kotter's plan","stress management"],"OD 的定義。"],
+[17,"Training groups that seek to change behavior through unstructured group interaction are",["sensitivity training","survey feedback","process consultation","team building"],"Sensitivity training（T-groups）。"],
+[17,"The use of questionnaires to identify discrepancies among member perceptions, followed by discussion and remedies, is",["survey feedback","process consultation","appreciative inquiry","intergroup development"],"Survey feedback。"],
+[17,"A meeting in which a consultant assists a client in understanding process events with which he or she must deal is",["process consultation","team building","sensitivity training","survey feedback"],"Process consultation。"],
+[17,"An approach that seeks to identify the unique qualities and special strengths of an organization, which can then be built on to improve performance, is",["appreciative inquiry","action research","survey feedback","intergroup development"],"Appreciative inquiry：4D。"],
+[17,"The four steps of appreciative inquiry are",["discovery, dreaming, design, and destiny","diagnosis, analysis, feedback, and action","unfreezing, movement, refreezing, and evaluation","planning, ground rules, bargaining, and closure"],"4D。"],
+[17,"Individuals who take an innovation and actively and enthusiastically promote it, build support, and overcome resistance are",["idea champions","change agents","mentors","conciliators"],"Idea champions。"],
+[17,"An organization that has developed the continuous capacity to adapt and change is a",["learning organization","bureaucracy","hierarchy culture","matrix organization"],"Learning organization。"],
+[17,"A new idea applied to initiating or improving a product, process, or service is",["innovation","creativity","change","invention"],"Innovation 的定義。"],
+[17,"Stressors associated with workload, pressure to complete tasks, and time urgency are",["challenge stressors","hindrance stressors","role demands","personal factors"],"Challenge stressors。"],
+[17,"Stressors that keep you from reaching your goals, such as red tape and office politics, are",["hindrance stressors","challenge stressors","resources","demands"],"Hindrance stressors。"],
+[17,"Working to change behavior and attitudes to find a stable state in response to stress is called",["allostasis","homeostasis","refreezing","emotional labor"],"Allostasis。"],
+[17,"Role conflict, role overload, and role ambiguity are examples of which source of stress?",["organizational factors","environmental factors","personal factors","individual differences"],"Role demands 屬於 organizational factors。"],
+[17,"Economic uncertainty, political uncertainty, and technological change are",["environmental sources of stress","organizational sources of stress","personal sources of stress","behavioral symptoms of stress"],"Environmental factors。"],
+[17,"Job dissatisfaction, the simplest and most obvious consequence of stress, is a",["psychological symptom","physiological symptom","behavioral symptom","personal factor"],"Psychological symptom。"],
+[17,"Changes in productivity, absence, turnover, eating habits, and sleep disorders are",["behavioral symptoms of stress","psychological symptoms of stress","physiological symptoms of stress","organizational sources of stress"],"Behavioral symptoms。"],
+[17,"Organizationally supported programs that focus on the employee's total physical and mental condition are",["wellness programs","employee sabbaticals","job redesign","employee assistance only"],"Wellness programs。"],
+[17,"Which is an INDIVIDUAL approach to managing stress?",["time-management techniques","job redesign","employee involvement","selection and placement"],"Individual：time management、exercise、relaxation、social support。"]
+];
+
 /* quiz engine (one per course) */
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1848,19 +3277,21 @@ progress();
 return{start,ensure(){if(!cur.list.length)start(cur.f)}}}
 const orQ=makeQuiz({Q,key:'orq',pre:'',chs:[10,11,12,13,15],label:c=>'Ch'+c,href:c=>'#ch'+c,names:{10:'Inventory Models',11:'Waiting Line Models',12:'Simulation',13:'Decision Analysis',15:'Forecasting'}});
 const mkQ=makeQuiz({Q:MQ,key:'mkq',pre:'mk',chs:['W7','W11','W13','W14'],label:c=>c,href:c=>'#mk-'+c.toLowerCase(),names:{W7:'Segments & Targets',W11:'Value & Positioning',W13:'Products',W14:'Services'}});
+const obQ=makeQuiz({Q:OQ,key:'obq',pre:'ob',chs:[1,2,3,4,5,6,7,9,11,12,14,16,17],label:c=>'Ch'+c,href:c=>'#ob-'+c,names:{1:'What Is OB',2:'Diversity',3:'Attitudes & Job Satisfaction',4:'Emotions & Moods',5:'Personality & Values',6:'Perception & Decisions',7:'Motivation',9:'Groups',11:'Communication',12:'Leadership',14:'Conflict & Negotiation',16:'Organizational Culture',17:'Change & Stress'}});
 $('mixBars').innerHTML=[['Pure tangible good',95],['Good + services',75],['Hybrid offering',50],['Major service + minor goods',25],['Pure service',5]].map(([n,g])=>`<div><span>${n}</span><i style="width:${g}%"></i><span>${g>=50?'偏商品':'偏服務'}</span></div>`).join('');
 
 /* routing */
 const views=[...document.querySelectorAll('section[data-view]')].map(s=>s.dataset.view);
-const SUB={or:'Ch10 Inventory · Ch11 Waiting Lines · Ch12 Simulation · Ch13 Decision Analysis · Ch15 Forecasting。重點、公式、例題、計算器、英文選擇題。',mk:'W7 Segmentation &amp; Targeting · W11 Value Proposition &amp; Positioning · W13 Products · W14 Services。重點、對照表、考試陷阱、英文選擇題。'};
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home',mk=v.startsWith('mk');
+const SUB={or:'Ch10 Inventory · Ch11 Waiting Lines · Ch12 Simulation · Ch13 Decision Analysis · Ch15 Forecasting。重點、公式、例題、計算器、英文選擇題。',ob:'Ch1–7 個人層次 · Ch9–14 群體層次 · Ch16–17 組織層次。重點、對照表、考試陷阱、英文選擇題。',mk:'W7 Segmentation &amp; Targeting · W11 Value Proposition &amp; Positioning · W13 Products · W14 Services。重點、對照表、考試陷阱、英文選擇題。'};
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home',c=v.startsWith('mk')?'mk':v.startsWith('ob')?'ob':'or';
 document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
-$('navOR').hidden=mk;$('navMK').hidden=!mk;$('cOR').setAttribute('aria-current',String(!mk));$('cMK').setAttribute('aria-current',String(mk));
-$('htitle').textContent=mk?'行銷學期末複習':'作業研究期末複習';$('hsub').innerHTML=mk?SUB.mk:SUB.or;
+$('navOR').hidden=c!=='or';$('navMK').hidden=c!=='mk';$('navOB').hidden=c!=='ob';$('cOR').setAttribute('aria-current',String(c==='or'));$('cMK').setAttribute('aria-current',String(c==='mk'));$('cOB').setAttribute('aria-current',String(c==='ob'));
+$('htitle').textContent={or:'作業研究期末複習',mk:'行銷學期末複習',ob:'組織行為期末複習'}[c];$('hsub').innerHTML=SUB[c];
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const a=document.querySelector(`nav a[href="#${v}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'});
-if(v==='quiz')orQ.ensure();if(v==='mk-quiz')mkQ.ensure();window.scrollTo(0,0)}
+if(v==='quiz')orQ.ensure();if(v==='mk-quiz')mkQ.ensure();if(v==='ob-quiz')obQ.ensure();window.scrollTo(0,0)}
 document.querySelectorAll('a[data-ch]').forEach(a=>a.addEventListener('click',()=>orQ.start(a.dataset.ch)));
+document.querySelectorAll('a[data-ob]').forEach(a=>a.addEventListener('click',()=>obQ.start(a.dataset.ob)));
 document.querySelectorAll('a[data-mk]').forEach(a=>a.addEventListener('click',()=>mkQ.start(a.dataset.mk)));
 addEventListener('hashchange',route);route();
 
