@@ -188,7 +188,7 @@ $$r=dm \qquad T=\frac{250\,Q^*}{D}$$
 <p><b>題目在問什麼：</b>R&amp;B 是一家啤酒批發商。每次向酒廠叫貨要付一筆固定的手續費，貨放在倉庫裡也要花錢。問題是：<b>每次叫多少箱最省錢？什麼時候該叫貨？</b></p>
 <h3>第 0 步：先把題目給的數字認清楚</h3>
 <div class="stack"><table>
-<tr><th>符號</th><th>白話意思</th><th>本題數值</th></tr>
+<thead><tr><th>符號</th><th>白話意思</th><th>本題數值</th></tr></thead>
 <tr><td>D</td><td>一年總共會賣掉幾箱（年需求）</td><td>104,000 箱</td></tr>
 <tr><td>Co</td><td>每「叫一次貨」要付的固定費用（跟叫多少箱無關）</td><td>$32／次</td></tr>
 <tr><td>C</td><td>每箱的進貨成本</td><td>$8／箱</td></tr>
@@ -246,7 +246,26 @@ $$\text{Max inventory}=\Big(1-\frac{D}{P}\Big)Q$$
 $$TC=\tfrac12\Big(1-\tfrac{D}{P}\Big)QC_h+\tfrac{D}{Q}C_o$$
 $$Q^*=\sqrt{\frac{2DC_o}{(1-D/P)\,C_h}}$$
 <p>P → ∞ 時就變回 EOQ；因為平均存貨較低，Q* 會比 EOQ 大。</p>
-<div class="box"><b>例：Beauty Bar Soap</b> — P = 60,000、D = 26,000、Co = $135、Ch = 0.24×4.50 = $1.08 → Q* = <strong>3387</strong>，TC = $2073；lead time 5 天 → r = (26,000/250)×5 = 520；T = 250×3387/26,000 ≈ 33 天。</div>
+<div class="box">
+<h3>例：Beauty Bar Soap（一步一步）</h3>
+<p><b>情境：</b>工廠自己生產肥皂，一邊生產一邊出貨。每次開機生產要付一筆 setup cost。問：每次生產多少最省錢？</p>
+<div class="stack"><table>
+<thead><tr><th>符號</th><th>白話</th><th>數值</th></tr></thead>
+<tr><td>D</td><td>一年賣幾箱</td><td>26,000</td></tr>
+<tr><td>P</td><td>機器一年最多能生產幾箱（生產速率）</td><td>60,000</td></tr>
+<tr><td>Co</td><td>每次開機的 setup cost</td><td>$135</td></tr>
+<tr><td>Ch</td><td>每箱放一年的成本 = 24% × $4.50</td><td>$1.08</td></tr>
+</table></div>
+<ol class="step">
+<li><b>先算 1 − D/P：</b>生產時，一邊做一邊被賣掉，所以庫存「淨增加」的速度只有 (1 − D/P)。<br>D/P = 26,000 ÷ 60,000 = 0.4333 → 1 − 0.4333 = <b>0.5667</b></li>
+<li><b>代入公式：</b>Q* = √[2DCo ÷ ((1 − D/P)Ch)]<br>分子 2 × 26,000 × 135 = 7,020,000<br>分母 0.5667 × 1.08 = 0.612<br>7,020,000 ÷ 0.612 = 11,470,588 → 開根號 ≈ <b>3,387 箱</b></li>
+<li><b>最大庫存：</b>(1 − D/P) × Q = 0.5667 × 3,387 ≈ 1,919 箱（不是 3,387，因為生產時同時在賣）</li>
+<li><b>總成本：</b>持有成本 = ½ × 1,919 × 1.08 ≈ $1,036；setup 成本 = (26,000 ÷ 3,387) × 135 = 7.68 次 × 135 ≈ $1,036；TC ≈ <b>$2,073</b></li>
+<li><b>再訂購點（開始生產的時點）：</b>每天賣 d = 26,000 ÷ 250 = 104 箱；準備生產要 5 天 → r = 104 × 5 = <b>520 箱</b></li>
+<li><b>多久生產一次：</b>T = 250 × 3,387 ÷ 26,000 ≈ <b>32.6 天</b>（約 33 天）</li>
+</ol>
+<p class="note"><b>這題告訴你：</b>每次生產 3,387 箱、庫存剩 520 箱時開始準備生產、大約每 33 個工作天生產一次。因為最大庫存比 EOQ 小，所以 Q* 會比一般 EOQ 大。</p>
+</div>
 </div>
 <div>
 <h3>10.3 Planned shortages (backorders)</h3>
@@ -254,7 +273,27 @@ $$Q^*=\sqrt{\frac{2DC_o}{(1-D/P)\,C_h}}$$
 $$TC=\frac{(Q-S)^2}{2Q}C_h+\frac{D}{Q}C_o+\frac{S^2}{2Q}C_b$$
 $$Q^*=\sqrt{\frac{2DC_o}{C_h}\Big(\frac{C_h+C_b}{C_b}\Big)}\qquad S^*=Q^*\Big(\frac{C_h}{C_h+C_b}\Big)$$
 $$r=dm-S^*$$
-<div class="box"><b>例：Higley Radio</b> — D = 2000、Co = $25、Ch = 0.2×50 = $10、Cb = $30、m = 5 天 → Q* = <strong>115</strong>、S* = <strong>29</strong>、max inventory = 86、r = 8×5 − 29 = <strong>11</strong>、TC = 322 + 435 + 110 = <strong>$867</strong>，比 EOQ 的 $1000 省 13.3%。</div>
+<div class="box">
+<h3>例：Higley Radio（一步一步）</h3>
+<p><b>情境：</b>允許缺貨：顧客買不到時願意等下一批貨（backorder），但每讓一個顧客等一年要付「缺貨成本」Cb。問：每次叫多少、最多讓幾個人等？</p>
+<div class="stack"><table>
+<thead><tr><th>符號</th><th>白話</th><th>數值</th></tr></thead>
+<tr><td>D</td><td>年需求</td><td>2,000 台</td></tr>
+<tr><td>Co</td><td>每次訂購成本</td><td>$25</td></tr>
+<tr><td>Ch</td><td>每台放一年 = 20% × $50</td><td>$10</td></tr>
+<tr><td>Cb</td><td>每台缺貨一年的成本</td><td>$30</td></tr>
+<tr><td>m</td><td>lead time</td><td>5 天（一年 250 天）</td></tr>
+</table></div>
+<ol class="step">
+<li><b>Q*：</b>先算一般 EOQ 部分 2DCo/Ch = 2 × 2,000 × 25 ÷ 10 = 10,000；再乘調整項 (Ch + Cb)/Cb = 40/30 = 1.3333 → 10,000 × 1.3333 = 13,333 → 開根號 ≈ <b>115 台</b></li>
+<li><b>S*（最多讓幾台缺貨）：</b>S* = Q* × Ch/(Ch + Cb) = 115.47 × 10/40 ≈ <b>29 台</b></li>
+<li><b>最大庫存：</b>Q − S = 115 − 29 = <b>86 台</b>（每批到貨先補給等待的 29 位顧客，剩 86 台放倉庫）</li>
+<li><b>再訂購點：</b>每天賣 d = 2,000 ÷ 250 = 8 台；等貨 5 天需要 8 × 5 = 40 台；因為允許欠 29 台，所以 r = 40 − 29 = <b>11 台</b></li>
+<li><b>總成本三項：</b><br>持有 = (Q − S)² ÷ (2Q) × Ch = 86² ÷ 230 × 10 = 7,396 ÷ 230 × 10 ≈ $322<br>訂購 = (D ÷ Q) × Co = (2,000 ÷ 115) × 25 ≈ $435<br>缺貨 = S² ÷ (2Q) × Cb = 29² ÷ 230 × 30 = 841 ÷ 230 × 30 ≈ $110<br>TC = 322 + 435 + 110 = <b>$867</b></li>
+<li><b>跟不允許缺貨比：</b>一般 EOQ = √(2 × 2,000 × 25 ÷ 10) = 100，TC = 500 + 500 = $1,000。省了 (1,000 − 867) ÷ 1,000 = <b>13.3%</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>如果顧客願意等，而且缺貨成本不算太高，允許一點缺貨反而更省錢。Cb 越大，S* 越小（越不該讓人等）。</p>
+</div>
 <p>Cb 越大 → S* 越小；Ch 越高（貴的東西）越適合用 backorder。</p>
 </div>
 </div>
@@ -280,6 +319,15 @@ $$TC=\tfrac{Q}{2}C_h+\tfrac{D}{Q}C_o+DC$$
 <tr><td>≥2500</td><td>4.75</td><td>718→2500</td><td>1188</td><td>98</td><td>23,750</td><td>25,036</td></tr>
 </table></div>
 <p>最佳 Q = <strong>1000</strong>。</p>
+<h3>這張表怎麼算出來的（一步一步）</h3>
+<ol class="step">
+<li><b>每一級先算自己的 Ch</b>（Ch = I × C）：$5.00 → 0.20 × 5 = $1.00；$4.85 → $0.97；$4.75 → $0.95</li>
+<li><b>每一級算 EOQ：</b>Q = √(2 × 5,000 × 49 ÷ Ch) = √(490,000 ÷ Ch)<br>第 1 級：√(490,000 ÷ 1.00) = 700<br>第 2 級：√(490,000 ÷ 0.97) ≈ 711<br>第 3 級：√(490,000 ÷ 0.95) ≈ 718</li>
+<li><b>檢查有沒有落在該級範圍：</b>700 在 0–999 內，OK。711 不到 1,000，買不到 $4.85 的價錢 → 調高到門檻 <b>1,000</b>。718 不到 2,500 → 調到 <b>2,500</b>。</li>
+<li><b>三項成本都要算（含買貨的錢）：</b><br>第 1 級 Q = 700：持有 350 × 1.00 = 350；訂購 (5,000 ÷ 700) × 49 = 350；購買 5,000 × 5.00 = 25,000；合計 <b>$25,700</b><br>第 2 級 Q = 1,000：持有 500 × 0.97 = 485；訂購 5 × 49 = 245；購買 5,000 × 4.85 = 24,250；合計 <b>$24,980</b><br>第 3 級 Q = 2,500：持有 1,250 × 0.95 ≈ 1,188；訂購 2 × 49 = 98；購買 5,000 × 4.75 = 23,750；合計 <b>$25,036</b></li>
+<li><b>選最小：</b>$24,980 → 每次訂 <b>1,000</b> 件。</li>
+</ol>
+<p class="note"><b>這題告訴你：</b>買最多拿最便宜的單價（第 3 級）不一定最好，因為倉庫堆太多，持有成本會吃掉折扣。購買成本 DC 一定要算進去，因為單價會隨 Q 改變。</p>
 </div>
 </div>
 
@@ -295,8 +343,23 @@ $$P(\text{demand}\le Q^*)=\frac{c_u}{c_u+c_o}$$
 <ul><li>c<sub>u</sub> = c<sub>o</sub> → 比率 0.5，訂 median。</li><li>c<sub>u</sub> &gt; c<sub>o</sub> → 訂多一點；c<sub>u</sub> &lt; c<sub>o</sub> → 訂少一點。</li><li>沒有 reorder point（只訂一次）。</li></ul>
 </div>
 <div class="box">
-<p><b>Neiman Marcus</b>：進價 $700、售價 $900、出清 $600 → co = 100、cu = 200 → 比率 2/3。需求 Uniform(350, 650) → Q* = 350 + (2/3)(300) = <strong>550</strong>。</p>
-<p><b>Nationwide Car Rental</b>：Normal(150, 14)、cu = 200、co = 80 → 0.7143 → z = 0.57 → Q* = 150 + 0.57×14 = <strong>158</strong>。缺貨（全租光）機率 = 0.2857。</p>
+<h3>Neiman Marcus（一步一步）</h3>
+<p><b>情境：</b>百貨公司一季只能訂一次鞋子。訂太多賣不掉要打折出清；訂太少會少賺。問：訂幾雙？</p>
+<ol class="step">
+<li><b>多訂一雙的損失 co：</b>買進 $700，賣不掉只能 $600 出清 → 每雙虧 700 − 600 = <b>$100</b></li>
+<li><b>少訂一雙的損失 cu：</b>本來能賣 $900、成本 $700 → 少賺 900 − 700 = <b>$200</b></li>
+<li><b>算比率：</b>cu ÷ (cu + co) = 200 ÷ 300 = <b>2/3</b>。意思是：要訂到「需求 ≤ Q 的機率 = 2/3」</li>
+<li><b>找 Q：</b>需求均勻分布在 350 到 650 之間（全距 300）。要累積到 2/3 → Q = 350 + (2/3) × 300 = 350 + 200 = <b>550 雙</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>因為少訂的損失（$200）比多訂（$100）大，所以訂得比平均需求 500 多一點。</p>
+<h3>Nationwide Car Rental（一步一步）</h3>
+<ol class="step">
+<li><b>cu = $200、co = $80</b>（題目給）</li>
+<li><b>比率：</b>200 ÷ (200 + 80) = 200 ÷ 280 = <b>0.7143</b></li>
+<li><b>查 z 值：</b>需求是常態分配 Normal(150, 14)。在標準常態表找累積機率 0.7143 → z ≈ <b>0.57</b></li>
+<li><b>換回 Q：</b>Q = 平均 + z × 標準差 = 150 + 0.57 × 14 = 150 + 7.98 ≈ <b>158 輛</b></li>
+<li><b>缺貨機率：</b>1 − 0.7143 = <b>0.2857</b>（約 28.6% 的時候車子會全部租光）</li>
+</ol>
 </div>
 </div>
 
@@ -398,7 +461,15 @@ $$\frac{dTC}{dQ}=\frac{C_h}{2}-\frac{DC_o}{Q^2}=0\;\Rightarrow\;Q^*=\sqrt{\frac{
 <dt>Transient period vs steady state</dt><dd>剛開門的起始階段是 transient period，之後進入 steady-state；公式描述的是 steady state。</dd>
 <dt>Single-server / multiple-server (single-channel / multiple-channel)</dt><dd>多 server 時用同一條隊伍（single shared line）通常較佳、較公平。</dd>
 </dl>
-<div class="box"><b>Burger Dome</b>：每小時 45 人 → λ = 0.75/min；每小時服務 60 人 → μ = 1/min。P(0 arrivals in 1 min) = e<sup>−0.75</sup> = 0.4724。P(服務 ≤ 2 min) = 1 − e<sup>−2</sup> = 0.8647。</div>
+<div class="box">
+<h3>Burger Dome：先把題目換成 λ 和 μ</h3>
+<ol class="step">
+<li><b>λ（到達率）：</b>每小時來 45 人 → 換成每分鐘：45 ÷ 60 = <b>0.75 人／分鐘</b></li>
+<li><b>μ（服務率）：</b>每小時能服務 60 人 → 60 ÷ 60 = <b>1 人／分鐘</b>（平均服務一人 1/μ = 1 分鐘）</li>
+<li><b>1 分鐘內沒人來的機率：</b>Poisson P(0) = λ⁰e^(−λ)/0! = e^(−0.75) = <b>0.4724</b>（計算機：0.75，按 ±，再按 eˣ）</li>
+<li><b>2 分鐘內服務完的機率：</b>指數分配 1 − e^(−μt) = 1 − e^(−1 × 2) = 1 − 0.1353 = <b>0.8647</b></li>
+</ol>
+</div>
 </div>
 <div>
 <h3>11.2 M/M/1</h3>
@@ -406,7 +477,19 @@ $$P_0=1-\frac{\lambda}{\mu}\qquad L_q=\frac{\lambda^2}{\mu(\mu-\lambda)}$$
 $$L=L_q+\frac{\lambda}{\mu}\qquad W_q=\frac{L_q}{\lambda}\qquad W=W_q+\frac1\mu$$
 $$P_w=\frac{\lambda}{\mu}\qquad P_n=\Big(\frac{\lambda}{\mu}\Big)^nP_0$$
 <p>λ/μ 叫 <strong>utilization factor</strong>（server 忙碌機率）。必須 <strong>λ &lt; μ</strong>，否則隊伍無限變長。</p>
-<div class="box"><b>Burger Dome（λ=0.75, μ=1）</b>：P0 = 0.25、Lq = <b>2.25</b>、L = <b>3</b>、Wq = <b>3 min</b>、W = <b>4 min</b>、Pw = 0.75。<br>改善服務 μ = 1.25：P0 = 0.40、Lq = 0.9、L = 1.5、Wq = 1.2、W = 2.0、Pw = 0.6。</div>
+<div class="box">
+<h3>Burger Dome M/M/1（一步一步，λ = 0.75、μ = 1）</h3>
+<ol class="step">
+<li><b>先檢查能不能用：</b>λ = 0.75 &lt; μ = 1，OK（不然隊伍會無限長）</li>
+<li><b>P0（店裡沒人的機率）</b> = 1 − λ/μ = 1 − 0.75 = <b>0.25</b></li>
+<li><b>Lq（平均幾人在排隊）</b> = λ² ÷ [μ(μ − λ)] = 0.5625 ÷ (1 × 0.25) = <b>2.25 人</b></li>
+<li><b>L（店裡平均幾人，含正在點餐的）</b> = Lq + λ/μ = 2.25 + 0.75 = <b>3 人</b></li>
+<li><b>Wq（平均排多久）</b> = Lq ÷ λ = 2.25 ÷ 0.75 = <b>3 分鐘</b></li>
+<li><b>W（從到達到離開共多久）</b> = Wq + 1/μ = 3 + 1 = <b>4 分鐘</b></li>
+<li><b>Pw（來了要排隊的機率）</b> = λ/μ = <b>0.75</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>75% 的客人要排隊，平均排 3 分鐘。如果把服務加快到 μ = 1.25：λ/μ = 0.6 → P0 = 0.40、Lq = 0.5625 ÷ (1.25 × 0.5) = 0.9、L = 0.9 + 0.6 = 1.5、Wq = 0.9 ÷ 0.75 = 1.2 分、W = 1.2 + 0.8 = 2.0 分、Pw = 0.6。等待時間大幅下降。</p>
+</div>
 </div>
 </div>
 <div class="grid2">
@@ -416,16 +499,45 @@ $$P_0=\frac{1}{\displaystyle\sum_{n=0}^{k-1}\frac{(\lambda/\mu)^n}{n!}+\frac{(\l
 $$L_q=\frac{(\lambda/\mu)^k\lambda\mu}{(k-1)!\,(k\mu-\lambda)^2}P_0$$
 $$P_w=\frac{1}{k!}\Big(\frac{\lambda}{\mu}\Big)^k\Big(\frac{k\mu}{k\mu-\lambda}\Big)P_0$$
 <p>L、Wq、W 仍用 Little 關係算。條件：<strong>λ &lt; kμ</strong>。考試通常給 P0 表（Table 11.4）。</p>
-<div class="box"><b>Burger Dome 兩個 server</b>：P0 = 0.4545、Lq = 0.1227、L = 0.8727、Wq = 0.1636 min、W = 1.1636 min、Pw = 0.2045。</div>
+<div class="box">
+<h3>Burger Dome 兩個 server（一步一步）</h3>
+<ol class="step">
+<li><b>檢查：</b>λ = 0.75 &lt; kμ = 2 × 1 = 2，OK</li>
+<li><b>P0：</b>分母第一部分 = Σ (λ/μ)ⁿ/n!（n = 0 到 1）= 1 + 0.75 = 1.75<br>第二部分 = (0.75²/2!) × [2 × 1 ÷ (2 − 0.75)] = 0.28125 × 1.6 = 0.45<br>P0 = 1 ÷ (1.75 + 0.45) = 1 ÷ 2.2 = <b>0.4545</b>（考試通常直接查表）</li>
+<li><b>Lq</b> = 0.1227（算法見下方「逐步例題：M/M/2 的 Lq」）</li>
+<li><b>L</b> = Lq + λ/μ = 0.1227 + 0.75 = <b>0.8727</b></li>
+<li><b>Wq</b> = Lq ÷ λ = 0.1227 ÷ 0.75 = <b>0.1636 分</b>；<b>W</b> = 0.1636 + 1 = <b>1.1636 分</b></li>
+<li><b>Pw</b> = (1/2!) × 0.75² × 1.6 × 0.4545 = 0.5 × 0.5625 × 1.6 × 0.4545 = <b>0.2045</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>加開一個櫃台，排隊機率從 75% 掉到約 20%，平均排隊從 3 分鐘降到 0.16 分鐘。</p>
+</div>
 </div>
 <div>
 <h3>11.4 General relationships</h3>
 <p><span class="tag">必背</span> Little's flow equations：\(L=\lambda W\)、\(L_q=\lambda W_q\)，加上 \(W=W_q+1/\mu\)。<strong>不需要</strong> Poisson／exponential 假設。</p>
-<div class="box"><b>Murphy's Foodliner</b>：λ = 0.40/min、μ = 0.50/min（服務時間是 normal，不是 exponential）、實測 W = 4.5 → Wq = 4.5 − 2 = 2.5、L = 0.4×4.5 = <b>1.8</b>、Lq = 0.4×2.5 = <b>1.0</b>。</div>
+<div class="box">
+<h3>Murphy's Foodliner（用 Little 公式，一步一步）</h3>
+<p><b>情境：</b>服務時間不是指數分配，所以 M/M/1 公式不能用，但 Little's flow equations 一定能用。</p>
+<ol class="step">
+<li><b>已知：</b>λ = 0.40 人／分、μ = 0.50 人／分 → 平均服務時間 1/μ = 1 ÷ 0.5 = 2 分；實際測得 W = 4.5 分</li>
+<li><b>Wq：</b>總停留時間扣掉服務時間 → Wq = W − 1/μ = 4.5 − 2 = <b>2.5 分</b></li>
+<li><b>L：</b>L = λW = 0.40 × 4.5 = <b>1.8 人</b></li>
+<li><b>Lq：</b>Lq = λWq = 0.40 × 2.5 = <b>1.0 人</b></li>
+</ol>
+</div>
 <h3>11.5 Economic analysis</h3>
 $$TC=c_wL+c_sk$$
 <p>c<sub>w</sub> = 每單位每時段的 waiting cost（用 <strong>L</strong>，系統內人數，含正在服務的）、c<sub>s</sub> = 每個 server 的成本、k = server 數。Server 越多 → service cost ↑、waiting cost ↓。</p>
-<div class="box">Burger Dome：cw = $15/hr、cs = $10/hr → 單一 server 15(3)+10(1) = <b>$55</b>；兩個 server 15(0.8727)+10(2) = <b>$33.09</b> → 選兩個。</div>
+<div class="box">
+<h3>Burger Dome 開幾個櫃台最省？（一步一步）</h3>
+<ol class="step">
+<li><b>兩種成本：</b>cw = 每位客人在店裡每小時的等候成本 $15；cs = 每個櫃台每小時 $10</li>
+<li><b>公式：</b>TC = cw × L + cs × k（L 用「系統內人數」，因為客人在點餐時也算在「花時間」）</li>
+<li><b>一個櫃台：</b>L = 3 → TC = 15 × 3 + 10 × 1 = 45 + 10 = <b>$55／小時</b></li>
+<li><b>兩個櫃台：</b>L = 0.8727 → TC = 15 × 0.8727 + 10 × 2 = 13.09 + 20 = <b>$33.09／小時</b></li>
+<li><b>結論：</b>兩個櫃台比較便宜（多付 $10 薪水，但省下 $32 的等候成本）</li>
+</ol>
+</div>
 <h3>11.6 Kendall's notation A/B/k</h3>
 <p>A = 到達分配、B = 服務時間分配、k = server 數。<b>M</b> = Markovian（Poisson 到達／exponential 服務）、<b>D</b> = deterministic（固定）、<b>G</b> = general（已知平均與變異數的任意分配）。例：M/M/1、M/M/2、M/G/1、M/D/1。延伸版第 4、5 碼為系統容量上限與母體大小（省略代表無限）。</p>
 </div>
@@ -510,6 +622,22 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <tr><td>Best case</td><td>43</td><td>80</td><td>30,000</td><td>$2,780,000</td></tr>
 </table></div>
 <p>What-if 只告訴你範圍，<strong>不知道各結果的機率</strong> → 需要 simulation。</p>
+<div class="box">
+<h3>表格的利潤怎麼算（一步一步）</h3>
+<p><b>公式意思：</b>每台賺 (售價 − 人工 − 零件)，乘上賣幾台，再扣掉一次性的廣告費 $1,000,000。</p>
+<ol class="step">
+<li><b>Base case：</b>每台賺 249 − 45 − 90 = $114；× 15,000 台 = 1,710,000；− 1,000,000 = <b>$710,000</b></li>
+<li><b>Worst case：</b>每台賺 249 − 47 − 100 = $102；但需求 0 台 → 0；− 1,000,000 = <b>−$1,000,000</b></li>
+<li><b>Best case：</b>每台賺 249 − 43 − 80 = $126；× 30,000 = 3,780,000；− 1,000,000 = <b>$2,780,000</b></li>
+</ol>
+<h3>隨機數怎麼換成成本（一步一步）</h3>
+<ol class="step">
+<li><b>Discrete（人工成本）：</b>把機率累加成區間：43 → [0, 0.1)、44 → [0.1, 0.3)、45 → [0.3, 0.7)、46 → [0.7, 0.9)、47 → [0.9, 1)。RAND = 0.2841 落在 [0.1, 0.3) → <b>$44</b></li>
+<li><b>Uniform（零件成本）：</b>80 + (100 − 80) × RAND = 80 + 20 × 0.4576 = 80 + 9.15 = <b>$89.15</b></li>
+<li><b>Normal（需求）：</b>NORM.INV(0.6026, 15000, 4500)：0.6026 對應 z ≈ 0.26 → 15,000 + 0.26 × 4,500 ≈ <b>16,170 台</b></li>
+<li><b>這一次 trial 的利潤：</b>(249 − 44 − 89.15) × 16,170 − 1,000,000 ≈ 115.85 × 16,170 − 1,000,000 ≈ <b>$873,000</b>。重複 1,000 次，就能算平均利潤和虧損機率。</li>
+</ol>
+</div>
 <h3>12.2 用機率分配產生隨機值</h3>
 <ul>
 <li>Direct labor cost：<b>discrete</b>（43:0.1、44:0.2、45:0.4、46:0.2、47:0.1）→ 區間 [0,0.1)、[0.1,0.3)、[0.3,0.7)、[0.7,0.9)、[0.9,1.0)。RAND = 0.9109 → $47；0.2841 → $44。</li>
@@ -551,6 +679,15 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 </ul>
 <p>Q = 100：平均 $4276、service level 92.4%（最大利潤 $5000 在 D = Q 時）。Q = 120：最高平均 <b>$4573</b>、service level 98.1% → 選 120。Q 越大，利潤標準差越大、service level 越高。</p>
 <p class="note">例：Q = 100、D = 79 → 50(79) − 15(21) = $3635。</p>
+<div class="box">
+<h3>Butler 一個月的利潤（一步一步）</h3>
+<ol class="step">
+<li><b>每台毛利：</b>125 − 75 = $50</li>
+<li><b>情況 A：需求比庫存少（D ≤ Q）</b>，例如 Q = 100、D = 79：賣出 79 台賺 50 × 79 = 3,950；剩 100 − 79 = 21 台要付持有成本 21 × 15 = 315 → 利潤 3,950 − 315 = <b>$3,635</b></li>
+<li><b>情況 B：需求比庫存多（D &gt; Q）</b>，例如 Q = 100、D = 130：只能賣 100 台賺 50 × 100 = 5,000；缺 30 台付缺貨成本 30 × 30 = 900 → 利潤 5,000 − 900 = <b>$4,100</b></li>
+<li><b>Service level：</b>把所有月份的「賣出量」加總 ÷「需求量」加總。上面兩個月：(79 + 100) ÷ (79 + 130) = 179 ÷ 209 ≈ 85.6%</li>
+</ol>
+</div>
 </div>
 <div>
 <h3>12.4 Waiting line simulation：Black Sheep Scarves</h3>
@@ -678,6 +815,18 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <p><b>EVwPI</b>：知道會發生哪個 state 再選 → 0.8(20) + 0.2(7) = 17.4。</p>
 <p><span class="tag">必背</span> <b>EVPI</b> = |17.4 − 14.2| = <b>3.2</b>（百萬）：為完美資訊最多願付的錢。</p>
 <p><b>EOL</b>（expected opportunity loss）：用 regret 表算期望值，EOL(d1) = 9.6、EOL(d2) = 5.2、EOL(d3) = 3.2；<strong>最小 EOL = EVPI</strong>。</p>
+<div class="box">
+<h3>EV 和 EVPI（一步一步）</h3>
+<ol class="step">
+<li><b>EV 的意思：</b>每個方案「平均」能賺多少 = 每種情況的機率 × 那種情況的報酬，再加起來</li>
+<li><b>Small：</b>0.8 × 8 + 0.2 × 7 = 6.4 + 1.4 = <b>7.8</b></li>
+<li><b>Medium：</b>0.8 × 14 + 0.2 × 5 = 11.2 + 1.0 = <b>12.2</b></li>
+<li><b>Large：</b>0.8 × 20 + 0.2 × (−9) = 16 − 1.8 = <b>14.2</b> → 最大，選 Large</li>
+<li><b>EVwPI：</b>假設有人事先告訴你會不會 strong：strong 選 Large 賺 20，weak 選 Small 賺 7 → 0.8 × 20 + 0.2 × 7 = 16 + 1.4 = <b>17.4</b></li>
+<li><b>EVPI：</b>有完美資訊比沒有多賺 17.4 − 14.2 = <b>3.2（百萬）</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>任何預測資訊（市調、顧問）最多值 $3.2 百萬，超過這個價錢就不值得買。</p>
+</div>
 </div>
 <div>
 <h3>13.4 Risk &amp; sensitivity analysis</h3>
@@ -700,6 +849,17 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <li>EVwSI = 0.77(18.26) + 0.23(8.15) = <b>15.93</b></li>
 </ul>
 <p><span class="tag">必背</span> <b>EVSI</b> = |15.93 − 14.20| = <b>1.73</b>；Efficiency = 1.73/3.2 = <b>54.1%</b>。</p>
+<div class="box">
+<h3>EVSI（一步一步）</h3>
+<ol class="step">
+<li><b>市調結果好（F）時：</b>用更新後的機率 0.94 / 0.06 重算三個方案，Large 最高：0.94 × 20 + 0.06 × (−9) = 18.8 − 0.54 = <b>18.26</b></li>
+<li><b>市調結果差（U）時：</b>機率變 0.35 / 0.65，Medium 最高：0.35 × 14 + 0.65 × 5 = 4.9 + 3.25 = <b>8.15</b></li>
+<li><b>做市調的期望值 EVwSI：</b>F 的機率 0.77、U 的機率 0.23 → 0.77 × 18.26 + 0.23 × 8.15 = 14.06 + 1.87 = <b>15.93</b></li>
+<li><b>EVSI：</b>做市調比不做多賺 15.93 − 14.20 = <b>1.73（百萬）</b></li>
+<li><b>Efficiency：</b>市調的價值是完美資訊的幾成 = 1.73 ÷ 3.2 = <b>54.1%</b></li>
+</ol>
+<p class="note"><b>這題告訴你：</b>市調費用低於 $1.73 百萬才值得做。</p>
+</div>
 <p><b>Decision strategy</b>：做調查；F → Large、U → Medium。Risk profile：20 (0.72)、−9 (0.05)、14 (0.08)、5 (0.15)，虧損機率從 0.20 降到 0.05。</p>
 </div>
 <div>
@@ -848,6 +1008,22 @@ $$\text{MAPE}=\frac{\sum\big|\frac{e_t}{Y_t}\big|\times100}{n-k}$$
 <li>3-week MA：week 4 = (17+21+19)/3 = 19；week 13 = (20+15+22)/3 = 19。最佳 k = 6（MSE 6.79）。</li>
 <li>Weighted MA（3/6, 2/6, 1/6）：week 4 = (3·19 + 2·21 + 1·17)/6 = 19.33。</li>
 </ul>
+<h3>Naive 的 MAE、MSE、MAPE（一步一步）</h3>
+<ol class="step">
+<li><b>Naive 預測：</b>下週的預測 = 這週的實際值。所以 week 2 預測 17、week 3 預測 21……</li>
+<li><b>誤差 e = 實際 − 預測：</b>week 2：21 − 17 = 4；week 3：19 − 21 = −2；week 4：23 − 19 = 4……共 11 個誤差（week 2 到 12）</li>
+<li><b>MAE：</b>誤差取絕對值加總 = 41 → 41 ÷ 11 = <b>3.73</b></li>
+<li><b>MSE：</b>誤差平方加總 = 16 + 4 + 16 + 25 + 4 + 16 + 4 + 16 + 4 + 25 + 49 = 179 → 179 ÷ 11 = <b>16.27</b></li>
+<li><b>MAPE：</b>每週算 |e| ÷ 實際值 × 100，例如 week 2：4 ÷ 21 × 100 = 19.05%；11 週加總 211.69 → ÷ 11 = <b>19.24%</b></li>
+</ol>
+<h3>Exponential smoothing α = 0.2（一步一步）</h3>
+<ol class="step">
+<li><b>起點：</b>Ŷ2 = Y1 = 17</li>
+<li><b>Ŷ3</b> = Ŷ2 + α(Y2 − Ŷ2) = 17 + 0.2 × (21 − 17) = 17 + 0.8 = <b>17.8</b></li>
+<li><b>Ŷ4</b> = 17.8 + 0.2 × (19 − 17.8) = 17.8 + 0.24 = <b>18.04</b></li>
+<li><b>Ŷ5</b> = 18.04 + 0.2 × (23 − 18.04) = 18.04 + 0.99 = <b>19.03</b></li>
+<li>意思：新預測 = 舊預測 + 「這次猜錯多少」的 20%。</li>
+</ol>
 </div>
 </div>
 <div class="grid2">
@@ -1451,7 +1627,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </div>
 <h3>貢獻 OB 的行為科學學科</h3>
 <div class="stack"><table>
-<tr><th>學科</th><th>主要貢獻</th><th>分析層次</th></tr>
+<thead><tr><th>學科</th><th>主要貢獻</th><th>分析層次</th></tr></thead>
 <tr><td><b>Psychology</b></td><td>學習、動機、人格、情緒、知覺、訓練、領導效能、工作滿意度、決策、績效評估、甄選、壓力</td><td>Individual</td></tr>
 <tr><td><b>Social psychology</b></td><td>行為改變、態度改變、溝通、群體歷程、群體決策</td><td>Group</td></tr>
 <tr><td><b>Sociology</b></td><td>群體動態、團隊、溝通、權力、衝突、組織文化、組織結構與理論</td><td>Group / Organization</td></tr>
@@ -1479,7 +1655,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </div>
 <h3>OB 模型：Inputs → Processes → Outcomes</h3>
 <div class="stack"><table>
-<tr><th>層次</th><th>Inputs</th><th>Processes</th><th>Outcomes</th></tr>
+<thead><tr><th>層次</th><th>Inputs</th><th>Processes</th><th>Outcomes</th></tr></thead>
 <tr><td>Individual</td><td>Diversity、personality、values</td><td>Emotions &amp; moods、motivation、perception、decision making</td><td>Attitudes &amp; stress、task performance、<b>citizenship behavior</b>、<b>withdrawal behavior</b></td></tr>
 <tr><td>Group</td><td>Group structure、roles、team responsibilities</td><td>Communication、leadership、power &amp; politics、conflict &amp; negotiation</td><td>Group cohesion、group functioning</td></tr>
 <tr><td>Organizational</td><td>Structure、culture</td><td>Change practices</td><td>Productivity、<b>survival</b></td></tr>
@@ -1512,7 +1688,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h2>Ch2 Diversity in Organizations</h2>
 <h3>兩個層次的多元</h3>
 <div class="stack"><table>
-<tr><th>概念</th><th>定義</th><th>例子</th></tr>
+<thead><tr><th>概念</th><th>定義</th><th>例子</th></tr></thead>
 <tr><td><b>Surface-level diversity</b></td><td>容易看到的特徵差異，不一定反映人的想法或感受，但可能觸發刻板印象</td><td>年齡、性別、種族、族群、身障</td></tr>
 <tr><td><b>Deep-level diversity</b></td><td>價值觀、人格、工作偏好的差異；相處越久越重要</td><td>價值觀、人格、工作習慣</td></tr>
 </table></div>
@@ -1526,7 +1702,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>Biographical characteristics（從人事資料就看得到）</h3>
 <div class="stack"><table>
-<tr><th>特徵</th><th>研究結論</th></tr>
+<thead><tr><th>特徵</th><th>研究結論</th></tr></thead>
 <tr><td><b>Age</b></td><td>年齡和工作績效幾乎無關；年長員工在 OCB、安全行為上表現更好，缺勤少；年齡與離職率負相關</td></tr>
 <tr><td><b>Sex</b></td><td>男女在問題解決、分析、動機、學習等工作能力上沒有一致差異；但女性仍面對薪資與升遷不平等</td></tr>
 <tr><td><b>Race &amp; ethnicity</b></td><td>員工在評估時對同族群者評分較高（similar-to-me 偏誤）；需要注意招募與評估中的偏見</td></tr>
@@ -1574,7 +1750,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p><b>Attitudes</b>：對事物、人或事件的評價性陳述（favorable 或 unfavorable）。</p>
 <h3>態度的三成分</h3>
 <div class="stack"><table>
-<tr><th>成分</th><th>意思</th><th>例子</th></tr>
+<thead><tr><th>成分</th><th>意思</th><th>例子</th></tr></thead>
 <tr><td><b>Cognitive component</b></td><td>意見或信念</td><td>「我主管升了一個比我不夠格的人，他不公平。」</td></tr>
 <tr><td><b>Affective component</b></td><td>情緒或感受</td><td>「我討厭我主管！」</td></tr>
 <tr><td><b>Behavioral component</b></td><td>以某種方式對待某人／事的意圖</td><td>「我要去找別的工作。」</td></tr>
@@ -1587,7 +1763,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>主要的工作態度</h3>
 <div class="stack"><table>
-<tr><th>態度</th><th>定義</th></tr>
+<thead><tr><th>態度</th><th>定義</th></tr></thead>
 <tr><td><b>Job satisfaction</b></td><td>對工作的正面感受，來自對工作特性的評估</td></tr>
 <tr><td><b>Job involvement</b></td><td>認同工作、積極參與、認為工作績效對自我價值很重要的程度</td></tr>
 <tr><td><b>Psychological empowerment</b></td><td>相信自己能影響工作環境、能力、工作意義與自主性</td></tr>
@@ -1617,7 +1793,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>不滿時的反應：EVLN 架構</h3>
 <div class="stack"><table>
-<tr><th></th><th>Constructive（建設）</th><th>Destructive（破壞）</th></tr>
+<thead><tr><th></th><th>Constructive（建設）</th><th>Destructive（破壞）</th></tr></thead>
 <tr><td><b>Active（主動）</b></td><td><b>Voice</b>：主動、建設性地改善狀況（提出建議、找主管談、參加工會）</td><td><b>Exit</b>：離開組織（找新工作、辭職）</td></tr>
 <tr><td><b>Passive（被動）</b></td><td><b>Loyalty</b>：被動但樂觀地等待改善（對外替公司說話、相信管理層）</td><td><b>Neglect</b>：被動地讓狀況惡化（長期缺勤、遲到、減少努力、錯誤增加）</td></tr>
 </table></div>
@@ -1641,7 +1817,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <section data-view="ob-4" class="band"><div class="wrap">
 <h2>Ch4 Emotions and Moods</h2>
 <div class="stack"><table>
-<tr><th>名詞</th><th>定義</th></tr>
+<thead><tr><th>名詞</th><th>定義</th></tr></thead>
 <tr><td><b>Affect</b></td><td>泛指人經歷的各種感受，包含 emotions 和 moods</td></tr>
 <tr><td><b>Emotions</b></td><td>對某人或某事的<b>強烈</b>感受；有明確對象、短暫、常伴隨明顯臉部表情、偏向行動</td></tr>
 <tr><td><b>Moods</b></td><td>比 emotions <b>較不強烈</b>、通常<b>沒有特定起因</b>、持續較久、偏向認知</td></tr>
@@ -1657,7 +1833,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p>情緒和理性不是對立的：情緒幫助做決策、讓思考聚焦；缺乏情緒反應的人（腦傷者）反而無法做好決策。</p>
 <h3>情緒和心情的來源</h3>
 <div class="stack"><table>
-<tr><th>來源</th><th>重點</th></tr>
+<thead><tr><th>來源</th><th>重點</th></tr></thead>
 <tr><td>Personality</td><td><b>Affect intensity</b>：人在情緒反應強度上的個別差異</td></tr>
 <tr><td>Time of day</td><td>正面情緒通常在中午前後最高，晚上下降</td></tr>
 <tr><td>Day of the week</td><td>週末心情較好；週一不一定最差</td></tr>
@@ -1735,7 +1911,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p class="note">缺點：把人硬分成兩類、和工作績效關係弱，不適合用在甄選。優點：有助於自我了解與溝通。</p>
 <h3>Big Five Model（OCEAN）</h3>
 <div class="stack"><table>
-<tr><th>特質</th><th>高分的人</th><th>工作上的意義</th></tr>
+<thead><tr><th>特質</th><th>高分的人</th><th>工作上的意義</th></tr></thead>
 <tr><td><b>Extraversion</b></td><td>外向、愛社交、果斷</td><td>人際技巧好、容易成為領導者、滿意度高；可能較衝動</td></tr>
 <tr><td><b>Agreeableness</b></td><td>合作、溫暖、信任他人</td><td>人緣好、較會做 OCB、較少偏差行為；談判時可能吃虧、薪水較低</td></tr>
 <tr><td><b>Conscientiousness</b></td><td>負責、可靠、有條理、堅持</td><td><b>最能預測工作績效</b>的 Big Five 特質；學得多、績效好</td></tr>
@@ -1751,7 +1927,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p class="note">其他架構：<b>HEXACO</b> 在 Big Five 外加上 Honesty-humility。</p>
 <h3>其他與 OB 有關的人格屬性</h3>
 <div class="stack"><table>
-<tr><th>屬性</th><th>定義與重點</th></tr>
+<thead><tr><th>屬性</th><th>定義與重點</th></tr></thead>
 <tr><td><b>Core self-evaluation (CSE)</b></td><td>對自己能力、價值的底層結論。高 CSE → 工作滿意、績效好</td></tr>
 <tr><td><b>Self-monitoring</b></td><td>依外部情境因素調整自己行為的能力。高 self-monitor 適應力強、易升遷、易成為領導者</td></tr>
 <tr><td><b>Proactive personality</b></td><td>主動找機會、採取行動、堅持到改變發生。與創業、領導、職涯成功有關</td></tr>
@@ -1769,7 +1945,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>跨文化價值觀：Hofstede 五構面</h3>
 <div class="stack"><table>
-<tr><th>構面</th><th>意思</th></tr>
+<thead><tr><th>構面</th><th>意思</th></tr></thead>
 <tr><td><b>Power distance</b></td><td>一個國家的人接受權力不平均分配的程度</td></tr>
 <tr><td><b>Individualism vs. collectivism</b></td><td>重視個人還是群體</td></tr>
 <tr><td><b>Masculinity vs. femininity</b></td><td>重視成就、權力、控制（男性化）還是性別角色平等、關懷（女性化）</td></tr>
@@ -1796,7 +1972,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p><b>Perception</b>：個人組織並詮釋感官印象，替環境賦予意義的過程。人的行為依據的是「他們眼中的現實」，不是現實本身。</p>
 <h3>影響知覺的三類因素</h3>
 <div class="stack"><table>
-<tr><th>因素</th><th>內容</th></tr>
+<thead><tr><th>因素</th><th>內容</th></tr></thead>
 <tr><td><b>Perceiver</b>（知覺者）</td><td>態度、動機、興趣、經驗、期望</td></tr>
 <tr><td><b>Target</b>（被知覺的對象）</td><td>新奇、動作、聲音、大小、背景、距離、相似性</td></tr>
 <tr><td><b>Situation</b>（情境）</td><td>時間、工作環境、社會環境</td></tr>
@@ -1804,7 +1980,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Attribution theory（歸因理論）</h3>
 <p>判斷一個人行為的原因是 <b>internal</b>（個人能控制）還是 <b>external</b>（外在情境逼的）。依三個線索：</p>
 <div class="stack"><table>
-<tr><th>線索</th><th>問的問題</th><th>高 → 歸因</th><th>低 → 歸因</th></tr>
+<thead><tr><th>線索</th><th>問的問題</th><th>高 → 歸因</th><th>低 → 歸因</th></tr></thead>
 <tr><td><b>Distinctiveness</b></td><td>這個人在<b>不同情境</b>是否表現不同？</td><td>External</td><td>Internal</td></tr>
 <tr><td><b>Consensus</b></td><td><b>其他人</b>在同情境下是否也一樣？</td><td>External</td><td>Internal</td></tr>
 <tr><td><b>Consistency</b></td><td>這個人<b>長期</b>是否都這樣？</td><td>Internal</td><td>External</td></tr>
@@ -1816,7 +1992,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>判斷他人的常見捷徑</h3>
 <div class="stack"><table>
-<tr><th>捷徑</th><th>定義</th></tr>
+<thead><tr><th>捷徑</th><th>定義</th></tr></thead>
 <tr><td><b>Selective perception</b></td><td>依自己的興趣、背景、經驗、態度，選擇性地解讀看到的東西</td></tr>
 <tr><td><b>Halo effect</b></td><td>根據<b>單一正面</b>特質（聰明、外貌）形成整體好印象</td></tr>
 <tr><td><b>Horns effect</b></td><td>根據<b>單一負面</b>特質形成整體壞印象</td></tr>
@@ -1832,7 +2008,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>常見決策偏誤</h3>
 <div class="stack"><table>
-<tr><th>偏誤</th><th>定義</th><th>例子</th></tr>
+<thead><tr><th>偏誤</th><th>定義</th><th>例子</th></tr></thead>
 <tr><td><b>Overconfidence bias</b></td><td>對自己的判斷過度有信心</td><td>能力最差的人最容易高估自己</td></tr>
 <tr><td><b>Anchoring bias</b></td><td>固著在最初資訊，無法根據後續資訊調整</td><td>談判開價、上一份薪水</td></tr>
 <tr><td><b>Confirmation bias</b></td><td>只找支持自己既有選擇的資訊（selective perception 的一種）</td><td>只看贊成自己意見的新聞</td></tr>
@@ -1849,7 +2025,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>Ethics in decision making：三個倫理準則</h3>
 <div class="stack"><table>
-<tr><th>準則</th><th>意思</th><th>優缺點</th></tr>
+<thead><tr><th>準則</th><th>意思</th><th>優缺點</th></tr></thead>
 <tr><td><b>Utilitarianism</b></td><td>追求最多數人的最大利益</td><td>重效率、生產力、利潤；可能忽略少數人的權利</td></tr>
 <tr><td><b>Rights</b></td><td>尊重並保護個人基本權利（隱私、言論自由、正當程序）</td><td>保護 whistle-blowers；可能妨礙效率</td></tr>
 <tr><td><b>Justice</b></td><td>公平公正地制定與執行規則，平均分配利益與成本</td><td>保護弱勢；可能降低冒險與創新</td></tr>
@@ -1882,7 +2058,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p><b>Motivation</b>：解釋一個人朝目標努力時的 <b>intensity</b>（多努力）、<b>direction</b>（努力方向是否有利組織）、<b>persistence</b>（能維持多久）的過程。</p>
 <h3>早期理論（有名但實證支持弱）</h3>
 <div class="stack"><table>
-<tr><th>理論</th><th>重點</th></tr>
+<thead><tr><th>理論</th><th>重點</th></tr></thead>
 <tr><td><b>Maslow 的 hierarchy of needs</b></td><td>五層：physiological → safety → social → esteem → self-actualization。下層滿足後，上一層才變成主導。<b>Lower-order needs</b>（生理、安全）靠外在滿足；<b>higher-order needs</b>（社會、尊重、自我實現）靠內在滿足</td></tr>
 <tr><td><b>Herzberg 的 two-factor theory</b>（motivation–hygiene theory）</td><td><b>Motivators</b>（內在因素：成就、認同、工作本身、責任、成長）帶來滿意；<b>hygiene factors</b>（外在因素：公司政策、監督、薪水、人際關係、工作條件）只能消除不滿。滿意的反面是「沒有滿意」，不滿的反面是「沒有不滿」</td></tr>
 <tr><td><b>McClelland 的 theory of needs</b></td><td><b>nAch</b>（need for achievement，追求卓越）、<b>nPow</b>（need for power，想影響別人）、<b>nAff</b>（need for affiliation，想要友好人際）。高 nAch 喜歡<b>中等難度</b>、有個人責任、有回饋的工作。好的管理者常是高 nPow、低 nAff</td></tr>
@@ -1925,7 +2101,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Expectancy theory（Vroom）</h3>
 <p>行動傾向取決於「行動會帶來某結果」的期望強度以及該結果的吸引力。三個關係：</p>
 <div class="stack"><table>
-<tr><th>關係</th><th>名稱</th><th>問的問題</th></tr>
+<thead><tr><th>關係</th><th>名稱</th><th>問的問題</th></tr></thead>
 <tr><td>Effort → Performance</td><td><b>Expectancy</b></td><td>我努力就能有好績效嗎？</td></tr>
 <tr><td>Performance → Rewards</td><td><b>Instrumentality</b></td><td>績效好就會有獎酬嗎？</td></tr>
 <tr><td>Rewards → Personal goals</td><td><b>Valence</b></td><td>這個獎酬是我想要的嗎？</td></tr>
@@ -1934,7 +2110,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p><b>Equity theory</b>（Adams）：員工比較自己的投入產出比（outcomes/inputs）和 <b>referent</b>（參照對象）的比例。不公平時會：改變投入、改變產出、扭曲對自己的看法、扭曲對他人的看法、換參照對象、離職。</p>
 <p><b>Organizational justice</b>：對職場公平的整體感受。</p>
 <div class="stack"><table>
-<tr><th>類型</th><th>關心什麼</th><th>例子</th></tr>
+<thead><tr><th>類型</th><th>關心什麼</th><th>例子</th></tr></thead>
 <tr><td><b>Distributive justice</b></td><td>結果（outcomes）的分配是否公平</td><td>加薪金額是否合理</td></tr>
 <tr><td><b>Procedural justice</b></td><td>決定結果的<b>程序</b>是否公平；有 <b>process control</b>（voice）和 <b>explanations</b> 時較公平</td><td>評估流程一致、無偏見、可申訴</td></tr>
 <tr><td><b>Informational justice</b></td><td>員工是否得到真實、充分的解釋</td><td>裁員前誠實說明原因</td></tr>
@@ -1982,7 +2158,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ol>
 <h3>Group property 1：Roles（角色）</h3>
 <div class="stack"><table>
-<tr><th>名詞</th><th>定義</th></tr>
+<thead><tr><th>名詞</th><th>定義</th></tr></thead>
 <tr><td><b>Role</b></td><td>一個人在社會單位中被期待的一組行為模式</td></tr>
 <tr><td><b>Role perception</b></td><td>個人認為自己在某情境中「應該」怎麼做</td></tr>
 <tr><td><b>Role expectations</b></td><td><b>別人</b>認為你在某情境中應該怎麼做</td></tr>
@@ -2011,7 +2187,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <li><b>Cohesiveness</b>：成員彼此吸引、想留在群體的程度。效果取決於 performance norms：</li>
 </ul>
 <div class="stack"><table>
-<tr><th></th><th>高 performance norms</th><th>低 performance norms</th></tr>
+<thead><tr><th></th><th>高 performance norms</th><th>低 performance norms</th></tr></thead>
 <tr><td><b>高 cohesiveness</b></td><td>生產力<b>高</b></td><td>生產力<b>低</b>（最糟）</td></tr>
 <tr><td><b>低 cohesiveness</b></td><td>中等生產力</td><td>中低生產力</td></tr>
 </table></div>
@@ -2030,7 +2206,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>群體決策技術</h3>
 <div class="stack"><table>
-<tr><th>技術</th><th>做法</th></tr>
+<thead><tr><th>技術</th><th>做法</th></tr></thead>
 <tr><td><b>Interacting groups</b></td><td>面對面依賴口頭與非口頭互動；最常見，但從眾壓力大</td></tr>
 <tr><td><b>Brainstorming</b></td><td>鼓勵提出任何點子、不批評；但會發生 <b>production blocking</b>（輪流說話時忘記點子）</td></tr>
 <tr><td><b>Nominal group technique</b></td><td>成員先<b>各自獨立寫下</b>想法 → 輪流分享（不討論）→ 討論 → 各自<b>獨立排序</b>，最高者勝出。限制討論、避免從眾</td></tr>
@@ -2068,14 +2244,14 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>溝通的方向</h3>
 <div class="stack"><table>
-<tr><th>方向</th><th>內容</th></tr>
+<thead><tr><th>方向</th><th>內容</th></tr></thead>
 <tr><td><b>Downward</b></td><td>從上往下：指派目標、說明工作、政策、回饋。最好說明「為什麼」</td></tr>
 <tr><td><b>Upward</b></td><td>從下往上：回報進度、問題、建議。主管容易分心；要簡短、有行動項目</td></tr>
 <tr><td><b>Lateral</b></td><td>同層級之間：節省時間、協調；但可能繞過正式管道</td></tr>
 </table></div>
 <h3>Formal small-group networks</h3>
 <div class="stack"><table>
-<tr><th>標準</th><th>Chain</th><th>Wheel</th><th>All-channel</th></tr>
+<thead><tr><th>標準</th><th>Chain</th><th>Wheel</th><th>All-channel</th></tr></thead>
 <tr><td>Speed</td><td>Moderate</td><td>Fast</td><td>Fast</td></tr>
 <tr><td>Accuracy</td><td>High</td><td>High</td><td>Moderate</td></tr>
 <tr><td>Emergence of a leader</td><td>Moderate</td><td>High</td><td>None</td></tr>
@@ -2109,7 +2285,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p>決定用哪一種的因素：<b>interest level</b>（越在乎 → controlled）、<b>prior knowledge</b>（越懂 → controlled）、<b>personality</b>（<b>need for cognition</b> 高 → controlled）、<b>message characteristics</b>（較被動的媒介 → controlled）、<b>mood</b>（心情好 → automatic）。</p>
 <h3>有效溝通的障礙</h3>
 <div class="stack"><table>
-<tr><th>障礙</th><th>定義</th></tr>
+<thead><tr><th>障礙</th><th>定義</th></tr></thead>
 <tr><td><b>Filtering</b></td><td>發送者故意操弄資訊，讓接收者覺得好看（報喜不報憂）</td></tr>
 <tr><td><b>Selective perception</b></td><td>接收者依自己的需求、動機、經驗選擇性地看與聽</td></tr>
 <tr><td><b>Information overload</b></td><td>資訊量超過處理能力</td></tr>
@@ -2169,7 +2345,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Situational leadership theory (SLT)</h3>
 <p>依追隨者的 <b>readiness</b>（是否 able 和 willing 完成任務）選擇領導行為：</p>
 <div class="stack"><table>
-<tr><th>追隨者</th><th>領導者應</th></tr>
+<thead><tr><th>追隨者</th><th>領導者應</th></tr></thead>
 <tr><td>Unable &amp; unwilling</td><td>給清楚具體的指示（telling）</td></tr>
 <tr><td>Unable but willing</td><td>高 task + 高 relationship（selling）</td></tr>
 <tr><td>Able but unwilling</td><td>支持與參與（participating）</td></tr>
@@ -2200,7 +2376,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>Transactional vs. transformational leadership</h3>
 <div class="stack"><table>
-<tr><th>類型</th><th>行為</th></tr>
+<thead><tr><th>類型</th><th>行為</th></tr></thead>
 <tr><td><b>Transactional</b>：釐清角色與任務要求，引導追隨者朝既定目標</td><td><b>Contingent reward</b>（以獎酬交換努力）、<b>Management by exception (active)</b>（主動找偏差並糾正）、<b>Management by exception (passive)</b>（只在標準未達時介入）、<b>Laissez-faire</b>（放棄責任、避免做決定，最被動最無效）</td></tr>
 <tr><td><b>Transformational</b>：激勵追隨者超越個人利益，對組織產生深遠影響</td><td>四個 I：<b>Idealized influence</b>（提供願景與使命、贏得尊重信任）、<b>Inspirational motivation</b>（傳達高期望、用符號凝聚努力）、<b>Intellectual stimulation</b>（鼓勵用新方法思考與解決問題）、<b>Individualized consideration</b>（個別關心、教練與建議）</td></tr>
 </table></div>
@@ -2249,7 +2425,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </div>
 <h3>三種衝突類型</h3>
 <div class="stack"><table>
-<tr><th>類型</th><th>內容</th><th>效果</th></tr>
+<thead><tr><th>類型</th><th>內容</th><th>效果</th></tr></thead>
 <tr><td><b>Task conflict</b></td><td>工作內容與目標的衝突</td><td>低到中度可能有益（尤其高階團隊、高心理安全感時）；整體平均與績效關係接近 0 或略負</td></tr>
 <tr><td><b>Relationship conflict</b></td><td>人際關係的衝突（個性不合、敵意）</td><td>幾乎總是 <b>dysfunctional</b></td></tr>
 <tr><td><b>Process conflict</b></td><td>工作<b>如何完成</b>的衝突（分工、責任）</td><td>通常不好，會造成角色不確定與拖延</td></tr>
@@ -2271,7 +2447,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Conflict-handling intentions（兩構面）</h3>
 <p><b>Assertiveness</b>（滿足自己利益的程度）× <b>Cooperativeness</b>（滿足對方利益的程度）</p>
 <div class="stack"><table>
-<tr><th>意圖</th><th>Assertive</th><th>Cooperative</th><th>說明</th></tr>
+<thead><tr><th>意圖</th><th>Assertive</th><th>Cooperative</th><th>說明</th></tr></thead>
 <tr><td><b>Competing</b></td><td>高</td><td>低</td><td>不管對方，只滿足自己（win-lose）</td></tr>
 <tr><td><b>Collaborating</b></td><td>高</td><td>高</td><td>雙方都想完全滿足彼此（win-win），澄清差異、找互利方案</td></tr>
 <tr><td><b>Avoiding</b></td><td>低</td><td>低</td><td>逃避或壓抑衝突</td></tr>
@@ -2281,7 +2457,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Negotiation（談判）</h3>
 <p><b>Negotiation</b>：兩方以上決定如何分配稀少資源的過程。</p>
 <div class="stack"><table>
-<tr><th>特徵</th><th><b>Distributive bargaining</b></th><th><b>Integrative bargaining</b></th></tr>
+<thead><tr><th>特徵</th><th><b>Distributive bargaining</b></th><th><b>Integrative bargaining</b></th></tr></thead>
 <tr><td>目標</td><td>盡量分到最多的餅</td><td>把餅做大，雙方都滿意</td></tr>
 <tr><td>動機</td><td>Win-lose</td><td>Win-win</td></tr>
 <tr><td>焦點</td><td><b>Positions</b>（立場）</td><td><b>Interests</b>（利益）</td></tr>
@@ -2310,7 +2486,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>Third-party negotiations</h3>
 <div class="stack"><table>
-<tr><th>角色</th><th>做什麼</th></tr>
+<thead><tr><th>角色</th><th>做什麼</th></tr></thead>
 <tr><td><b>Mediator</b></td><td>中立第三方，用推理、說服、建議替代方案促成協議；<b>沒有決定權</b></td></tr>
 <tr><td><b>Arbitrator</b></td><td>有權<b>做出決定</b>的第三方（可以是自願或強制）</td></tr>
 <tr><td><b>Conciliator</b></td><td>受信任的第三方，在談判雙方間建立<b>非正式溝通</b>聯繫</td></tr>
@@ -2336,7 +2512,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>Competing Values Framework</h3>
 <p>兩個軸：<b>internal vs. external</b> focus，<b>flexibility vs. control</b>。</p>
 <div class="stack"><table>
-<tr><th></th><th>Flexibility</th><th>Control</th></tr>
+<thead><tr><th></th><th>Flexibility</th><th>Control</th></tr></thead>
 <tr><td><b>Internal</b></td><td><b>Clan</b>（collaborate）：像家庭，重團隊、參與、員工發展</td><td><b>Hierarchy</b>（control）：重程序、效率、穩定、一致</td></tr>
 <tr><td><b>External</b></td><td><b>Adhocracy</b>（create）：重創新、冒險、彈性</td><td><b>Market</b>（compete）：重競爭、成果、市場佔有率</td></tr>
 </table></div>
@@ -2372,7 +2548,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ol>
 <h3>員工如何學習文化</h3>
 <div class="stack"><table>
-<tr><th>方式</th><th>例子</th></tr>
+<thead><tr><th>方式</th><th>例子</th></tr></thead>
 <tr><td><b>Stories</b></td><td>創辦人的故事、打破規則的故事、面對危機的故事</td></tr>
 <tr><td><b>Rituals</b>：重複的一系列活動，表達並強化核心價值</td><td>年度頒獎典禮</td></tr>
 <tr><td><b>Symbols</b>（material symbols）</td><td>辦公室大小、公司車、穿著</td></tr>
@@ -2416,7 +2592,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p class="note">抗拒不一定是壞事：它帶來穩定與可預期性，公開的抗拒也能刺激討論。最好處理的是 <b>overt and immediate</b>（公開、立即）的抗拒；<b>implicit and deferred</b>（隱性、延遲）的最難處理。</p>
 <h3>Overcoming resistance（克服抗拒的戰術）</h3>
 <div class="stack"><table>
-<tr><th>戰術</th><th>說明</th></tr>
+<thead><tr><th>戰術</th><th>說明</th></tr></thead>
 <tr><td><b>Communication</b></td><td>說明改變的理由；抗拒來自資訊錯誤時最有效</td></tr>
 <tr><td><b>Participation</b></td><td>讓反對者參與決策；參與者有專業時有效，但耗時</td></tr>
 <tr><td><b>Building support and commitment</b></td><td>諮商、技能訓練、短期帶薪假</td></tr>
@@ -2450,7 +2626,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <h3>4. Organizational development (OD)</h3>
 <p>以人本、民主價值為基礎，促進組織效能與員工福祉的改變方法集合。</p>
 <div class="stack"><table>
-<tr><th>技術</th><th>說明</th></tr>
+<thead><tr><th>技術</th><th>說明</th></tr></thead>
 <tr><td><b>Sensitivity training</b>（T-groups）</td><td>透過無結構的群體互動改變行為</td></tr>
 <tr><td><b>Survey feedback</b></td><td>用問卷找出成員認知的差異並解決</td></tr>
 <tr><td><b>Process consultation (PC)</b></td><td>外部顧問幫經理人察覺、理解、處理「流程」事件</td></tr>
@@ -2477,7 +2653,7 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </ul>
 <h3>Potential sources of stress</h3>
 <div class="stack"><table>
-<tr><th>來源</th><th>內容</th></tr>
+<thead><tr><th>來源</th><th>內容</th></tr></thead>
 <tr><td><b>Environmental factors</b></td><td>Economic uncertainty、political uncertainty、technological change</td></tr>
 <tr><td><b>Organizational factors</b></td><td><b>Task demands</b>（工作設計、工作條件）、<b>role demands</b>（角色衝突、角色過載、角色模糊）、<b>interpersonal demands</b>（缺乏社會支持、人際關係差）</td></tr>
 <tr><td><b>Personal factors</b></td><td>Family issues、personal economic problems、personality</td></tr>
