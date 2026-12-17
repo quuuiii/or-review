@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作業研究期末複習</title>
-<meta name="claude:search" content="An interactive Operations Research final exam review site covering inventory models, waiting line models, simulation with Excel, decision analysis and time series forecasting. Readers study key concepts and formulas in Traditional Chinese with English textbook terms, try live calculators, and answer English multiple-choice practice questions with instant feedback. Looks like a clean study guide with a mock exam and a wrong-answer notebook.">
+<meta name="claude:search" content="An interactive final exam review site for two courses, Operations Research and Marketing, covering market segmentation, targeting, positioning, product and service management, plus inventory models, waiting line models, simulation with Excel, decision analysis and time series forecasting. Readers study key concepts and formulas in Traditional Chinese with English textbook terms, try live calculators, and answer English multiple-choice practice questions with instant feedback. Looks like a clean study guide with a mock exam and a wrong-answer notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -30,6 +30,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background
 header.band{background:radial-gradient(circle at 92% 12%,light-dark(rgba(255,255,255,.75),rgba(255,148,187,.15)) 0 90px,transparent 91px),radial-gradient(circle at 98% 98%,light-dark(rgba(255,182,206,.55),rgba(255,148,187,.08)) 0 46px,transparent 47px),var(--blueBg);color:var(--ink);padding-bottom:28px}
 header h1{color:var(--blue)}
 header .sub{color:var(--mut);font-size:16px;max-width:60ch}
+.course{display:inline-flex;gap:4px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));border-radius:999px;padding:4px;margin-bottom:16px}
+.course a{text-decoration:none;color:var(--ink);padding:8px 18px;border-radius:999px;font-weight:700;min-height:40px;display:flex;align-items:center}
+.course a[aria-current=true]{background:var(--blue);color:#fff}
+nav[hidden]{display:none}
 .count{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
 .count div{background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));box-shadow:var(--shadow);border-radius:16px;padding:8px 14px;min-width:84px}
 .count b{display:block;font:700 30px/1.1 "Noto Serif TC",serif}
@@ -111,14 +115,16 @@ footer{color:var(--mut);font-size:14px}
 <body>
 <header class="band">
 <div class="wrap">
-<h1>作業研究期末複習</h1>
-<p class="sub">Ch10 Inventory · Ch11 Waiting Lines · Ch12 Simulation · Ch13 Decision Analysis · Ch15 Forecasting。重點、公式、例題、計算器、英文選擇題一次搞定。</p>
-<div class="count" id="count"></div>
-<div class="facts"><span>12/23 (三) 13:00 開考，150 分鐘</span><span>Close book，單選 40 題 × 3 分</span><span>可帶不連網計算機</span><span>只有 Ch12 考 Excel</span><span>Ch13 不考 influence diagram</span></div>
+<div class="course" role="tablist"><a href="#home" id="cOR">作業研究</a><a href="#mk" id="cMK">行銷學</a></div>
+<h1 id="htitle">作業研究期末複習</h1>
+<p class="sub" id="hsub"></p>
 </div>
 </header>
-<nav><div class="scroll">
+<nav id="navOR"><div class="scroll">
 <a href="#home">總覽</a><a href="#ch10">Ch10 存貨</a><a href="#ch11">Ch11 等候線</a><a href="#ch12">Ch12 模擬</a><a href="#ch13">Ch13 決策</a><a href="#ch15">Ch15 預測</a><a href="#formulas">公式表</a><a href="#quiz">練習題</a>
+</div></nav>
+<nav id="navMK" hidden><div class="scroll">
+<a href="#mk">總覽</a><a href="#mk-w7">W7 區隔與目標</a><a href="#mk-w11">W11 價值與定位</a><a href="#mk-w13">W13 產品</a><a href="#mk-w14">W14 服務</a><a href="#mk-quiz">練習題</a>
 </div></nav>
 
 <main>
@@ -902,8 +908,459 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <div class="qhead"><button id="mock" type="button">開始模擬考 40 題</button><button id="reset" type="button" class="ghost">清除作答紀錄</button></div>
 <div id="qbox"></div>
 </div></section>
+<!-- MK HOME -->
+<section data-view="mk" class="band"><div class="wrap">
+<h2>行銷學：四週重點地圖</h2>
+<p>範圍依你上傳的四份投影片：W7 市場區隔與目標顧客、W11 價值主張與定位、W13 產品設計與管理、W14 服務設計與管理。考試日期與正式範圍請以老師公告為準。</p>
+<div class="must">
+<div class="mcard"><h3>STP 流程</h3><p style="font-size:16px;color:var(--ink)"><b>Segmentation</b>（區隔）→ <b>Targeting</b>（選目標）→ <b>Positioning</b>（定位）</p><p>W7 講 S 與 T，W11 講 P。</p></div>
+<div class="mcard"><h3>有效區隔 5 準則</h3><p style="font-size:16px;color:var(--ink)">Measurable、Substantial、Accessible、Differentiable、Actionable</p><p>口訣：<b>MSADA</b>（可衡量、足量、可接近、可區別、可行動）</p></div>
+<div class="mcard"><h3>服務 4 特性</h3><p style="font-size:16px;color:var(--ink)">Intangibility、Inseparability、Variability、Perishability</p><p>口訣：<b>IIVP</b>（無形、不可分割、變化、易逝）</p></div>
+<div class="mcard"><h3>SERVQUAL 5 構面</h3><p style="font-size:16px;color:var(--ink)">Reliability、Assurance、Tangibles、Empathy、Responsiveness</p><p>口訣：<b>RATER</b></p></div>
+</div>
+<h2 style="margin-top:28px">各週進度</h2>
+<p class="note">進度依你在行銷學練習題答對的題數計算，和作業研究分開記。</p>
+<div class="chaps" id="mkchaps"></div>
+<div class="box red" style="margin-top:22px">
+<h3>行銷學選擇題的出題習慣</h3>
+<ul>
+<li>大多考<strong>名詞辨認</strong>：題目描述一個情境或定義，問是哪個英文術語。</li>
+<li>最常被拿來混淆的是「長得很像的一組概念」，下面每週都整理了對照表。</li>
+<li>看到例子（品牌、產業）要能對回課本分類，例如 Tiffany 藍盒子是包裝的 color、航空公司是 major service with accompanying minor goods。</li>
+</ul>
+</div>
+</div></section>
+
+<!-- W7 -->
+<section data-view="mk-w7" class="band"><div class="wrap">
+<h2>W7 Identifying Market Segments and Target Customers</h2>
+<p>公司無法服務大而多元市場裡的所有顧客，所以要找出能有效服務的 market segments。<b>Market segment</b> = 一群有相似 needs 和／或 profile characteristics 的顧客。</p>
+<div class="grid2">
+<div>
+<h3>STP 三步驟（各有兩個子步驟）</h3>
+<ol class="step">
+<li><b>Market segmentation</b>：Identify segmentation variables（界定區隔變數）→ Profile market segments（描述區隔）</li>
+<li><b>Market targeting</b>：Evaluate segment attractiveness（評估吸引力）→ Select target segment(s)（選目標區隔）</li>
+<li><b>Market positioning</b>：Identify positioning concepts → Select, develop, and communicate the positioning concept</li>
+</ol>
+<p><b>Targeting</b> 是決定公司要「優先服務誰、忽略誰」的過程，並為這些顧客 optimize offering。</p>
+</div>
+<div class="box">
+<h3>Targeting 的層次（由廣到窄）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>層次</th><th>做法</th></tr></thead>
+<tr><td>Full market coverage</td><td>用所有產品服務所有顧客群。分兩種：</td></tr>
+<tr><td>· Undifferentiated (mass) marketing</td><td>忽略區隔差異，<b>一種 offer</b> 打整個市場；靠 mass distribution、mass communications 與 superior image。</td></tr>
+<tr><td>· Differentiated (segment) marketing</td><td>不同區隔賣不同產品。銷售較高、成本也較高，<b>獲利無法一概而論</b>。</td></tr>
+<tr><td>Multiple segment specialization</td><td>Selective specialization：挑幾個各自有吸引力的區隔，彼此<b>可能沒有綜效</b>，但各自能賺錢。</td></tr>
+<tr><td>· Product specialization</td><td>一種產品賣給多個區隔。風險：被<b>新技術取代</b>。</td></tr>
+<tr><td>· Market specialization</td><td>服務某一顧客群的多種需要。風險：該顧客群<b>預算縮減或萎縮</b>。</td></tr>
+<tr><td>Single-segment concentration</td><td>只做一個區隔（concentrated marketing）。深入了解、營運經濟、可能高報酬；風險是區隔萎縮、競爭者進入、替代品。</td></tr>
+<tr><td>· Niche</td><td>區隔再細分成 subsegments，追求特殊利益組合的更窄顧客群。</td></tr>
+<tr><td>Individual marketing</td><td>One-to-one marketing；<b>mass customization</b> = 大量地為每位顧客個別設計產品、服務、方案與溝通。</td></tr>
+</table></div>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Strategic vs. tactical targeting</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Strategic targeting</th><th>Tactical targeting</th></tr>
+<tr><td>問什麼</td><td>要服務誰（需要能被我們滿足的顧客）</td><td>怎麼接觸到這些已選定的顧客</td></tr>
+<tr><td>依據</td><td>Value（看不見）</td><td>可觀察的 profile 特徵</td></tr>
+<tr><td>原則</td><td>Target compatibility + attractiveness</td><td>Effectiveness + cost-efficiency</td></tr>
+</table></div>
+<p>Strategic targeting 的困難取捨：<strong>刻意放棄</strong>部分潛在顧客，以更有效滿足其他顧客。缺點是 value is not observable → 靠 tactical targeting 用 demographic、geographic、psychographic、behavioral 特徵找到人。</p>
+<h3>兩個關鍵問題</h3>
+<ol>
+<li>公司能否為這些顧客創造卓越價值？→ <b>Target compatibility</b>（公司資源是否相容於顧客需要、能否勝過競爭者）</li>
+<li>這些顧客能否為公司創造價值？→ <b>Target attractiveness</b></li>
+</ol>
+</div>
+<div>
+<h3>Target compatibility 的資源</h3>
+<p>Business infrastructure、access to scarce resources、skilled employees、technological expertise、strong brands、collaborator networks。</p>
+<h3>Core competency 三特徵</h3>
+<ul><li>是 competitive advantage 的來源，明顯提升 perceived customer benefits</li><li>可應用在<b>多種市場</b>（展延性）</li><li><b>難以模仿</b></li></ul>
+<h3>Target attractiveness</h3>
+<ul>
+<li><b>Monetary value</b>：customer revenues − costs of serving them（獲利能力）</li>
+<li><b>Strategic value</b>（非金錢）：<b>social value</b>（影響他人、口碑）、<b>scale value</b>（規模經濟）、<b>information value</b>（提供需求、市場資訊）。比 monetary value 難觀察、難量化。</li>
+</ul>
+<h3>Personas</h3>
+<p>把一個或少數<b>假想</b>目標顧客寫成詳細輪廓（人口、心理、地理、行為），讓洞察「活起來」。</p>
+</div>
+</div>
+<h3>區隔消費市場的四大類變數</h3>
+<div class="grid2">
+<div class="box">
+<p><b>Demographic</b>（最常用：和需要高度相關且最容易衡量）：age、life-cycle stage、gender、income、race and culture、generation、social class…</p>
+<ul>
+<li><b>Age</b>：可能「心理年輕」的人也被吸引（psychologically young）。<b>Generation / cohort</b>：同世代受成長時的音樂、電影、政治、大事件影響（嬰兒潮、X、Y 世代）。</li>
+<li><b>Life stage</b>：生活中最重要的事，例如離婚、再婚、照顧年長父母、同居、買新家（和 life-cycle 年齡不同）。</li>
+<li><b>Income</b>：汽車、服飾、化妝品、金融、旅遊常用；低所得群可能競爭較少、忠誠度較高；<b>hourglass-shaped</b> 市場：中間族群往折扣與高端兩頭移動。</li>
+<li><b>Race and culture</b>：<b>multicultural marketing</b>。</li>
+</ul>
+</div>
+<div class="box">
+<p><b>Geographic</b>：國家、州、區域、城市、社區。<b>PRIZM</b>（依郵遞區號分群，例如 Blue Blood Estates、Winner's Circle）。Regional marketing 支持者：全國廣告太「arm's length」；反對者：規模經濟降低、成本上升、稀釋品牌形象。</p>
+<p><b>Psychographic</b>：personality traits、lifestyle、values。因為人口、地理、行為特徵<strong>不一定反映真正需要</strong>。</p>
+<p><b>Behavioral</b>：依購買者的「行動」分群：</p>
+<ul>
+<li><b>User status</b>：nonusers、ex-users、potential users、first-time users、regular users</li>
+<li><b>Usage rate</b>：light、medium、heavy；heavy users 人少但占大部分消費</li>
+<li><b>Buyer-readiness stage</b>：unaware → aware → informed → interested → desire → intend to buy</li>
+<li><b>Loyalty status</b>：hard-core loyals（只買一牌）、split loyals（2–3 牌）、shifting loyals（換來換去）、switchers（不忠誠）</li>
+<li><b>Occasions</b>：產生需要、購買或使用的時機</li>
+</ul>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Effective segmentation criteria（MSADA）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>準則</th><th>意思</th></tr></thead>
+<tr><td>Measurable 可衡量</td><td>能衡量區隔規模、購買力、特徵</td></tr>
+<tr><td>Substantial 足量</td><td>規模與銷售潛力夠大，值得服務（可獲利）</td></tr>
+<tr><td>Accessible 可接近</td><td>能透過媒體、地點、通路接觸到並溝通（顧客太分散、刻意隱藏、法規阻礙會使它不可接近）</td></tr>
+<tr><td>Differentiable 可區別</td><td>概念上可區分，且對不同行銷組合<b>反應不同</b></td></tr>
+<tr><td>Actionable 可行動</td><td>公司能發展有效方案吸引並服務它（受公司能力資源影響）</td></tr>
+</table></div>
+<p><b>Legal and ethical issues</b>：鎖定弱勢族群（兒童、窮人）或有潛在危險的產品易引發爭議，例如速食業針對兒童行銷；socially responsible marketing 要考慮目標消費者的利益。</p>
+</div>
+<div class="box red">
+<h3>W7 考試陷阱</h3>
+<ul>
+<li>Product specialization = <b>一種產品 → 多個區隔</b>；market specialization = <b>一個顧客群 → 多種需要</b>。</li>
+<li>Selective specialization 的區隔間「可能沒有 synergy」。</li>
+<li>Differentiated marketing：銷售 ↑ 成本 ↑，<b>不能說一定更賺</b>。</li>
+<li>Niche 是 segment 再細分；mass customization 屬於 individual marketing。</li>
+<li>Compatibility 看「公司 → 顧客」，attractiveness 看「顧客 → 公司」。</li>
+<li>Social / scale / information value 都屬於 <b>strategic</b> value，不是 monetary。</li>
+<li>Life stage ≠ age；generation 是 cohort 概念。</li>
+<li>Psychographic 是 lifestyle、personality、values；behavioral 是 actions（使用率、忠誠度、場合…）。</li>
+</ul>
+</div>
+</div>
+<p><a href="#mk-quiz" data-mk="W7">做 W7 練習題 →</a></p>
+</div></section>
+
+<!-- W11 -->
+<section data-view="mk-w11" class="band"><div class="wrap">
+<h2>W11 Crafting a Customer Value Proposition and Positioning</h2>
+<div class="grid2">
+<div>
+<h3>顧客價值的三個領域</h3>
+<p>顧客是 <b>value maximizers</b>（在搜尋成本、有限知識、移動性與所得限制內），選他們認為價值最高的 offer。</p>
+<ul>
+<li><b>Functional (utilitarian) value</b>：和表現直接相關，如 performance、reliability、durability、compatibility、ease of use、customization、form、style、packaging。</li>
+<li><b>Psychological value</b>：情感利益，如駕駛高性能車的樂趣、地位與生活風格。</li>
+<li><b>Monetary value</b>：財務利益與成本，如 cash-back、獎金、低利分期；在 <b>commoditized</b>（無差異）品類常是主要選擇依據。</li>
+</ul>
+<h3>Customer value 的定義</h3>
+<p>Customer value = 顧客對一個 offer 所有<b>利益與成本</b>的評估，<b>相對於</b>其他可選方案。</p>
+<ul>
+<li><b>Total customer benefit</b>：預期從產品、服務、形象得到的功能、心理、金錢利益的知覺價值總和。</li>
+<li><b>Total customer cost</b>：評估、取得、使用、<b>處置</b>時的知覺成本總和，包含金錢、時間、體力、心力。</li>
+</ul>
+</div>
+<div>
+<h3>Value proposition 與 customer value analysis</h3>
+<p><b>Value proposition</b> = 公司承諾提供的<b>全部利益</b>；是 offering 的<b>核心定位</b>，也是對顧客體驗的承諾。</p>
+<p><b>Customer value analysis</b>（找出相對競爭者的 strengths and weaknesses）四步驟：</p>
+<ol class="step">
+<li>Identify 顧客重視的 attributes and benefits（廣義定義）</li>
+<li>Assess 這些屬性的相對重要性（差太多就分成不同 segments）</li>
+<li>Assess 公司與競爭者在關鍵屬性上的表現（全面勝出 → 可以賣更貴賺更多，或同價搶市占）</li>
+<li>Monitor customer value over time（經濟、科技、功能改變時重做）</li>
+</ol>
+<p>提高價值的兩條路：<b>increase the benefits</b> 或 <b>decrease the costs</b>。</p>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Positioning</h3>
+<p><b>Positioning</b>：設計公司的 offering 與 image，在目標市場<b>心中</b>占據獨特位置。好的定位釐清品牌本質、協助顧客達成的目標、以及獨特的方式；應同時有 rational 與 emotional 成分，全公司都要了解。</p>
+<p>定位策略兩步驟：</p>
+<ol class="step">
+<li>選 <b>frame of reference</b>：找出目標市場與相關競爭者</li>
+<li>在此框架下找出最佳 <b>points of parity (POPs)</b> 與 <b>points of difference (PODs)</b></li>
+</ol>
+<h3>Frame of reference 與競爭者</h3>
+<ul>
+<li>Frame of reference = 顧客評估 offer 利益與成本的<b>基準</b>。</li>
+<li>Competitors = 滿足<b>相同顧客需要</b>的公司，不只同產業。</li>
+<li><b>Marketing myopia</b>：只看自己的產品，而不是顧客的需要與欲求（用傳統品類定義競爭者就是短視）。</li>
+<li>起點是 <b>category membership</b>：功能相近、可互相替代的品牌。競爭者分 actual 與 potential。</li>
+</ul>
+</div>
+<div class="box">
+<h3>PODs vs. POPs</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Points of difference</th><th>Points of parity</th></tr>
+<tr><td>意思</td><td>強烈、正向、<b>獨特</b>的聯想，競爭品牌做不到同等程度</td><td>不一定獨特，可與其他品牌<b>共享</b>的聯想</td></tr>
+<tr><td>要求</td><td>Desirable、deliverable、differentiating</td><td>「Good enough」，在可容忍範圍內就好</td></tr>
+<tr><td>作用</td><td>給顧客選我的理由</td><td>打平，讓弱點不再是拒絕的理由</td></tr>
+</table></div>
+<p><b>POD 三準則</b>：<b>Desirable</b> to consumer（切身相關）、<b>Deliverable</b> by the company（有資源可實現並維持）、<b>Differentiating</b> from competitors（獨特且優於競爭者）。POD 聯想可以是 functional 或 abstract（形象）；用 <b>proof points / reasons to believe</b> 支撐（設計、成分、名人背書）。強勢品牌常有多個 PODs。</p>
+<p><b>POP 三種</b>：</p>
+<ul>
+<li><b>Category POPs</b>：在該品類成為可信 offering 的必要條件（<b>necessary but not sufficient</b>）。</li>
+<li><b>Correlational POPs</b>：正向聯想帶來的<b>潛在負向聯想</b>（屬性彼此 inversely related，例如便宜 ↔ 品質疑慮）。</li>
+<li><b>Competitive POPs</b>：為了抵消競爭者 PODs 而設計，讓自己在弱點上「break even」。</li>
+</ul>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>多個框架</h3>
+<ul>
+<li><b>Multiple frames of reference</b>：替每類競爭者發展定位，看能否整合成一個；競爭者太多元時，排優先或在品類層次／對 exemplar 定位。</li>
+<li><b>Straddle positioning</b>：一組 PODs、POPs 同時橫跨兩個框架，一個品類的 POD 會變成另一品類的 POP，反之亦然；可擴大市場涵蓋。</li>
+<li><b>Perceptual map</b>（positioning map）：消費者知覺與偏好在不同維度上的量化視覺圖，幫忙挑 POPs 與 PODs。</li>
+</ul>
+<h3>Sustainable competitive advantage</h3>
+<p><b>Competitive advantage</b>：公司以競爭者無法或不願意追上的方式表現的能力。很少優勢天生可持續，常被模仿；所以要追求 <b>leverageable advantage</b>（可當跳板，發展新優勢），並不斷創造新優勢作為 PODs 的基礎，避免 <b>commodity trap</b>。</p>
+<p>三種核心策略：</p>
+<ol class="step">
+<li><b>Differentiate on an existing attribute</b>：最典型、最直覺，但品類成熟後產品越來越像，難做到。</li>
+<li><b>Introduce a new attribute</b>：競爭者沒有的屬性；不一定要全新發明，也可以把被忽略的屬性變成 POD。</li>
+<li><b>Build a strong brand</b>：在 commoditized 品類特別有價值（穀片、飲料、酒），影響看不見的品質、可靠度、耐用度知覺，例如 Harley-Davidson、Coca-Cola。</li>
+</ol>
+</div>
+<div>
+<h3>Communicating positioning</h3>
+<p><b>Positioning statement</b>：清楚說出 target customers 與讓顧客選擇的 key benefit；attributes 提供 <b>reasons to believe / proof points</b>。內容包括 category membership、POPs、PODs，以及傳達定位的 narrative。</p>
+<p>一般做法：<strong>先告知品類成員，再說 POD</strong>。新產品的廣告先建立 brand awareness，再建立 brand image。</p>
+<p>溝通 category membership 的三種方法：</p>
+<ul>
+<li><b>Announce category benefits</b>：用利益說明它確實能滿足使用此品類的基本理由。</li>
+<li><b>Compare to exemplars</b>：拿品類中知名的代表品牌做比較。</li>
+<li><b>Rely on the product descriptor</b>：品牌名後面的描述詞，最簡單直接（例：iPhone、iMac）。</li>
+</ul>
+<div class="box red">
+<h3>W11 考試陷阱</h3>
+<ul>
+<li>Customer value 是「利益 − 成本」<b>相對於其他選項</b>。</li>
+<li>Total customer cost 包括 disposing（處置）以及時間、體力、心力，不只錢。</li>
+<li>Category POP = necessary but not sufficient。</li>
+<li>Correlational POP 是「正向帶來的負向」；competitive POP 是「抵消對手的 POD」。</li>
+<li>POD 三準則是 desirable、deliverable、differentiating，別跟 MSADA 搞混。</li>
+<li>Straddle positioning：POD 和 POP 在兩個框架間互換。</li>
+<li>Marketing myopia = 只看產品不看顧客需要。</li>
+</ul>
+</div>
+</div>
+</div>
+<p><a href="#mk-quiz" data-mk="W11">做 W11 練習題 →</a></p>
+</div></section>
+
+<!-- W13 -->
+<section data-view="mk-w13" class="band"><div class="wrap">
+<h2>W13 Designing and Managing Products</h2>
+<div class="grid2">
+<div>
+<h3>Product differentiation 的九種手段</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>手段</th><th>重點</th></tr></thead>
+<tr><td>Core functionality</td><td>必須傳遞核心利益；做不到 core value proposition 必定失敗</td></tr>
+<tr><td>Features</td><td>補充基本功能；調查買家、比較 customer value vs. company cost；避免 <b>feature fatigue</b>；考慮 feature bundles / packages</td></tr>
+<tr><td>Performance quality</td><td>主要特性運作的<b>水準</b>；配合目標市場，<b>不一定要最高</b>；要隨時間管理、持續改善</td></tr>
+<tr><td>Conformance quality</td><td>所有產出單位<b>一致且符合規格</b>的程度</td></tr>
+<tr><td>Durability</td><td>預期使用<b>壽命</b>；加價不能過高、不能太快被科技淘汰</td></tr>
+<tr><td>Reliability</td><td>在特定期間內<b>不故障的機率</b>；買家願意為此付溢價</td></tr>
+<tr><td>Form</td><td>尺寸、形狀、實體結構</td></tr>
+<tr><td>Style</td><td>外觀與感覺，創造<b>不易模仿</b>的獨特性；美學對品牌很重要</td></tr>
+<tr><td>Customization</td><td>找出顧客確切要什麼（與不要什麼）並提供</td></tr>
+</table></div>
+</div>
+<div>
+<h3>Product design</h3>
+<p><b>Design</b> = 影響顧客對產品 look、feel、function 知覺的<b>所有特色總和</b>；提供 functional（理性）與 aesthetic（感性）利益。</p>
+<ul>
+<li>在視覺導向文化中，用設計傳達品牌意義與定位很關鍵；擁擠市場中，美學常是唯一脫穎而出的方式（Virginia Postrel, <i>The Substance of Style</i>）。</li>
+<li>對公司：好設計容易製造與配銷；對顧客：好看、容易開啟、安裝、使用、維修、<b>處置</b>。</li>
+<li>設計不只是一個階段，而是滲透整個行銷方案的思維方式；沒有一種大家都採用的做法。</li>
+<li><b>Design thinking</b> 三階段：<b>Observation → Ideation → Implementation</b>。</li>
+</ul>
+<h3>Product portfolio 四維度</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>維度</th><th>定義</th></tr></thead>
+<tr><td>Width 寬度</td><td>有幾條不同的 <b>product lines</b></td></tr>
+<tr><td>Length 長度</td><td>產品組合中 <b>items 的總數</b></td></tr>
+<tr><td>Depth 深度</td><td>每個產品有幾種 <b>variants</b>（尺寸、口味…）</td></tr>
+<tr><td>Consistency 一致性</td><td>各產品線在最終用途、生產、通路上有多<b>相關</b></td></tr>
+</table></div>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Product line 分析與長度</h3>
+<p><b>Product map</b>：一眼看出和哪些競爭者品項正面競爭，也能找出區隔與市場機會。</p>
+<p>產品線目的：<b>up-selling</b>（引導買更高階的）或 <b>cross-selling</b>（引導買相關的其他產品）。</p>
+<p>增加長度的兩種方式：</p>
+<ol class="step">
+<li><b>Line stretching</b>（超出現有範圍）
+<ul>
+<li><b>Down-market stretch</b>（中階 → 引進低價線）。三個理由：低階市場成長機會大；中階市場停滯或衰退；<b>tie up</b> 想往上爬的低階競爭者。</li>
+<li><b>Up-market stretch</b>：追求更高成長、更高利潤，或成為 full-line manufacturer；風險是可能缺乏基礎設施、know-how、人才。</li>
+<li><b>Two-way stretch</b>：中階公司往兩個方向延伸，承擔兩種風險。</li>
+</ul></li>
+<li><b>Line filling</b>（在現有範圍內加品項）：增加利潤、滿足抱怨缺貨的經銷商、利用多餘產能、成為 full-line 領導者、<b>堵住漏洞</b>防止競爭者進入。</li>
+</ol>
+</div>
+<div>
+<h3>Packaging</h3>
+<p><b>Packaging</b> = 設計與製造產品容器的所有活動；層次：primary、secondary、shipping packaging。它是購買者的<b>第一次接觸</b>，像是 <b>five-second commercial</b>，也影響後續開啟、使用的體驗。</p>
+<p>成為行銷工具的四個因素：<b>self-service</b>（吸引注意、描述特色、給信心、好印象）、<b>consumer affluence</b>（願多付錢買便利、美觀、可靠、聲望）、<b>company and brand image</b>（即刻辨識、店內 <b>billboard effect</b>）、<b>innovation opportunity</b>。</p>
+<p>包裝目標：identify the brand、convey descriptive and persuasive information、facilitate transportation and protection、assist at-home storage、aid product consumption。</p>
+<p>美學（大小、形狀、材料、<b>color</b>、文字、圖案）與功能（結構）。顏色在不同文化有不同意義：Tiffany 藍盒、Cadbury 紫色、UPS 棕色。</p>
+<p>四種測試：<b>engineering</b>（正常情況下耐用）、<b>visual</b>（字清楚、色彩和諧）、<b>dealer</b>（經銷商覺得吸引且好處理）、<b>consumer</b>（買家反應正面）。</p>
+<h3>Labeling 四功能</h3>
+<p><b>Identifies</b>（辨識產品或品牌）、<b>grades</b>（分級，罐頭桃子 A/B/C）、<b>describes</b>（誰做的、何時何地、成分、用法與安全）、<b>promotes</b>（吸引人的圖案）。賣方想要簡單標籤，法律可能要求更多。</p>
+</div>
+</div>
+<div class="box red">
+<h3>W13 考試陷阱</h3>
+<ul>
+<li>Performance quality（表現水準）≠ conformance quality（一致、符合規格）。</li>
+<li>Durability（壽命多長）≠ reliability（期間內不故障的機率）。</li>
+<li>Form（尺寸形狀結構）≠ style（外觀感覺、難模仿）。</li>
+<li>Width = 產品線數；length = 品項總數；depth = 每項的變化版本數；consistency = 相關程度。</li>
+<li>Line stretching 是<b>超出</b>範圍；line filling 是<b>範圍內</b>補品項。</li>
+<li>Up-selling ≠ cross-selling。</li>
+<li>Package 測試四種：engineering、visual、dealer、consumer；label 四功能：identify、grade、describe、promote。</li>
+</ul>
+</div>
+<p><a href="#mk-quiz" data-mk="W13">做 W13 練習題 →</a></p>
+</div></section>
+
+<!-- W14 -->
+<section data-view="mk-w14" class="band"><div class="wrap">
+<h2>W14 Designing and Managing Services</h2>
+<div class="grid2">
+<div>
+<h3>服務的本質</h3>
+<p>服務和製造一樣把投入轉成產出；服務的投入是<b>有未滿足需要的人</b>或<b>需要照顧／改變的所有物</b>，產出是需要被滿足的人與被服務過的物。</p>
+<h3>Service mix 五類（product-service spectrum）</h3>
+<div class="hist" id="mixBars"></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>類別</th><th>例子</th></tr></thead>
+<tr><td>Pure tangible good</td><td>肥皂、牙膏、鹽</td></tr>
+<tr><td>Tangible good with accompanying services</td><td>汽車、電腦、手機加保固；越高科技越需要支援服務</td></tr>
+<tr><td>Hybrid offering</td><td>餐廳：商品與服務各半</td></tr>
+<tr><td>Major service with accompanying minor goods and services</td><td>航空旅行（附飲料點心；需要資本密集的飛機，但主要是服務）</td></tr>
+<tr><td>Pure service</td><td>托嬰、心理治療、按摩</td></tr>
+</table></div>
+</div>
+<div>
+<h3>Search / experience / credence qualities</h3>
+<div class="scroll"><table>
+<tr><th>品質</th><th>何時能評估</th><th>例子</th></tr>
+<tr><td>High in search</td><td>購買<b>前</b>就能評估</td><td>服飾、珠寶、家具、房屋、汽車</td></tr>
+<tr><td>High in experience</td><td>消費中或後才能判斷</td><td>餐飲、假期旅遊、剪髮、托兒</td></tr>
+<tr><td>High in credence</td><td>消費後<b>也難以判斷</b></td><td>電視維修、法律服務、根管治療、汽車維修、醫療診斷</td></tr>
+</table></div>
+<p>服務多半 high in experience 與 credence → 顧客：①更信<b>口碑</b>勝過廣告；②靠<b>價格、人員、實體線索</b>判斷品質；③滿意後忠誠度高；④因 switching costs 與 <b>inertia</b>，搶競爭者顧客很難。</p>
+<h3>The Servuction model</h3>
+<p>看得見（台前）：<b>contact personnel</b>、<b>other customers</b>、<b>inanimate environment</b>；看不見（台後）：<b>invisible organization and systems</b>，提供 technical core。互動分 direct（為某顧客服務）與 indirect（顧客與顧客、其他員工與顧客）。</p>
+</div>
+</div>
+<h3>服務四特性（IIVP）與對策</h3>
+<div class="grid2">
+<div class="box">
+<p><b>1. Intangibility 無形性</b>：買前看不到、嚐不到、摸不到、聽不到、聞不到。顧客從 place、people、equipment、communication material、symbols、price 推論品質。對策：<b>manage the evidence</b>，<b>tangibilize the intangible</b>：</p>
+<ul><li>數量化／序位化：服務歷史、員工數、分店數、客人數、成效數據（七天減五公斤）、得獎</li><li>具體化：用文字、圖像、符號呈現（McDonald's golden arches、銀行取好名稱與標誌）</li><li>口碑化：專家、意見領袖、既有顧客的口碑</li></ul>
+<p><b>2. Inseparability 不可分割性</b>：生產與消費<b>同時</b>發生（剪髮無法儲存，也不能沒有理髮師）。提供者是服務的一部分，provider-client interaction 是特色；顧客偏好特定提供者時可<b>漲價</b>配給有限時間；每次接觸都是 <b>critical incident</b>。</p>
+</div>
+<div class="box">
+<p><b>3. Variability 變化性</b>：品質取決於誰、何時、何地、對誰提供。對策：①投資招募與訓練（competence、courtesy、credibility、reliability、responsiveness、communication）②標準化流程，用 <b>service blueprint</b> 畫出流程、接觸點與顧客看到的證據，找出 pain points ③用建議與抱怨系統、調查、comparison shopping <b>監控滿意度</b>。變化性也可轉為客製化優勢。</p>
+<p><b>4. Perishability 易逝性</b>：無法儲存，需求波動時是大問題。</p>
+<ul>
+<li>需求面：<b>differential pricing</b>（早場電影、週末租車折扣；yield management）、培養 <b>nonpeak demand</b>（McDonald's 早餐）、<b>complementary services</b>（餐廳的酒吧、銀行 ATM）、<b>reservation systems</b>。</li>
+<li>供給面：<b>part-time employees</b>、<b>peak-time efficiency routines</b>（只做必要工作）、提高 <b>consumer participation</b>（自己填病歷、自己裝袋）、<b>shared services</b>、投資未來擴充。</li>
+</ul>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>The new services realities</h3>
+<ol class="step">
+<li><b>Increasing role of technology</b>：網銀、App；COVID-19 加速數位轉型；但別為效率犧牲 perceived quality，還要顧隱私安全。</li>
+<li><b>Customer empowerment</b>：要求 <b>unbundled services</b>；social media 讓顧客懲罰壞服務、獎賞好服務。有不好經驗的人會告訴<b>更多人</b>。鼓勵抱怨並授權員工當場補救（<b>service recovery</b>）的公司營收與獲利較高。</li>
+<li><b>Customer coproduction</b>：顧客參與服務傳遞，覺得獲得更多價值；但約三分之一服務問題由顧客造成。預防失誤：重新設計流程與顧客角色、導入合適科技（self-service）、提升顧客 role clarity、motivation、ability（customer readiness）、鼓勵 <b>customer citizenship behavior</b>（顧客互助）。</li>
+<li><b>Satisfying employees as well as customers</b>：正向員工態度提升顧客忠誠。</li>
+</ol>
+</div>
+<div>
+<h3>Service excellence：三種行銷（service triangle）</h3>
+<div class="scroll"><table>
+<tr><th>類型</th><th>方向</th><th>內容</th></tr>
+<tr><td>External marketing</td><td>公司 → 顧客</td><td>準備、定價、配銷、推廣服務的一般工作</td></tr>
+<tr><td>Internal marketing</td><td>公司 → 員工</td><td>訓練與激勵員工把顧客服務好（員工滿意 → 顧客滿意）</td></tr>
+<tr><td>Interactive marketing</td><td>員工 ↔ 顧客</td><td>員工服務顧客的技能；常靠 teamwork</td></tr>
+</table></div>
+<p><b>Technical quality</b>（產品服務本質，給了什麼）vs. <b>functional quality</b>（服務人員態度，怎麼給）。</p>
+<p><b>Self-service technologies (SSTs)</b>：ATM、自助加油、飯店自助退房、kiosk。</p>
+<h3>頂尖服務公司的 best practices</h3>
+<ul><li><b>Customer-centricity</b>（customer obsessed，從顧客角度看）</li><li>高標準 <b>service quality</b>，定期稽核自己與對手（mystery shopping、調查、抱怨表）</li><li><b>Catering to high-value customers</b>（高獲利層級享折扣與特別服務）</li><li><b>Managing complaints</b>（第一線員工的 extra-role behaviors）</li></ul>
+</div>
+</div>
+<div class="grid2">
+<div>
+<h3>Differentiating services</h3>
+<p>實體產品難差異化時，靠附加服務：<b>ease of ordering</b>、<b>speed and timing of delivery</b>（速度、準確、謹慎）、<b>installation, training, and consulting</b>、<b>maintenance and repair</b>、<b>returns</b>（controllable：賣方或顧客造成的錯誤；uncontrollable：實際使用後才知道不適合）。</p>
+<h3>Customer switching 的八個原因</h3>
+<p>Pricing、inconvenience、core service failure、service encounter failures、response to service failure、competition、ethical problems、involuntary switching（搬家、供應商倒閉）。</p>
+<h3>Managing customer expectations</h3>
+<p>期望來自過去經驗、口碑、廣告；顧客比較 perceived 與 expected：perceived &lt; expected → 失望；= → 滿意；&gt; → <b>喜悅 (delight)</b>。</p>
+</div>
+<div class="box">
+<h3>PZB 服務品質缺口模型（5 gaps）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>缺口</th><th>在哪兩者之間</th><th>醫院例子</th></tr></thead>
+<tr><td>Gap 1</td><td>Consumer expectation vs. <b>management perception</b></td><td>管理者以為病人最在意伙食，其實是護士關懷</td></tr>
+<tr><td>Gap 2</td><td>Management perception vs. <b>service-quality specifications</b></td><td>要求「快速」卻沒訂秒數標準</td></tr>
+<tr><td>Gap 3</td><td>Specifications vs. <b>service delivery</b></td><td>員工訓練不足、不願意，或標準互相衝突（要傾聽又要快）</td></tr>
+<tr><td>Gap 4</td><td>Service delivery vs. <b>external communications</b></td><td>廣告病房很漂亮，實際不符</td></tr>
+<tr><td>Gap 5</td><td><b>Perceived</b> vs. <b>expected</b> service</td><td>醫生常來關心，病人以為病情有狀況（over servicing）</td></tr>
+</table></div>
+<h3>SERVQUAL（RATER）</h3>
+<ul>
+<li><b>Reliability</b>：可靠、精確地履行承諾（第一次就做好、準時、記錄正確）</li>
+<li><b>Assurance</b>：員工的知識與禮貌，傳達信任與信心</li>
+<li><b>Tangibles</b>：設施、設備、人員、溝通資料的外觀</li>
+<li><b>Empathy</b>：個別化的關懷與注意（彈性時間、了解個別需要）</li>
+<li><b>Responsiveness</b>：樂意協助、迅速服務（告知何時開始、不會太忙而忽略）</li>
+</ul>
+</div>
+</div>
+<div class="box red">
+<h3>W14 考試陷阱</h3>
+<ul>
+<li>餐廳 = hybrid；航空 = major service with minor goods；牙膏 = pure tangible good。</li>
+<li>Experience（用了才知道）≠ credence（用了也很難知道，如醫療、法律、維修）。</li>
+<li>Inseparability = 生產與消費同時；perishability = 無法儲存；兩者常被混。</li>
+<li>Differential pricing、reservation 是<b>需求面</b>策略；part-time employees、consumer participation 是<b>供給面</b>。</li>
+<li>Internal marketing 對象是<b>員工</b>；interactive marketing 是<b>員工與顧客的互動</b>。</li>
+<li>Gap 4 和廣告、業務承諾有關；gap 5 是顧客知覺與期望。</li>
+<li>Reliability 是「做到承諾」；responsiveness 是「快速、願意幫忙」；assurance 是「專業、讓人信任」。</li>
+</ul>
+</div>
+<p><a href="#mk-quiz" data-mk="W14">做 W14 練習題 →</a></p>
+</div></section>
+
+<!-- MK QUIZ -->
+<section data-view="mk-quiz" class="band"><div class="wrap">
+<h2>Marketing practice questions</h2>
+<p class="note">英文單選題，答完立刻看中文解析。進度與錯題和作業研究分開記。模擬考從全部題目隨機抽 40 題。</p>
+<div class="qhead" id="mkfilters"></div>
+<div class="qhead"><button id="mkmock" type="button">開始模擬考 40 題</button><button id="mkreset" type="button" class="ghost">清除作答紀錄</button></div>
+<div id="mkqbox"></div>
+</div></section>
+
 </main>
-<footer class="band"><div class="wrap">內容整理自課堂投影片（Anderson et al., An Introduction to Management Science, Ch10–13, 15）。計算器數值可自行修改驗證。</div></footer>
+<footer class="band"><div class="wrap">作業研究內容整理自課堂投影片（Anderson et al., An Introduction to Management Science, Ch10–13, 15）；行銷學內容整理自 W7、W11、W13、W14 課堂投影片。</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -914,13 +1371,6 @@ const num=id=>parseFloat($(id).value);
 const f=(x,d=2)=>isFinite(x)?Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
 const tile=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
 const store={get(){try{return JSON.parse(localStorage.getItem('orq')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('orq',JSON.stringify(o))}catch(e){}}};
-
-/* countdown */
-const exam=new Date('2026-12-23T13:00:00+08:00');
-function tick(){let ms=exam-new Date();if(ms<0){$('count').innerHTML='<div><b>考試加油！</b></div>';return}
-const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
-$('count').innerHTML=tile(d,'天')+tile(h,'小時')+tile(m,'分鐘')}
-tick();setInterval(tick,30000);
 
 /* normal inverse (Acklam) */
 function ninv(p){if(p<=0||p>=1)return NaN;const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742],pl=.02425;let q,r;
@@ -1202,45 +1652,216 @@ const Q=[
 [15,"Forecast errors are 2, −1, and −4 with actual values 20, 25, and 20. The MAPE is",["11.33%","7%","1.13%","34%"],"|2/20| = 10%、|−1/25| = 4%、|−4/20| = 20%；平均 = 34/3 = 11.33%。"]
 ];
 
-/* quiz engine */
-let st=store.get();st.a=st.a||{};
-const filters=[['all','全部'],['10','Ch10'],['11','Ch11'],['12','Ch12'],['13','Ch13'],['15','Ch15'],['wrong','錯題']];
-let cur={f:'all',list:[],i:0,mock:false,score:0,done:0};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function pick(fl){let ids=Q.map((q,i)=>i);if(fl==='wrong')ids=ids.filter(i=>st.a[i]===0);else if(fl!=='all')ids=ids.filter(i=>String(Q[i][0])===fl);
-const un=shuffle(ids.filter(i=>st.a[i]==null)),seen=shuffle(ids.filter(i=>st.a[i]!=null));return un.concat(seen)}
-function drawFilters(){$('filters').innerHTML=filters.map(([k,l])=>{const n=k==='wrong'?Object.values(st.a).filter(v=>v===0).length:(k==='all'?Q.length:Q.filter(q=>String(q[0])===k).length);return`<button type="button" class="chip" data-f="${k}" aria-pressed="${!cur.mock&&cur.f===k}">${l} (${n})</button>`}).join('')}
-function start(fl,mock){cur={f:fl,mock:!!mock,i:0,score:0,done:0,list:mock?shuffle(Q.map((q,i)=>i)).slice(0,40):pick(fl)};drawFilters();show()}
-function show(){const box=$('qbox');if(!cur.list.length){box.innerHTML='<div class="qcard"><p>這裡沒有題目。錯題本是空的代表你目前都答對了。</p></div>';return}
-if(cur.i>=cur.list.length){box.innerHTML=`<div class="qcard"><p class="score">${cur.mock?'模擬考結束':'這組做完了'}：答對 ${cur.score} / ${cur.list.length}${cur.mock?`，得分 ${cur.score*3} / 120`:''}</p><div class="qnav"><button type="button" id="again">再來一組</button><button type="button" class="ghost" id="towrong">看錯題</button></div></div>`;
-$('again').onclick=()=>start(cur.f,cur.mock);$('towrong').onclick=()=>start('wrong');progress();return}
-const qi=cur.list[cur.i],q=Q[qi],opts=shuffle(q[2]);
-box.innerHTML=`<div class="qcard"><div class="qmeta"><span>Ch${q[0]} · 第 ${cur.i+1} / ${cur.list.length} 題</span><span>${cur.mock?`目前得分 ${cur.score*3}`:`答對 ${cur.score} / ${cur.done}`}</span></div>
-<div class="qtext">${esc(q[1])}</div><div class="opts">${opts.map((o,k)=>`<button type="button" data-o="${esc(o)}"><b>${'ABCD'[k]}.</b><span>${esc(o)}</span></button>`).join('')}</div>
-<div class="expl" id="expl"></div><div class="qnav"><button type="button" id="next" hidden>下一題</button></div></div>`;
-box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(b,q,qi))}
-function answer(b,q,qi){const ok=b.dataset.o===q[2][0];document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===q[2][0])x.classList.add('right')});if(!ok)b.classList.add('wrong');
-cur.done++;if(ok)cur.score++;st.a[qi]=ok?1:0;store.set(st);
-const e=$('expl');e.innerHTML=`<strong class="${ok?'ok':'no'}">${ok?'答對了！':'答錯了。'}</strong> 正解：${esc(q[2][0])}<br>${esc(q[3])}`;e.classList.add('show');
-$('next').hidden=false;$('next').onclick=()=>{cur.i++;show()};$('next').focus();drawFilters();progress()}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)start(b.dataset.f)});
-$('mock').onclick=()=>start('all',true);
-$('reset').onclick=()=>{st={a:{}};store.set(st);start(cur.f==='wrong'?'all':cur.f);progress()};
+const MQ=[
+["W7","The process of identifying and profiling distinct groups of buyers who differ in their needs and wants is called",["market segmentation","market targeting","market positioning","mass customization"],"STP 第一步：segmentation，界定區隔變數並描述區隔。"],
+["W7","Evaluating segment attractiveness and selecting one or more segments to enter is called",["market targeting","market segmentation","market positioning","perceptual mapping"],"Targeting：評估吸引力 → 選擇目標區隔。"],
+["W7","Designing, communicating, and delivering the right benefits of the offering for each target segment is",["market positioning","market segmentation","undifferentiated marketing","tactical targeting"],"Positioning：為每個目標區隔設計、溝通、傳遞關鍵利益。"],
+["W7","A market segment consists of",["a group of consumers who share a similar set of needs and/or profile characteristics","all consumers in a country","a single individual customer","a company's product lines"],"Market segment 的定義：有相似需要和／或輪廓特徵的一群顧客。"],
+["W7","A firm that ignores segment differences and goes after the whole market with one offer is practicing",["undifferentiated (mass) marketing","differentiated marketing","concentrated marketing","one-to-one marketing"],"Mass marketing：忽略差異，一種 offer 打全市場。"],
+["W7","Which statement about differentiated marketing is correct?",["It typically creates more total sales but also increases costs, so no generalization about its profitability is valid","It always yields higher profits than undifferentiated marketing","It reduces the cost of doing business","It targets only one segment"],"投影片原文重點：銷售較高、成本也較高，獲利無法一概而論。"],
+["W7","A firm that selects a subset of attractive segments, with little or no synergy among them but each promising to be a moneymaker, is using",["selective specialization","single-segment concentration","full market coverage","individual marketing"],"Selective specialization：各區隔各自有吸引力，彼此不一定有綜效。"],
+["W7","A microscope manufacturer sells microscopes to university labs, government labs, and commercial labs. This is",["product specialization","market specialization","single-segment concentration","mass customization"],"一種產品賣給多個區隔 = product specialization。"],
+["W7","The main downside risk of product specialization is that",["the product may be supplanted by an entirely new technology","the customer group may suffer budget cuts","the segment may be too small","competitors cannot imitate it"],"Product specialization 風險：被新技術取代。"],
+["W7","A firm that concentrates on serving many needs of a particular customer group (e.g., university labs) is using",["market specialization","product specialization","undifferentiated marketing","selective specialization"],"Market specialization：同一顧客群的多種需要。風險是該群預算縮減或萎縮。"],
+["W7","The main downside risk of market specialization is that",["the customer group may suffer budget cuts or shrink in size","the product may become obsolete due to new technology","the firm cannot gain deep knowledge","costs of mass communication are too high"],"Market specialization 的風險在顧客群本身。"],
+["W7","Through concentrated marketing on a single segment, a firm can",["gain deep knowledge of the segment's needs and achieve a strong market presence","serve all customer groups with all products","eliminate all competitive risk","avoid the need for positioning"],"Single-segment concentration：深入了解、營運經濟，搶到領導地位可得高報酬。"],
+["W7","A more narrowly defined customer group seeking a distinctive mix of benefits within a segment is a",["niche","cohort","persona","product line"],"Niche：把 segment 再細分成 subsegments。"],
+["W7","The ability of a company to prepare, on a mass basis, individually designed products, services, programs, and communications is called",["mass customization","mass marketing","line filling","selective specialization"],"Mass customization 屬於 individual (one-to-one) marketing。"],
+["W7","Strategic targeting focuses on",["customers whose needs the company can fulfill by customizing its offerings to their needs","the most cost-effective media to reach customers","observable demographic characteristics only","pricing tactics"],"Strategic targeting 決定要服務誰；tactical targeting 決定怎麼接觸他們。"],
+["W7","Tactical targeting identifies",["the ways in which the company can reach strategically important customers","which core competencies the company has","the company's long-term vision","the monetary value of each customer"],"Tactical：用可觀察特徵，找出有效且成本效率高的接觸方式。"],
+["W7","Effective strategic targeting requires the difficult tradeoff of",["deliberately forgoing some potential customers to more effectively meet the needs of others","serving every customer equally","lowering prices for all segments","copying competitors' offerings"],"必須刻意放棄部分顧客。"],
+["W7","The question 'Can the company create superior value for these customers?' concerns",["target compatibility","target attractiveness","monetary value","strategic value"],"Compatibility：公司資源能否比競爭者更好地滿足這群顧客。"],
+["W7","The question 'Can these customers create superior value for the company?' concerns",["target attractiveness","target compatibility","core competency","tactical targeting"],"Attractiveness：區隔能否為公司創造價值（monetary + strategic）。"],
+["W7","Which of the following is NOT one of the three characteristics of a core competency?",["It is easy for competitors to imitate","It is a source of competitive advantage","It has applications in a wide variety of markets","It makes a significant contribution to perceived customer benefits"],"Core competency 應該是難以模仿的。"],
+["W7","The monetary value of a customer segment includes",["the revenues the segment generates and the costs of serving these customers","only social influence on other customers","information the segment provides","economies of scale"],"Monetary value = 營收與服務成本（獲利能力）。"],
+["W7","Customers who influence others through word of mouth provide the company with",["social value","monetary value","scale value","functional value"],"Strategic value 三種：social、scale、information。影響他人 = social value。"],
+["W7","Compared with monetary value, strategic value is",["harder to observe and quantify","always larger","easier to measure","irrelevant to targeting"],"投影片：strategic value 不容易觀察、難量化。"],
+["W7","Detailed profiles of one or a few hypothetical target consumers, used to bring research insights to life, are called",["personas","segments","cohorts","perceptual maps"],"Personas：假想的典型目標顧客。"],
+["W7","Why are demographic variables the most popular segmentation bases?",["They are often associated with consumer needs and are easier to measure","They always reflect consumers' underlying needs accurately","They describe consumers' personality and values","They are required by law"],"人口變數與需要高度相關，且比其他變數容易衡量。"],
+["W7","A person's major concern, such as going through a divorce or taking care of an older parent, defines his or her",["stage in the life-cycle (life stage)","generation","income level","usage rate"],"Life stage 定義生活中最重要的事，不等於年齡。"],
+["W7","Each generation or cohort is profoundly influenced by",["the times in which it grows up, such as the music, movies, politics, and defining events","its geographic location only","the products it uses most heavily","its loyalty status"],"Generation / cohort 受成長時代背景影響。"],
+["W7","Markets in which middle-market consumers migrate toward both discount and premium products are described as",["hourglass-shaped","pyramid-shaped","niche markets","undifferentiated"],"Income segmentation 中提到 hourglass-shaped 市場。"],
+["W7","Recognizing that different ethnic and cultural segments have different needs requiring targeted marketing activities is",["multicultural marketing","regional marketing","mass marketing","psychographic segmentation"],"Race and culture → multicultural marketing。"],
+["W7","PRIZM clusters such as 'Blue Blood Estates' and 'Winner's Circle' are an example of",["geographic (geodemographic) segmentation","behavioral segmentation","psychographic segmentation","loyalty segmentation"],"PRIZM 依郵遞區號分群，屬地理區隔。"],
+["W7","Opponents of regional (localized) marketing argue that it",["drives up manufacturing and marketing costs and can dilute the brand's overall image","is too 'arm's length' to address local needs","reduces logistical complexity","increases economies of scale"],"反對理由：規模經濟降低、成本上升、物流複雜、稀釋品牌形象。"],
+["W7","Dividing buyers into groups on the basis of psychological traits, lifestyle, or values is",["psychographic segmentation","demographic segmentation","behavioral segmentation","geographic segmentation"],"Psychographic：生活型態、人格、價值觀。"],
+["W7","Psychographic segmentation is important because",["demographic, geographic, and behavioral characteristics do not always accurately reflect consumers' underlying needs","it is the easiest variable to measure","it replaces positioning","it measures usage rate"],"投影片原文理由。"],
+["W7","Classifying consumers as nonusers, ex-users, potential users, first-time users, and regular users is segmentation by",["user status","usage rate","loyalty status","buyer-readiness stage"],"依過去使用經驗分類 = user status。"],
+["W7","Heavy users are often a small slice of the market but",["account for a high percentage of total consumption","are the least profitable customers","are always switchers","are unaware of the product"],"Usage rate：很多行銷人員寧願吸引一個 heavy user。"],
+["W7","Consumers who are loyal to two or three brands are called",["split loyals","hard-core loyals","shifting loyals","switchers"],"Hard-core：一個牌子；split：2–3 個；shifting：換來換去；switchers：不忠誠。"],
+["W7","Consumers who show no loyalty to any brand are",["switchers","shifting loyals","split loyals","hard-core loyals"],"Switchers 沒有品牌忠誠。"],
+["W7","Some people are unaware of the product, some are aware, some are informed, some are interested, some desire it, and some intend to buy. This describes",["buyer-readiness stage","user status","occasions","life stage"],"Buyer-readiness stage 的各階段。"],
+["W7","Segmenting buyers according to when they develop a need, purchase, or use a product is segmentation by",["occasions","usage rate","life stage","loyalty status"],"Occasions：一天、一週、一年中的特定時機。"],
+["W7","A segment whose size and profit potential are large enough to be worth serving meets the criterion of being",["substantial","measurable","accessible","actionable"],"Substantial = 足量。"],
+["W7","If potential customers are too scattered or deliberately hide their identity, the segment fails to be",["accessible","differentiable","substantial","measurable"],"Accessible：能透過媒體、地點、通路接觸到。"],
+["W7","Segments that are conceptually distinguishable and respond differently to different marketing-mix elements are",["differentiable","measurable","actionable","substantial"],"Differentiable 的定義。"],
+["W7","A segment for which the company can formulate effective programs to attract and serve customers is",["actionable","accessible","substantial","measurable"],"Actionable：受公司能力與資源影響。"],
+["W7","Fast-food companies being criticized for targeting children illustrates",["legal and ethical issues in market targeting","effective segmentation criteria","mass customization","market specialization"],"鎖定弱勢族群可能引起爭議；需要 socially responsible marketing。"],
+["W11","Customer value is best defined as",["the difference between the prospective customer's evaluation of all the benefits and costs of an offering and those of the perceived alternatives","the price the customer pays","the total customer benefit only","the company's profit per customer"],"Customer value = 利益與成本的評估，相對於其他選項。"],
+["W11","The joy of driving a high-performance automobile and the social status its ownership conveys are examples of",["psychological value","functional value","monetary value","category value"],"心理價值：情感利益、地位與生活風格。"],
+["W11","Performance, reliability, durability, compatibility, and ease of use are examples of",["functional value","psychological value","monetary value","strategic value"],"Functional (utilitarian) value 與產品表現直接相關。"],
+["W11","Cash-back offers and low-interest financing provide",["monetary value","psychological value","functional value","social value"],"Monetary value：財務利益與成本。"],
+["W11","Monetary value is often the prevailing choice criterion for",["undifferentiated offerings in commoditized categories","luxury brands","pure services","new-to-the-world products"],"同質化品類常以價格（金錢價值）為主要選擇依據。"],
+["W11","The perceived bundle of functional, psychological, and monetary costs customers incur in evaluating, obtaining, using, and disposing of an offering is",["total customer cost","total customer benefit","customer value","value proposition"],"Total customer cost 包含處置，也包含時間、體力、心力。"],
+["W11","The whole cluster of benefits a company promises to deliver is its",["value proposition","positioning statement","frame of reference","core competency"],"Value proposition：全部承諾的利益，也是 offering 的核心定位。"],
+["W11","Managers conduct a customer value analysis to",["reveal the company's strengths and weaknesses relative to various competitors","set production schedules","measure employee satisfaction","calculate the EOQ"],"Customer value analysis 找出相對競爭者的 SW。"],
+["W11","Which is the FIRST step of customer value analysis?",["Identify the relevant attributes and benefits that customers value","Monitor customer value over time","Assess competitors' performance","Set a lower price"],"四步驟：identify → assess importance → assess performance → monitor。"],
+["W11","In customer value analysis, if customers' ratings of attribute importance diverge too much, the marketer should",["cluster them into different segments","ignore the attributes","raise the price","use mass marketing"],"差異太大代表是不同區隔。"],
+["W11","If the company's offer exceeds the competitor's on all important attributes, the company can",["charge a higher price or charge the same price to gain more market share","only lower its price","stop monitoring customer value","abandon its positioning"],"投影片：可賣更貴賺更多，或同價搶市占。"],
+["W11","The act of designing a company's offering and image to occupy a distinctive place in the minds of the target market is",["positioning","segmentation","targeting","branding architecture"],"Positioning 的定義。"],
+["W11","Developing a positioning strategy first requires",["choosing a frame of reference by identifying the target market and relevant competition","setting the price","designing the package","calculating the market size"],"先選 frame of reference，再找 POPs 與 PODs。"],
+["W11","Competitors are best defined as companies that",["satisfy the same customer need","belong to the same industry classification","use the same distribution channel","have the same brand name"],"以顧客需要定義競爭者，避免 marketing myopia。"],
+["W11","A narrow-minded approach that focuses excessively on a company's products rather than on customers' needs is called",["marketing myopia","straddle positioning","feature fatigue","brand dilution"],"Marketing myopia（行銷短視症）。"],
+["W11","A good starting point in defining a competitive frame of reference is",["category membership","the product map","the service blueprint","the SERVQUAL scale"],"Category membership：功能相近、可替代的產品。"],
+["W11","Attributes or benefits that consumers strongly associate with a brand, positively evaluate, and believe they could not find to the same extent with a competitor are",["points of difference","points of parity","category points of parity","correlational points of parity"],"PODs：strong、favorable、unique 的聯想。"],
+["W11","Which set lists the three criteria that determine whether a brand association can truly function as a point of difference?",["Desirable, deliverable, differentiating","Measurable, substantial, accessible","Reliable, responsive, tangible","Width, length, depth"],"POD 三準則：desirability、deliverability、differentiability。"],
+["W11","For a point of difference to be 'deliverable,'",["the company must have the internal resources and commitment to feasibly and profitably create and maintain it","consumers must see it as personally relevant","consumers must see it as superior to competitors","it must be shared by all brands"],"Deliverable 看公司；desirable 看消費者；differentiating 看與競爭者比較。"],
+["W11","Functional designs, key ingredients, and celebrity endorsements are used as",["proof points or reasons to believe","points of parity","frames of reference","category descriptors"],"傳達 POD 的關鍵：proof points / reasons to believe。"],
+["W11","Attribute or benefit associations that are not necessarily unique to the brand but may be shared with other brands are",["points of parity","points of difference","core competencies","proof points"],"POPs 是共享的聯想。"],
+["W11","Attributes that consumers view as essential to a legitimate and credible offering within a category — necessary but not sufficient for brand choice — are",["category points of parity","competitive points of parity","correlational points of parity","points of difference"],"Category POPs = 必要但非充分條件。"],
+["W11","Potentially negative associations that arise from the existence of positive associations for the brand are",["correlational points of parity","category points of parity","competitive points of parity","points of difference"],"例如「便宜」讓人聯想「品質可能較差」，屬性彼此負相關。"],
+["W11","Associations designed to overcome a brand's perceived weaknesses in light of competitors' points of difference are",["competitive points of parity","category points of parity","correlational points of parity","proof points"],"競爭者的 PODs 會指出本品牌應建立的 competitive POPs（打平）。"],
+["W11","To achieve parity on an attribute, a brand must",["be seen as 'good enough' by a sufficient number of consumers","be seen as clearly superior to all competitors","be the cheapest in the category","have a patent on the attribute"],"POP 有可容忍範圍，不需要完全相等。"],
+["W11","When a company uses one set of points of difference and points of parity to span two frames of reference, so that PODs for one category become POPs for the other, it is using",["straddle positioning","multiple segment specialization","line stretching","undifferentiated marketing"],"Straddle positioning（跨定位）。"],
+["W11","Visual representations of consumer perceptions and preferences that show how consumers view brands along various dimensions are",["perceptual maps","product maps","service blueprints","personas"],"Perceptual (positioning) map。"],
+["W11","A company's ability to perform in one or more ways that competitors cannot or will not match is",["competitive advantage","point of parity","value proposition","frame of reference"],"Competitive advantage 的定義。"],
+["W11","An advantage that a company can use as a springboard to new advantages is",["a leverageable advantage","a category point of parity","a correlational point of parity","a commodity"],"很少優勢天生可持續，要找可槓桿延伸的優勢。"],
+["W11","Which is NOT one of the three core strategies for creating a sustainable competitive advantage in the slides?",["Lower the price below all competitors","Differentiate on an existing attribute","Introduce a new attribute","Build a strong brand"],"三種策略：既有屬性差異化、新屬性、強勢品牌。"],
+["W11","Differentiation through brand power is of particular value in",["commoditized product categories such as cereal and soft drinks","pure services","B2B equipment","new-to-the-world technology"],"同質化品類中，品牌是選擇的理由。"],
+["W11","Introducing a new attribute as a point of difference",["does not necessarily require inventing a completely innovative attribute; it can be a neglected attribute","always requires a patent","is the same as differentiating on an existing attribute","is impossible in mature categories"],"也可以把被競爭者忽略的屬性轉成 POD。"],
+["W11","A positioning statement clearly articulates",["the offering's target customers and the key benefit that gives them a reason to choose it","the company's production costs","the list of all competitors","the price of each product variant"],"Positioning statement 的內容。"],
+["W11","The typical approach to positioning is to",["inform consumers of a brand's category membership before stating its point of difference","state the point of difference before category membership","avoid mentioning the category","focus only on points of parity"],"消費者要先知道它是什麼，才判斷是否更好。"],
+["W11","Using a well-known, noteworthy brand in a category to specify a brand's category membership is",["comparing to exemplars","announcing category benefits","relying on the product descriptor","straddle positioning"],"Compare to exemplars。"],
+["W11","The term that follows a brand name, such as 'Phone' in iPhone, conveys category membership by",["relying on the product descriptor","comparing to exemplars","announcing category benefits","using a correlational POP"],"產品描述詞是最簡潔的方式。"],
+["W13","The level at which a product's primary characteristics operate is",["performance quality","conformance quality","durability","reliability"],"Performance quality = 主要特性的表現水準。"],
+["W13","The degree to which all produced units are identical and meet the promised specifications is",["conformance quality","performance quality","reliability","style"],"Conformance quality = 一致且符合規格。"],
+["W13","A measure of the product's expected operating life under natural or stressful conditions is",["durability","reliability","conformance quality","form"],"Durability = 壽命。"],
+["W13","A measure of the probability that a product will not malfunction within a specified time period is",["reliability","durability","performance quality","customization"],"Reliability = 不故障的機率；買家常願付溢價。"],
+["W13","Differentiating a product by its size, shape, or physical structure is differentiation by",["form","style","features","conformance"],"Form 的定義。"],
+["W13","The product's look and feel to the buyer, which creates distinctiveness that is hard to copy, is",["style","form","durability","performance quality"],"Style：外觀與感覺、難模仿。"],
+["W13","To avoid 'feature fatigue,' a company should",["prioritize features and tell consumers how to use and benefit from them","add as many features as possible","remove all features","charge the same for every feature"],"投影片：排優先順序並教顧客怎麼用。"],
+["W13","A company can identify and select appropriate new features by",["surveying recent buyers and calculating customer value versus company cost for each potential feature","copying all competitor features","choosing the cheapest features only","asking only engineers"],"調查買家，比較顧客價值與公司成本。"],
+["W13","Regarding performance quality, firms should",["design a performance level appropriate to the target market and competition, not necessarily the highest possible","always offer the highest level possible","ignore quality once the product is launched","set the level below competitors"],"效能水準要配合目標市場；也要隨時間持續改善。"],
+["W13","Design is defined as",["the totality of features that affect the way consumers perceive a product's look, feel, and function","only the color of the product","the manufacturing process","the product's price"],"Design 的定義；提供 functional 與 aesthetic 利益。"],
+["W13","The three stages of design thinking are",["observation, ideation, and implementation","segmentation, targeting, and positioning","search, experience, and credence","identify, grade, and describe"],"Design thinking：觀察 → 創意發想 → 執行。"],
+["W13","To the customer, a well-designed product is one that is",["pleasant to look at and easy to open, install, use, repair, and dispose of","the most expensive in the category","produced at the lowest cost","available in every store"],"對顧客的好設計；對公司則是容易製造與配銷。"],
+["W13","The number of different product lines a company carries is the product portfolio's",["width","length","depth","consistency"],"Width = 產品線數。"],
+["W13","The total number of items in the product mix is the product portfolio's",["length","width","depth","consistency"],"Length = 品項總數。"],
+["W13","The number of variants offered for each product in the line (e.g., sizes and flavors) is the portfolio's",["depth","width","length","consistency"],"Depth = 每項產品的變化版本數。"],
+["W13","How closely related the various product lines are in end use, production requirements, or distribution channels is the portfolio's",["consistency","depth","width","length"],"Consistency = 一致性。"],
+["W13","A tool that lets a company see its main competitors' items at a glance and spot market opportunities is a",["product map","perceptual map","service blueprint","persona"],"Product map（產品線分析）。"],
+["W13","Creating a product line to induce customers to buy a higher-end item is",["up-selling","cross-selling","line filling","down-market stretch"],"Up-selling；cross-selling 是買相關的其他產品。"],
+["W13","Lengthening a product line beyond its current range, down-market, up-market, or both, is",["line stretching","line filling","product specialization","line pruning"],"Line stretching 的定義。"],
+["W13","Which is a reason for a down-market stretch?",["To tie up lower-end competitors who might otherwise try to move up-market","To realize higher margins at the top of the market","To position as a premium brand","Because the high end is declining"],"三個理由：低階成長機會、中階停滯衰退、牽制低階競爭者。"],
+["W13","Companies may stretch up-market to",["achieve more growth, realize higher margins, or position themselves as full-line manufacturers","reduce their margins","exit the market","eliminate product lines"],"Up-market stretch 的動機；風險是可能缺乏資源。"],
+["W13","Adding more items within the present range of a product line is",["line filling","line stretching","two-way stretch","mass customization"],"Line filling：範圍內補品項。"],
+["W13","Which is a motive for line filling?",["Plugging holes to keep out competitors","Entering a completely new price tier","Reducing the number of items","Abandoning dealers"],"動機：增加利潤、滿足經銷商、用掉產能、成為 full-line 領導者、堵住漏洞。"],
+["W13","Packaging is often described as a 'five-second commercial' because",["it is the buyer's first encounter with the product and can draw the consumer in","it lasts only five seconds","it is used only in TV ads","it replaces the label"],"包裝是第一次接觸，吸引並促進購買。"],
+["W13","In the store, distinctive packages contribute to instant recognition and create a",["billboard effect","halo effect","feature fatigue","bullwhip effect"],"Company and brand image：店內 billboard effect。"],
+["W13","Which factor contributing to packaging as a marketing tool refers to consumers being willing to pay more for convenience, appearance, and prestige of better packages?",["Consumer affluence","Self-service","Innovation opportunity","Company and brand image"],"Consumer affluence 的定義。"],
+["W13","Tiffany's blue box and Cadbury's purple wrapping illustrate the importance of",["color in packaging","conformance quality","line filling","grade labeling"],"Color 可定義品牌，在不同文化有不同意義。"],
+["W13","Tests that ensure the package stands up under normal conditions are",["engineering tests","visual tests","dealer tests","consumer tests"],"Engineering 耐用；visual 字體色彩；dealer 經銷商；consumer 消費者反應。"],
+["W13","Tests that confirm the script is legible and the colors harmonious are",["visual tests","engineering tests","dealer tests","consumer tests"],"Visual tests。"],
+["W13","Canned peaches labeled A, B, and C illustrate the label function of",["grading","identifying","describing","promoting"],"Label 四功能：identifies、grades、describes、promotes。"],
+["W13","A label that tells who made the product, where and when, what it contains, and how to use it safely performs the function of",["describing","grading","promoting","identifying"],"Describes。"],
+["W14","Service inputs in service operations are best described as",["people with unsatisfied needs or possessions needing care or alteration","raw materials only","finished goods in inventory","machines and equipment only"],"服務的投入是人或需要照顧的所有物。"],
+["W14","A restaurant meal, consisting of roughly equal parts goods and services, is a",["hybrid offering","pure tangible good","pure service","tangible good with accompanying services"],"餐廳 = hybrid offering。"],
+["W14","Air travel with supporting goods such as snacks and drinks is classified as",["a major service with accompanying minor goods and services","a hybrid offering","a pure tangible good","a tangible good with accompanying services"],"主要是服務，附帶少量商品。"],
+["W14","A car sold with a warranty or specialized customer service contract is",["a tangible good with accompanying services","a pure service","a hybrid offering","a major service with accompanying minor goods"],"越高科技的產品越需要高品質支援服務。"],
+["W14","Babysitting, psychotherapy, and massage are examples of",["pure services","hybrid offerings","pure tangible goods","tangible goods with accompanying services"],"Pure service 主要是無形服務。"],
+["W14","Qualities that can be evaluated before purchase, as with clothing and furniture, are",["search qualities","experience qualities","credence qualities","functional qualities"],"High in search：購買前就能評估。"],
+["W14","Qualities that the buyer normally finds hard to evaluate even after consumption, such as medical diagnosis or legal services, are",["credence qualities","experience qualities","search qualities","tangible qualities"],"High in credence：消費後也難判斷。"],
+["W14","A vacation or a haircut, which can be judged only during or after consumption, is high in",["experience qualities","search qualities","credence qualities","tangibles"],"Experience qualities。"],
+["W14","Because services are high in experience and credence qualities, consumers",["rely more on word of mouth than on advertising","rely only on advertising","never become loyal","judge quality only by the brand name"],"也會用價格、人員、實體線索判斷品質。"],
+["W14","In the Servuction model, which element is invisible to the customer?",["The invisible organization and systems","Contact personnel","Other customers","The inanimate environment"],"台後的組織與系統提供 technical core。"],
+["W14","Interactions between customers and other customers in a service setting are",["indirect interactions","direct interactions","technical quality","internal marketing"],"Direct：為某顧客服務的互動；indirect：顧客之間、其他員工與顧客之間。"],
+["W14","Services cannot be seen, tasted, felt, heard, or smelled before they are bought. This characteristic is",["intangibility","inseparability","variability","perishability"],"Intangibility。"],
+["W14","The service provider's task of 'managing the evidence' is meant to",["tangibilize the intangible","separate production from consumption","store services for peak periods","standardize prices"],"處理無形性：用地點、人員、設備、溝通資料、符號、價格呈現品質。"],
+["W14","McDonald's promoting its golden arches symbol to represent the firm is an example of addressing",["intangibility","perishability","variability","inseparability"],"把無形服務具體化（tangibilizing）。"],
+["W14","Services are typically produced and consumed simultaneously. This characteristic is",["inseparability","intangibility","perishability","variability"],"Inseparability：剪髮無法儲存，也不能沒有理髮師。"],
+["W14","When clients have strong preferences for a particular provider, the provider can",["raise its price to ration its limited time","store the service for later","standardize the service","eliminate customer contact"],"Inseparability 下，熱門提供者可漲價。"],
+["W14","Because the quality of services depends on who provides them, when and where, and to whom, services are characterized by",["variability","perishability","intangibility","inseparability"],"Variability。"],
+["W14","A tool that maps out the service process, the points of customer contact, and the evidence of service from the customer's point of view is a",["service blueprint","perceptual map","product map","positioning statement"],"Service blueprint 幫助找 pain points、設計新服務、規劃 service recovery。"],
+["W14","Investing in good hiring and training procedures is primarily a way to manage",["variability","perishability","intangibility","credence qualities"],"控制變化性的品質管制做法之一。"],
+["W14","Services cannot be stored. This characteristic is",["perishability","inseparability","intangibility","variability"],"Perishability：需求波動時問題最大。"],
+["W14","Low matinee movie prices and weekend discounts for car rentals are examples of",["differential pricing to shift demand","part-time employees","shared services","customer coproduction"],"需求面策略：差別訂價把尖峰需求移往離峰。"],
+["W14","Cocktail lounges in restaurants and ATMs in banks are examples of",["complementary services","reservation systems","peak-time efficiency routines","differential pricing"],"給等待中的顧客其他選擇。"],
+["W14","Which is a SUPPLY-side strategy for matching supply and demand in services?",["Hiring part-time employees to serve peak demand","Differential pricing","Reservation systems","Cultivating nonpeak demand"],"供給面：兼職人員、尖峰效率作業、提高顧客參與、共享服務、投資擴充。"],
+["W14","Consumers filling out their own medical records or bagging their own groceries illustrates",["increased consumer participation","differential pricing","complementary services","internal marketing"],"供給面策略：提高顧客參與，釋放服務人員時間。"],
+["W14","Customers pressing for 'unbundled services' and the right to select the elements they want illustrates",["customer empowerment","customer coproduction","perishability","internal marketing"],"New services reality：customer empowerment。"],
+["W14","Compared with a customer who has a good experience, a customer who has a bad service experience",["will talk to more people","will talk to fewer people","will never complain","will become more loyal"],"投影片：壞經驗傳得更廣。"],
+["W14","Companies that encourage disappointed customers to complain and empower employees to remedy the situation on the spot have been shown to",["achieve higher revenues and greater profits","lose more customers","have higher service variability","reduce customer coproduction"],"Service recovery 的效果。"],
+["W14","The reality that customers play an active role in service delivery is called",["customer coproduction","customer empowerment","internal marketing","line filling"],"Customer coproduction；約三分之一服務問題由顧客造成。"],
+["W14","Encouraging customers to help each other is called encouraging",["customer citizenship behavior","customer inertia","service variability","differential pricing"],"Customer citizenship：讓顧客協助其他顧客。"],
+["W14","Training and motivating employees to serve customers well is",["internal marketing","external marketing","interactive marketing","differential marketing"],"Internal marketing：公司 → 員工。"],
+["W14","Employees' skill in serving the client is",["interactive marketing","internal marketing","external marketing","mass marketing"],"Interactive marketing：員工 ↔ 顧客，常靠團隊合作。"],
+["W14","The normal work of preparing, pricing, distributing, and promoting the service to customers is",["external marketing","internal marketing","interactive marketing","relationship marketing"],"External marketing：公司 → 顧客。"],
+["W14","In the service quality literature, the attitude of the service personnel (how the service is delivered) relates to",["functional quality","technical quality","conformance quality","performance quality"],"Technical quality = 給了什麼；functional quality = 怎麼給。"],
+["W14","ATMs, self-service gas pumps, and hotel self-checkout are examples of",["self-service technologies (SSTs)","service blueprints","complementary services","differential pricing"],"SSTs。"],
+["W14","Physically returning a product because of a mistake made by the seller or customer is a",["controllable return","uncontrollable return","service recovery","credence quality"],"Uncontrollable returns：實際使用後才知道是否合適。"],
+["W14","A customer who switches providers because he moved to another city is an example of",["involuntary switching","core service failure","service encounter failure","pricing"],"八個轉換原因之一：involuntary switching。"],
+["W14","When perceived service exceeds expected service, customers are",["delighted","disappointed","merely satisfied","indifferent"],"<：失望；=：滿意；>：喜悅。"],
+["W14","Hospital administrators think patients care most about food, but patients care more about nurse responsiveness. This illustrates the gap between",["consumer expectation and management perception (Gap 1)","management perception and service-quality specifications (Gap 2)","service-quality specifications and service delivery (Gap 3)","service delivery and external communications (Gap 4)"],"Gap 1：管理者未正確知覺顧客要什麼。"],
+["W14","Management tells nurses to provide 'fast' service without specifying it quantitatively. This is",["Gap 2: management perception vs. service-quality specifications","Gap 1: consumer expectation vs. management perception","Gap 4: service delivery vs. external communications","Gap 5: perceived vs. expected service"],"知道顧客要什麼，卻沒訂出績效標準。"],
+["W14","Employees are poorly trained or face conflicting standards, such as listening to customers and serving them fast. This is",["Gap 3: service-quality specifications vs. service delivery","Gap 2","Gap 4","Gap 5"],"Gap 3：標準有了，但傳遞不到位。"],
+["W14","A hospital's brochure shows beautiful rooms, but patients find cheap-looking rooms. This is",["Gap 4: service delivery vs. external communications","Gap 1","Gap 3","Gap 5"],"Gap 4：外部溝通扭曲顧客期望。"],
+["W14","A doctor keeps visiting a patient to show care, but the patient interprets it as a sign that something is wrong. This is",["Gap 5: perceived service vs. expected service","Gap 1","Gap 2","Gap 3"],"Gap 5：顧客錯誤知覺服務品質。"],
+["W14","The ability to perform the promised service dependably and accurately is the SERVQUAL dimension of",["reliability","responsiveness","assurance","empathy"],"Reliability：做到承諾，第一次就做好。"],
+["W14","The willingness to help customers and provide prompt service is",["responsiveness","reliability","tangibles","assurance"],"Responsiveness。"],
+["W14","The knowledge and courtesy of employees and their ability to convey trust and confidence is",["assurance","empathy","reliability","tangibles"],"Assurance。"],
+["W14","The provision of caring, individualized attention to customers is",["empathy","assurance","responsiveness","reliability"],"Empathy：個別關懷、彈性時間。"],
+["W14","The appearance of physical facilities, equipment, staff, and communication materials is",["tangibles","assurance","reliability","empathy"],"Tangibles。"],
+["W14","When the physical product cannot easily be differentiated, the key to competitive success may lie in",["adding valued services and constantly improving their quality","lowering product quality","eliminating customer service","increasing product line length"],"Differentiating services：訂購、交貨、安裝訓練諮詢、維修、退貨。"],
+["W14","Top service companies that are 'customer obsessed' and see the world from the customer's point of view practice",["customer-centricity","internal marketing","differential pricing","line filling"],"Best practices 之一：customer-centricity。"]
+];
 
-/* progress on home */
-const names={10:'Inventory Models',11:'Waiting Line Models',12:'Simulation',13:'Decision Analysis',15:'Forecasting'};
-function progress(){$('chaps').innerHTML=[10,11,12,13,15].map(c=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]===c),ok=ids.filter(i=>st.a[i]===1).length;return`<a href="#ch${c}"><b>Ch${c} ${names[c]}</b><small>答對 ${ok} / ${ids.length} 題</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></a>`}).join('')}
+/* quiz engine (one per course) */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function makeQuiz(o){
+const Qs=o.Q,sto={get(){try{return JSON.parse(localStorage.getItem(o.key)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(o.key,JSON.stringify(v))}catch(e){}}};
+let st=sto.get();st.a=st.a||{};
+const filters=[['all','全部'],...o.chs.map(c=>[String(c),o.label(c)]),['wrong','錯題']];
+let cur={f:'all',list:[],i:0,mock:false,score:0,done:0};
+const P=id=>$(o.pre+id);
+function pick(fl){let ids=Qs.map((q,i)=>i);if(fl==='wrong')ids=ids.filter(i=>st.a[i]===0);else if(fl!=='all')ids=ids.filter(i=>String(Qs[i][0])===fl);
+const un=shuffle(ids.filter(i=>st.a[i]==null)),seen=shuffle(ids.filter(i=>st.a[i]!=null));return un.concat(seen)}
+function drawFilters(){P('filters').innerHTML=filters.map(([k,l])=>{const n=k==='wrong'?Object.values(st.a).filter(v=>v===0).length:(k==='all'?Qs.length:Qs.filter(q=>String(q[0])===k).length);return`<button type="button" class="chip" data-f="${k}" aria-pressed="${!cur.mock&&cur.f===k}">${l} (${n})</button>`}).join('')}
+function start(fl,mock){cur={f:fl,mock:!!mock,i:0,score:0,done:0,list:mock?shuffle(Qs.map((q,i)=>i)).slice(0,40):pick(fl)};drawFilters();show()}
+function show(){const box=P('qbox');if(!cur.list.length){box.innerHTML='<div class="qcard"><p>這裡沒有題目。錯題本是空的代表你目前都答對了。</p></div>';return}
+if(cur.i>=cur.list.length){box.innerHTML=`<div class="qcard"><p class="score">${cur.mock?'模擬考結束':'這組做完了'}：答對 ${cur.score} / ${cur.list.length}${cur.mock?`，得分 ${cur.score*3} / 120`:''}</p><div class="qnav"><button type="button" data-act="again">再來一組</button><button type="button" class="ghost" data-act="wrong">看錯題</button></div></div>`;
+box.querySelector('[data-act=again]').onclick=()=>start(cur.f,cur.mock);box.querySelector('[data-act=wrong]').onclick=()=>start('wrong');progress();return}
+const qi=cur.list[cur.i],q=Qs[qi],opts=shuffle(q[2]);
+box.innerHTML=`<div class="qcard"><div class="qmeta"><span>${o.label(q[0])} · 第 ${cur.i+1} / ${cur.list.length} 題</span><span>${cur.mock?`目前得分 ${cur.score*3}`:`答對 ${cur.score} / ${cur.done}`}</span></div>
+<div class="qtext">${esc(q[1])}</div><div class="opts">${opts.map((x,k)=>`<button type="button" data-o="${esc(x)}"><b>${'ABCD'[k]}.</b><span>${esc(x)}</span></button>`).join('')}</div>
+<div class="expl"></div><div class="qnav"><button type="button" data-act="next" hidden>下一題</button></div></div>`;
+box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(box,b,q,qi))}
+function answer(box,b,q,qi){const ok=b.dataset.o===q[2][0];box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===q[2][0])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+cur.done++;if(ok)cur.score++;st.a[qi]=ok?1:0;sto.set(st);
+const e=box.querySelector('.expl');e.innerHTML=`<strong class="${ok?'ok':'no'}">${ok?'答對了！':'答錯了。'}</strong> 正解：${esc(q[2][0])}<br>${esc(q[3])}`;e.classList.add('show');
+const n=box.querySelector('[data-act=next]');n.hidden=false;n.onclick=()=>{cur.i++;show()};n.focus();drawFilters();progress()}
+function progress(){P('chaps').innerHTML=o.chs.map(c=>{const ids=Qs.map((q,i)=>i).filter(i=>Qs[i][0]===c),ok=ids.filter(i=>st.a[i]===1).length;return`<a href="${o.href(c)}"><b>${o.label(c)} ${o.names[c]}</b><small>答對 ${ok} / ${ids.length} 題</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></a>`}).join('')}
+P('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)start(b.dataset.f)});
+P('mock').onclick=()=>start('all',true);
+P('reset').onclick=()=>{st={a:{}};sto.set(st);start(cur.f==='wrong'?'all':cur.f);progress()};
 progress();
+return{start,ensure(){if(!cur.list.length)start(cur.f)}}}
+const orQ=makeQuiz({Q,key:'orq',pre:'',chs:[10,11,12,13,15],label:c=>'Ch'+c,href:c=>'#ch'+c,names:{10:'Inventory Models',11:'Waiting Line Models',12:'Simulation',13:'Decision Analysis',15:'Forecasting'}});
+const mkQ=makeQuiz({Q:MQ,key:'mkq',pre:'mk',chs:['W7','W11','W13','W14'],label:c=>c,href:c=>'#mk-'+c.toLowerCase(),names:{W7:'Segments & Targets',W11:'Value & Positioning',W13:'Products',W14:'Services'}});
+$('mixBars').innerHTML=[['Pure tangible good',95],['Good + services',75],['Hybrid offering',50],['Major service + minor goods',25],['Pure service',5]].map(([n,g])=>`<div><span>${n}</span><i style="width:${g}%"></i><span>${g>=50?'偏商品':'偏服務'}</span></div>`).join('');
 
 /* routing */
 const views=[...document.querySelectorAll('section[data-view]')].map(s=>s.dataset.view);
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+const SUB={or:'Ch10 Inventory · Ch11 Waiting Lines · Ch12 Simulation · Ch13 Decision Analysis · Ch15 Forecasting。重點、公式、例題、計算器、英文選擇題。',mk:'W7 Segmentation &amp; Targeting · W11 Value Proposition &amp; Positioning · W13 Products · W14 Services。重點、對照表、考試陷阱、英文選擇題。'};
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home',mk=v.startsWith('mk');
 document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+$('navOR').hidden=mk;$('navMK').hidden=!mk;$('cOR').setAttribute('aria-current',String(!mk));$('cMK').setAttribute('aria-current',String(mk));
+$('htitle').textContent=mk?'行銷學期末複習':'作業研究期末複習';$('hsub').innerHTML=mk?SUB.mk:SUB.or;
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const a=document.querySelector(`nav a[href="#${v}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'});
-if(v==='quiz'&&!cur.list.length)start(cur.f);window.scrollTo(0,0)}
-document.querySelectorAll('a[data-ch]').forEach(a=>a.addEventListener('click',()=>{cur.f=a.dataset.ch;start(a.dataset.ch)}));
+if(v==='quiz')orQ.ensure();if(v==='mk-quiz')mkQ.ensure();window.scrollTo(0,0)}
+document.querySelectorAll('a[data-ch]').forEach(a=>a.addEventListener('click',()=>orQ.start(a.dataset.ch)));
+document.querySelectorAll('a[data-mk]').forEach(a=>a.addEventListener('click',()=>mkQ.start(a.dataset.mk)));
 addEventListener('hashchange',route);route();
 
 /* math */
