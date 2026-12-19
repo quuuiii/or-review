@@ -785,49 +785,16 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <!-- CH13 -->
 <section data-view="ch13" class="band"><div class="wrap">
 <h2>Ch13 Decision Analysis</h2>
-<p>Ch13 在教你：<b>面對不確定的未來，怎麼有系統地做決定</b>。第一步（13.1）先把問題「寫清楚」，後面 13.2–13.6 才是各種選法。</p>
-<h3>13.1 Problem formulation（問題建模）</h3>
-<p>決策分析的第一步是 <strong>problem formulation</strong>：先用文字說清楚要決定什麼，再找出三個要素，最後畫成 payoff table 或 decision tree。</p>
 <div class="grid2">
 <div>
-<div class="stack"><table>
-<thead><tr><th>英文術語</th><th>白話</th><th>PDC 例子</th></tr></thead>
-<tr><td><b>Decision alternatives</b>（d<sub>i</sub>）</td><td>你<b>可以控制</b>、可以自己選的方案</td><td>d1 Small、d2 Medium、d3 Large 公寓大樓</td></tr>
-<tr><td><b>States of nature</b>（s<sub>j</sub>）／<b>chance events</b></td><td>你<b>控制不了</b>、未來可能發生的情況</td><td>s1 需求強（Strong demand）、s2 需求弱（Weak demand）</td></tr>
-<tr><td><b>Payoff</b>（V<sub>ij</sub>）／<b>consequence</b></td><td>選了方案 i、又剛好發生情況 j 時的結果（可以是利潤、成本、時間）</td><td>選 Large、需求強 → 賺 20 百萬</td></tr>
-</table></div>
-<p class="note"><b>States of nature 一定要：</b><b>mutually exclusive</b>（不會同時發生）且 <b>collectively exhaustive</b>（把所有可能都列進來），所以剛好只會發生其中一個，機率加起來 = 1。</p>
-</div>
-<div class="box">
-<h3>例：PDC 公寓案建模（一步一步）</h3>
-<p><b>情境：</b>Pittsburgh Development Corporation（PDC）買了一塊地要蓋公寓，要決定蓋多大。賺多少要看之後市場需求強不強，但蓋之前不知道。</p>
-<ol class="step">
-<li><b>寫下要決定什麼：</b>「公寓要蓋多大，才能賺最多？」</li>
-<li><b>列出 decision alternatives（自己能選的）：</b>d1 小、d2 中、d3 大，共 3 個</li>
-<li><b>列出 states of nature（自己不能控制的）：</b>s1 需求強、s2 需求弱，共 2 個。兩個不會同時發生，也沒有第三種，符合 mutually exclusive、collectively exhaustive</li>
-<li><b>每個組合估一個 payoff：</b>3 個方案 × 2 種情況 = <b>6 個 payoff</b>，例如 Large × Weak = −9（需求弱時蓋太大會虧 9 百萬）</li>
-<li><b>排成 payoff table：</b>列（row）放方案、欄（column）放 state，格子放 payoff</li>
-</ol>
-<div class="scroll"><table>
-<thead><tr><th>Decision alternative</th><th>Strong s1</th><th>Weak s2</th></tr></thead>
-<tr><td>Small d1</td><td>8</td><td>7</td></tr>
-<tr><td>Medium d2</td><td>14</td><td>5</td></tr>
-<tr><td>Large d3</td><td>20</td><td>−9</td></tr>
-</table></div>
-<p class="note"><b>這題告訴你什麼：</b>做決策前，先把「能選的」和「不能控制的」分開，每種組合的結果算出來，題目就變成一張表，後面所有方法（maximax、EV、EVPI…）都是在這張表上算。</p>
-</div>
-</div>
-<div class="grid2">
-<div>
-<h3>Decision tree（決策樹）</h3>
-<p>Decision tree 是把同一個問題照<b>時間先後</b>由左往右畫出來：</p>
+<h3>13.1 Problem formulation</h3>
+<p>先把問題寫清楚，找出三個要素：</p>
 <ul>
-<li><b>□ Decision node</b>（方形）：<b>你</b>做選擇的地方，從它出去的分支 = <b>decision alternatives</b></li>
-<li><b>○ Chance node</b>（圓形）：<b>老天</b>決定的地方，從它出去的分支 = <b>states of nature</b>（分支上可以寫機率）</li>
-<li>最右邊的末端寫 <b>payoff</b>（consequence）</li>
+<li><b>Decision alternatives</b>（d）：<b>你能控制</b>、自己選的方案。PDC：Small、Medium、Large</li>
+<li><b>States of nature</b>（s，chance events）：<b>你控制不了</b>的未來情況，要 mutually exclusive 且 collectively exhaustive。PDC：需求 Strong、Weak</li>
+<li><b>Payoff</b>（consequence）：某方案遇到某 state 的結果。3 方案 × 2 state = 6 個 payoff</li>
 </ul>
-<p>PDC：1 個 decision node（3 條分支）→ 3 個 chance node（各 2 條分支）→ 3 × 2 = <b>6 個 payoff</b>，跟 payoff table 的 6 格一一對應。</p>
-<p class="note"><b>考試陷阱：</b>方形＝decision、圓形＝chance，不要背反。Decision node 的分支是方案，chance node 的分支是 states of nature。Payoff table 和 decision tree 表達的是<b>同一個問題</b>，只是畫法不同。課本 13.1 的 influence diagram（影響圖）<b>不考</b>。</p>
+<p>表示法：<b>payoff table</b>（列 = 方案、欄 = state）或 <b>decision tree</b>（<b>□ decision node</b> 分支是方案、<b>○ chance node</b> 分支是 states of nature）。影響圖不考。</p>
 </div>
 <div class="box">
 <h3>PDC 決策樹</h3>
@@ -3041,10 +3008,7 @@ const Q=[
 [13,"The uncertain future events that are NOT under the control of the decision maker are referred to as",["states of nature (chance events)","decision alternatives","consequences","decision nodes"],"13.1：states of nature（又叫 chance events）是決策者無法控制的未來情況，例如需求強或弱。"],
 [13,"The outcome resulting from a specific combination of a decision alternative and a state of nature is called a",["payoff","state of nature","chance node","prior probability"],"13.1：payoff（consequence）= 選了方案 i 且發生 state j 時的結果，可以是利潤、成本或時間。"],
 [13,"A problem has 3 decision alternatives and 2 states of nature. How many payoffs does its payoff table contain?",["6","5","3","9"],"Payoff table 每一格是一個（方案, state）組合：3 × 2 = 6。決策樹最右邊也有 6 個末端。"],
-[13,"In a payoff table, the rows and columns typically represent",["decision alternatives and states of nature, respectively","states of nature and decision alternatives, respectively","payoffs and probabilities, respectively","decision nodes and chance nodes, respectively"],"13.1：列（row）= decision alternatives，欄（column）= states of nature，格子 = payoff。"],
 [13,"In a decision tree, the branches leaving a decision node correspond to",["decision alternatives","states of nature","probabilities","payoffs"],"□ decision node 出去的分支 = 你能選的方案；○ chance node 出去的分支才是 states of nature。"],
-[13,"Which statement about a payoff table and a decision tree for the same problem is correct?",["They represent the same problem; the tree shows the sequence of decisions and chance events","A decision tree cannot show payoffs","A payoff table can only be used when probabilities are known","A decision tree contains more payoffs than the payoff table"],"兩者表達同一個問題，decision tree 由左到右呈現先決策、再發生 chance event 的時間順序，末端 payoff 數量和 payoff table 格數一樣。"],
-[13,"The first step in the decision analysis process is",["problem formulation","computing the expected value","calculating EVPI","applying Bayes' theorem"],"13.1：先 problem formulation（寫清楚問題、找出 decision alternatives、states of nature、payoffs），之後才計算。"],
 [15,"The mean forecast error (MFE) for the naïve method on the gasoline data is 0.45. This positive value indicates the method tends to",["underforecast","overforecast","forecast perfectly","be unbiased in every period"],"e = Y − Ŷ 平均為正 → 預測偏低。"],
 [15,"With n = 12 observations and a three-week moving average, the number of forecast errors used to compute MSE is",["9","12","11","3"],"n − k = 12 − 3 = 9。"],
 [15,"MAPE is computed by dividing each forecast error by",["the actual value of the time series in that period","the forecast for that period","the mean of the time series","the number of periods"],"Percentage error = (e_t / Y_t) × 100。"],
