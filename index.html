@@ -61,7 +61,7 @@ section[data-view].on{display:block}
 .chaps a b{display:block;font:600 19px/1.2 "Noto Serif TC",serif;color:var(--blue)}
 .chaps a small{color:var(--mut);font-size:14px}
 .bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ok)}
+.bar{display:flex}.bar i{display:block;height:100%;background:var(--ok)}.bar i.no{background:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{font-weight:700;background:var(--soft);color:var(--blue)}
@@ -101,6 +101,10 @@ button.ghost{background:var(--soft);color:var(--ink)}
 .expl .xb{margin-top:8px}.expl .xb p{margin:4px 0;line-height:1.7}.expl .xb p.xc{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-weight:700}.expl .xt{overflow-x:auto;margin:6px 0}.expl .xt table{width:auto;margin:0;font-size:14px}.expl .xt td,.expl .xt th{padding:4px 10px;text-align:center}.expl .xw{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.expl .xw ul{margin:6px 0 0;padding-left:0;list-style:none}.expl .xw li{margin:6px 0;padding:6px 10px;border-radius:8px;background:light-dark(#fff,#1f1519)}.expl .xw li.mine{outline:2px solid var(--red)}
 .qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .score{font:600 20px "Noto Serif TC",serif;margin:6px 0}
+.qstat{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:820px;box-sizing:border-box;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:var(--soft);font-size:15px}
+.qstat .ok{color:var(--ok);font-weight:700}.qstat .no{color:var(--red);font-weight:700}.qstat .qsb{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.qstat .qsb button{background:var(--bg);font-size:14px;padding:8px 14px}
+.qgrid{margin-top:14px;font-size:14px;color:var(--mut)}.qgrid summary{cursor:pointer;padding:4px 0}.qgrid div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qgrid button{min-width:40px;min-height:36px;padding:4px 0;border-radius:10px;background:var(--soft);font-size:14px}.qgrid button.r{background:var(--okSoft);color:var(--ok)}.qgrid button.w{background:var(--redSoft);color:var(--red);outline:1px solid var(--red)}.qgrid button[aria-current]{outline:2px solid var(--blue)}
+.rv{border-top:1px solid var(--line);padding:8px 0}.rv summary{cursor:pointer;display:flex;gap:10px;line-height:1.5}.rv summary b{flex:none;width:1.4em}.rv.ok summary b{color:var(--ok)}.rv.no summary b{color:var(--red)}.rv summary small{color:var(--mut)}.rv .expl{margin-top:8px}
 .note{font-size:14px;color:var(--mut)}
 .step{counter-reset:s;list-style:none;padding:0}
 .step li{counter-increment:s;position:relative;padding-left:2.2em;margin:.5em 0}
@@ -3509,32 +3513,68 @@ if(q[4]){h+='<div class="xw"><b>其他選項為什麼錯</b><ul>'+q[2].slice(1).
 return h}
 function makeQuiz(o){
 const Qs=o.Q,sto={get(){try{return JSON.parse(localStorage.getItem(o.key)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(o.key,JSON.stringify(v))}catch(e){}}};
-let st=sto.get();st.a=st.a||{};
+let st=sto.get();st.a=st.a||{};st.c=st.c||{};st.ses=st.ses||{};
+const save=()=>sto.set(st);
 const filters=[['all','全部'],...o.chs.map(c=>[String(c),o.label(c)]),['wrong','錯題']];
-let cur={f:'all',list:[],i:0,mock:false,score:0,done:0};
 const P=id=>$(o.pre+id);
-function pick(fl){let ids=Qs.map((q,i)=>i);if(fl==='wrong')ids=ids.filter(i=>st.a[i]===0);else if(fl!=='all')ids=ids.filter(i=>String(Qs[i][0])===fl);
-const un=shuffle(ids.filter(i=>st.a[i]==null)),seen=shuffle(ids.filter(i=>st.a[i]!=null));return un.concat(seen)}
-function drawFilters(){P('filters').innerHTML=filters.map(([k,l])=>{const n=k==='wrong'?Object.values(st.a).filter(v=>v===0).length:(k==='all'?Qs.length:Qs.filter(q=>String(q[0])===k).length);return`<button type="button" class="chip" data-f="${k}" aria-pressed="${!cur.mock&&cur.f===k}">${l} (${n})</button>`}).join('')}
-function start(fl,mock){cur={f:fl,mock:!!mock,i:0,score:0,done:0,list:mock?shuffle(Qs.map((q,i)=>i)).slice(0,40):pick(fl)};drawFilters();show()}
-function show(){const box=P('qbox');if(!cur.list.length){box.innerHTML='<div class="qcard"><p>這裡沒有題目。錯題本是空的代表你目前都答對了。</p></div>';return}
-if(cur.i>=cur.list.length){box.innerHTML=`<div class="qcard"><p class="score">${cur.mock?'模擬考結束':'這組做完了'}：答對 ${cur.score} / ${cur.list.length}${cur.mock?`，得分 ${cur.score*3} / 120`:''}</p><div class="qnav"><button type="button" data-act="again">再來一組</button><button type="button" class="ghost" data-act="wrong">看錯題</button></div></div>`;
-box.querySelector('[data-act=again]').onclick=()=>start(cur.f,cur.mock);box.querySelector('[data-act=wrong]').onclick=()=>start('wrong');progress();return}
-const qi=cur.list[cur.i],q=Qs[qi],opts=shuffle(q[2]);
-box.innerHTML=`<div class="qcard"><div class="qmeta"><span>${o.label(q[0])} · 第 ${cur.i+1} / ${cur.list.length} 題</span><span>${cur.mock?`目前得分 ${cur.score*3}`:`答對 ${cur.score} / ${cur.done}`}</span></div>
+const stat=document.createElement('div');stat.className='qstat';P('qbox').before(stat);
+let f=st.cf&&(st.cf==='mock'||filters.some(x=>x[0]===st.cf))?st.cf:'all',view='quiz',rv='all',gridOpen=false,drawn=false;
+const S=()=>st.ses[f];
+const isCh=k=>k!=='all'&&k!=='wrong'&&k!=='mock';
+const ids=k=>{let r=Qs.map((q,i)=>i);if(k==='wrong')r=r.filter(i=>st.a[i]===0);else if(isCh(k))r=r.filter(i=>String(Qs[i][0])===k);return r};
+const cnt=r=>{let d=0,ok=0;r.forEach(i=>{if(st.a[i]!=null){d++;if(st.a[i]===1)ok++}});return{n:r.length,d,ok,no:d-ok}};
+const fname=k=>k==='mock'?'模擬考':k==='wrong'?'錯題本':k==='all'?'全部題目':o.label(k);
+function pick(k){const r=ids(k);return shuffle(r.filter(i=>st.a[i]==null)).concat(shuffle(r.filter(i=>st.a[i]!=null)))}
+function fresh(k){st.ses[k]={list:k==='mock'?shuffle(Qs.map((q,i)=>i)).slice(0,40):pick(k),i:0,ans:{},seed:Math.floor(Math.random()*1e9)}}
+const valid=s=>s&&Array.isArray(s.list)&&s.list.every(i=>Qs[i])&&s.ans&&typeof s.i==='number';
+function ord(qi){let x=(S().seed^Math.imul(qi+1,2654435761))>>>0;const r=()=>(x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296;const a=Qs[qi][2].slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const sc=s=>{let ok=0,n=0;for(const k in s.ans){if(!Qs[k])continue;n++;if(s.ans[k]===Qs[k][2][0])ok++}return[ok,n]};
+function start(k,again){f=String(k);st.cf=f;if(again||!valid(st.ses[f]))fresh(f);save();view='quiz';draw()}
+function draw(focusNext){drawn=true;drawFilters();drawStat();view==='review'?review():show(focusNext);progress()}
+function drawFilters(){P('filters').innerHTML=filters.map(([k,l])=>{const c=cnt(ids(k));return`<button type="button" class="chip" data-f="${k}" aria-pressed="${f===k}">${l} ${k==='wrong'?`(${c.n})`:`${c.d}/${c.n}`}</button>`}).join('');
+const m=st.ses.mock;P('mock').textContent=valid(m)&&m.i<m.list.length&&Object.keys(m.ans).length?`繼續模擬考（已做 ${Object.keys(m.ans).length} / ${m.list.length}）`:'開始模擬考 40 題'}
+function drawStat(){let t;
+if(f==='mock'){const s=S(),[ok,n]=sc(s);t=`<b>模擬考</b><span>已做 ${n} / ${s.list.length}</span><span class="ok">答對 ${ok}</span><span class="no">答錯 ${n-ok}</span>`}
+else{const c=cnt(ids(f));t=f==='wrong'?`<b>錯題本</b><span>目前還有 ${c.n} 題錯題</span>`:`<b>${fname(f)}</b><span>已做 ${c.d} / ${c.n}</span><span class="ok">答對 ${c.ok}</span><span class="no">答錯 ${c.no}</span>`}
+stat.innerHTML=t+`<span class="qsb"><button type="button" class="ghost" data-act="view">${view==='review'?'回到作答':'看對錯紀錄'}</button><button type="button" class="ghost" data-act="redo">${isCh(f)?'清除本章紀錄':f==='mock'?'重新抽一份':'重新開始這組'}</button></span>`;
+stat.querySelector('[data-act=view]').onclick=()=>{view=view==='review'?'quiz':'review';draw()};
+stat.querySelector('[data-act=redo]').onclick=()=>{if(isCh(f)){if(!confirm(`清除 ${fname(f)} 的作答紀錄並重新開始？`))return;ids(f).forEach(i=>{delete st.a[i];delete st.c[i]})}start(f,true)}}
+function grid(s){return`<details class="qgrid"${gridOpen?' open':''}><summary>題目總覽（綠＝答對、紅＝答錯，點數字可跳題）</summary><div>${s.list.map((qi,j)=>{const m=s.ans[qi];return`<button type="button" data-j="${j}" class="${m==null?'':m===Qs[qi][2][0]?'r':'w'}"${j===s.i?' aria-current="true"':''}>${j+1}</button>`}).join('')}</div></details>`}
+function wireGrid(box,s){const g=box.querySelector('.qgrid');if(!g)return;g.ontoggle=()=>{gridOpen=g.open};g.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.j;save();show()})}
+function show(focusNext){const box=P('qbox'),s=S();if(!s.list.length){box.innerHTML=`<div class="qcard"><p>${f==='wrong'?'錯題本是空的，代表你目前都答對了。':'這裡沒有題目。'}</p></div>`;return}
+const[ok,n]=sc(s);
+if(s.i>=s.list.length){const left=s.list.length-n;box.innerHTML=`<div class="qcard"><p class="score">${f==='mock'?'模擬考結束':'這組做完了'}：答對 ${ok} / ${s.list.length}${f==='mock'?`，得分 ${ok*3} / 120`:''}</p>${left?`<p class="note">還有 ${left} 題沒作答，可以從下面的題目總覽點回去做。</p>`:''}<div class="qnav"><button type="button" data-act="again">再來一組</button><button type="button" class="ghost" data-act="rev">看對錯紀錄</button><button type="button" class="ghost" data-act="wrong">練習錯題</button></div>${grid(s)}</div>`;
+box.querySelector('[data-act=again]').onclick=()=>start(f,true);box.querySelector('[data-act=rev]').onclick=()=>{view='review';draw()};box.querySelector('[data-act=wrong]').onclick=()=>start('wrong',true);wireGrid(box,s);return}
+const qi=s.list[s.i],q=Qs[qi],opts=ord(qi),mine=s.ans[qi];
+box.innerHTML=`<div class="qcard"><div class="qmeta"><span>${o.label(q[0])} · 第 ${s.i+1} / ${s.list.length} 題</span><span>${f==='mock'?`目前得分 ${ok*3}`:`答對 ${ok} / ${n}`}</span></div>
 <div class="qtext">${esc(q[1])}</div><div class="opts">${opts.map((x,k)=>`<button type="button" data-o="${esc(x)}"><b>${'ABCD'[k]}.</b><span>${esc(x)}</span></button>`).join('')}</div>
-<div class="expl"></div><div class="qnav"><button type="button" data-act="next" hidden>下一題</button></div></div>`;
-box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(box,b,q,qi))}
-function answer(box,b,q,qi){const ok=b.dataset.o===q[2][0];box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===q[2][0])x.classList.add('right')});if(!ok)b.classList.add('wrong');
-cur.done++;if(ok)cur.score++;st.a[qi]=ok?1:0;sto.set(st);
-const e=box.querySelector('.expl');e.innerHTML=`<strong class="${ok?'ok':'no'}">${ok?'答對了！':'答錯了。'}</strong> 正解：${esc(q[2][0])}`+fmtExpl(q,b.dataset.o);e.classList.add('show');
-const n=box.querySelector('[data-act=next]');n.hidden=false;n.onclick=()=>{cur.i++;show()};n.focus();drawFilters();progress()}
-function progress(){P('chaps').innerHTML=o.chs.map(c=>{const ids=Qs.map((q,i)=>i).filter(i=>Qs[i][0]===c),ok=ids.filter(i=>st.a[i]===1).length;return`<a href="${o.href(c)}"><b>${o.label(c)} ${o.names[c]}</b><small>答對 ${ok} / ${ids.length} 題</small><div class="bar"><i style="width:${ok/ids.length*100}%"></i></div></a>`}).join('')}
+<div class="expl"></div><div class="qnav"><button type="button" class="ghost" data-act="prev"${s.i?'':' hidden'}>上一題</button><button type="button" data-act="next" hidden>下一題</button></div>${grid(s)}</div>`;
+box.querySelector('[data-act=prev]').onclick=()=>{s.i--;save();show()};
+const nx=box.querySelector('[data-act=next]');nx.onclick=()=>{s.i++;save();show()};
+wireGrid(box,s);
+if(mine!=null){const good=mine===q[2][0];box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.dataset.o===q[2][0])x.classList.add('right');else if(x.dataset.o===mine)x.classList.add('wrong')});
+const e=box.querySelector('.expl');e.innerHTML=`<strong class="${good?'ok':'no'}">${good?'答對了！':'答錯了。'}</strong> 正解：${esc(q[2][0])}`+fmtExpl(q,mine);e.classList.add('show');nx.hidden=false;if(focusNext)nx.focus()}
+else box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(qi,b.dataset.o))}
+function answer(qi,ch){const ok=ch===Qs[qi][2][0];S().ans[qi]=ch;st.a[qi]=ok?1:0;st.c[qi]=ch;save();draw(true)}
+function review(){const box=P('qbox'),s=S(),mk=f==='mock';
+const all=(mk?s.list.filter(i=>s.ans[i]!=null):ids(f).filter(i=>st.a[i]!=null)).sort((a,b)=>a-b);
+const mineOf=i=>mk?s.ans[i]:st.c[i],okOf=i=>mk?s.ans[i]===Qs[i][2][0]:st.a[i]===1;
+const nOk=all.filter(okOf).length,list=all.filter(i=>rv==='all'||(rv==='right')===okOf(i));
+box.innerHTML=`<div class="qcard"><div class="qmeta"><span>對錯紀錄 · ${fname(f)}</span><span>答對 ${nOk} · 答錯 ${all.length-nOk}</span></div>
+<div class="qhead">${[['all',`全部 (${all.length})`],['wrong',`答錯 (${all.length-nOk})`],['right',`答對 (${nOk})`]].map(([k,l])=>`<button type="button" class="chip" data-rv="${k}" aria-pressed="${rv===k}">${l}</button>`).join('')}</div>
+${list.length?`<div class="rvl">${list.map(i=>`<details class="rv ${okOf(i)?'ok':'no'}" data-i="${i}"><summary><b>${okOf(i)?'✓':'✗'}</b><span><small>${o.label(Qs[i][0])}</small> ${esc(Qs[i][1])}</span></summary><div class="expl show"></div></details>`).join('')}</div>`:`<p class="note">${all.length?'這一類目前沒有題目。':'這組還沒有作答紀錄。'}</p>`}
+<div class="qnav"><button type="button" data-act="back">回到作答</button>${all.length-nOk&&!mk?'<button type="button" class="ghost" data-act="wrong">練習錯題</button>':''}</div></div>`;
+box.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{rv=b.dataset.rv;review()});
+box.querySelector('[data-act=back]').onclick=()=>{view='quiz';draw()};
+const w=box.querySelector('[data-act=wrong]');if(w)w.onclick=()=>start('wrong',true);
+box.querySelectorAll('details.rv').forEach(d=>d.ontoggle=()=>{const e=d.querySelector('.expl');if(!d.open||e.innerHTML)return;const i=+d.dataset.i,q=Qs[i],m=mineOf(i);
+e.innerHTML=`<p>你的答案：${m!=null?esc(m):'（舊紀錄沒有存你選了哪個）'}</p><p><strong class="ok">正解：${esc(q[2][0])}</strong></p>`+fmtExpl(q,m)})}
+function progress(){P('chaps').innerHTML=o.chs.map(c=>{const r=cnt(ids(String(c)));return`<a href="${o.href(c)}"><b>${o.label(c)} ${o.names[c]}</b><small>已做 ${r.d} / ${r.n} · 對 ${r.ok} · 錯 ${r.no}</small><div class="bar"><i style="width:${r.ok/r.n*100}%"></i><i class="no" style="width:${r.no/r.n*100}%"></i></div></a>`}).join('')}
 P('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)start(b.dataset.f)});
-P('mock').onclick=()=>start('all',true);
-P('reset').onclick=()=>{st={a:{}};sto.set(st);start(cur.f==='wrong'?'all':cur.f);progress()};
+P('mock').onclick=()=>start('mock');
+P('reset').onclick=()=>{if(!confirm('清除這一科全部的作答紀錄？'))return;st={a:{},c:{},ses:{}};start('all',true)};
 progress();
-return{start,ensure(){if(!cur.list.length)start(cur.f)}}}
+return{start,ensure(){if(!drawn)start(f)}}}
 const orQ=makeQuiz({Q,key:'orq',pre:'',chs:[10,11,12,13,15],label:c=>'Ch'+c,href:c=>'#ch'+c,names:{10:'Inventory Models',11:'Waiting Line Models',12:'Simulation',13:'Decision Analysis',15:'Forecasting'}});
 const mkQ=makeQuiz({Q:MQ,key:'mkq',pre:'mk',chs:['W7','W11','W13','W14'],label:c=>c,href:c=>'#mk-'+c.toLowerCase(),names:{W7:'Segments & Targets',W11:'Value & Positioning',W13:'Products',W14:'Services'}});
 const obQ=makeQuiz({Q:OQ,key:'obq',pre:'ob',chs:[1,2,3,4,5,6,7,9,11,12,14,16,17],label:c=>'Ch'+c,href:c=>'#ob-'+c,names:{1:'What Is OB',2:'Diversity',3:'Attitudes & Job Satisfaction',4:'Emotions & Moods',5:'Personality & Values',6:'Perception & Decisions',7:'Motivation',9:'Groups',11:'Communication',12:'Leadership',14:'Conflict & Negotiation',16:'Organizational Culture',17:'Change & Stress'}});
