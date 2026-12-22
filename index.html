@@ -163,7 +163,7 @@ $$P(s_i\mid I)=\frac{P(I\mid s_i)\,P(s_i)}{\sum_j P(I\mid s_j)\,P(s_j)}$$
 <div class="box" style="margin-top:22px">
 <h3>建議複習順序（剩約 6 天）</h3>
 <ol>
-<li>先讀每章「重點」+ 跑一次例題計算器，確認自己算得出例題的答案（Ch11–15 的數字已換過，跟課本不同）。</li>
+<li>先讀每章「重點」+ 跑一次例題計算器，確認自己算得出課本數字。</li>
 <li>每章做完練習題，答錯的會自動進「錯題」。</li>
 <li>考前兩天做「模擬考 40 題」，再刷錯題。</li>
 <li>考前一晚看<a href="#sheet">考卷公式（無名稱）</a>：每條都要說得出是什麼，再用<a href="#formulas">有名稱的對照表</a>對答案。</li>
@@ -474,10 +474,10 @@ $$\frac{dTC}{dQ}=\frac{C_h}{2}-\frac{DC_o}{Q^2}=0\;\Rightarrow\;Q^*=\sqrt{\frac{
 <div class="box">
 <h3>Burger Dome：先把題目換成 λ 和 μ</h3>
 <ol class="step">
-<li><b>λ（到達率）：</b>每小時來 24 人 → 換成每分鐘：24 ÷ 60 = <b>0.4 人／分鐘</b></li>
-<li><b>μ（服務率）：</b>每小時能服務 30 人 → 30 ÷ 60 = <b>0.5 人／分鐘</b>（平均服務一人 1/μ = 1 ÷ 0.5 = 2 分鐘）</li>
-<li><b>1 分鐘內沒人來的機率：</b>Poisson P(0) = λ⁰e^(−λ)/0! = e^(−0.4) = <b>0.6703</b>（計算機：0.4，按 ±，再按 eˣ）</li>
-<li><b>3 分鐘內服務完的機率：</b>指數分配 1 − e^(−μt) = 1 − e^(−0.5 × 3) = 1 − 0.2231 = <b>0.7769</b></li>
+<li><b>λ（到達率）：</b>每小時來 45 人 → 換成每分鐘：45 ÷ 60 = <b>0.75 人／分鐘</b></li>
+<li><b>μ（服務率）：</b>每小時能服務 60 人 → 60 ÷ 60 = <b>1 人／分鐘</b>（平均服務一人 1/μ = 1 分鐘）</li>
+<li><b>1 分鐘內沒人來的機率：</b>Poisson P(0) = λ⁰e^(−λ)/0! = e^(−0.75) = <b>0.4724</b>（計算機：0.75，按 ±，再按 eˣ）</li>
+<li><b>2 分鐘內服務完的機率：</b>指數分配 1 − e^(−μt) = 1 − e^(−1 × 2) = 1 − 0.1353 = <b>0.8647</b></li>
 </ol>
 </div>
 </div>
@@ -488,17 +488,17 @@ $$L=L_q+\frac{\lambda}{\mu}\qquad W_q=\frac{L_q}{\lambda}\qquad W=W_q+\frac1\mu$
 $$P_w=\frac{\lambda}{\mu}\qquad P_n=\Big(\frac{\lambda}{\mu}\Big)^nP_0$$
 <p>λ/μ 叫 <strong>utilization factor</strong>（server 忙碌機率）。必須 <strong>λ &lt; μ</strong>，否則隊伍無限變長。</p>
 <div class="box">
-<h3>Burger Dome M/M/1（一步一步，λ = 0.4、μ = 0.5）</h3>
+<h3>Burger Dome M/M/1（一步一步，λ = 0.75、μ = 1）</h3>
 <ol class="step">
-<li><b>先檢查能不能用：</b>λ = 0.4 &lt; μ = 0.5，OK（不然隊伍會無限長）</li>
-<li><b>P0（店裡沒人的機率）</b> = 1 − λ/μ = 1 − 0.8 = <b>0.2</b></li>
-<li><b>Lq（平均幾人在排隊）</b> = λ² ÷ [μ(μ − λ)] = 0.16 ÷ (0.5 × 0.1) = <b>3.2 人</b></li>
-<li><b>L（店裡平均幾人，含正在點餐的）</b> = Lq + λ/μ = 3.2 + 0.8 = <b>4 人</b></li>
-<li><b>Wq（平均排多久）</b> = Lq ÷ λ = 3.2 ÷ 0.4 = <b>8 分鐘</b></li>
-<li><b>W（從到達到離開共多久）</b> = Wq + 1/μ = 8 + 2 = <b>10 分鐘</b></li>
-<li><b>Pw（來了要排隊的機率）</b> = λ/μ = 0.4 ÷ 0.5 = <b>0.8</b></li>
+<li><b>先檢查能不能用：</b>λ = 0.75 &lt; μ = 1，OK（不然隊伍會無限長）</li>
+<li><b>P0（店裡沒人的機率）</b> = 1 − λ/μ = 1 − 0.75 = <b>0.25</b></li>
+<li><b>Lq（平均幾人在排隊）</b> = λ² ÷ [μ(μ − λ)] = 0.5625 ÷ (1 × 0.25) = <b>2.25 人</b></li>
+<li><b>L（店裡平均幾人，含正在點餐的）</b> = Lq + λ/μ = 2.25 + 0.75 = <b>3 人</b></li>
+<li><b>Wq（平均排多久）</b> = Lq ÷ λ = 2.25 ÷ 0.75 = <b>3 分鐘</b></li>
+<li><b>W（從到達到離開共多久）</b> = Wq + 1/μ = 3 + 1 = <b>4 分鐘</b></li>
+<li><b>Pw（來了要排隊的機率）</b> = λ/μ = <b>0.75</b></li>
 </ol>
-<p class="note"><b>這題告訴你：</b>80% 的客人要排隊，平均排 8 分鐘。如果把服務加快到 μ = 0.8：λ/μ = 0.5 → P0 = 0.5、Lq = 0.16 ÷ (0.8 × 0.4) = 0.5、L = 0.5 + 0.5 = 1、Wq = 0.5 ÷ 0.4 = 1.25 分、W = 1.25 + 1.25 = 2.5 分、Pw = 0.5。等待時間大幅下降。</p>
+<p class="note"><b>這題告訴你：</b>75% 的客人要排隊，平均排 3 分鐘。如果把服務加快到 μ = 1.25：λ/μ = 0.6 → P0 = 0.40、Lq = 0.5625 ÷ (1.25 × 0.5) = 0.9、L = 0.9 + 0.6 = 1.5、Wq = 0.9 ÷ 0.75 = 1.2 分、W = 1.2 + 0.8 = 2.0 分、Pw = 0.6。等待時間大幅下降。</p>
 </div>
 </div>
 </div>
@@ -512,14 +512,14 @@ $$P_w=\frac{1}{k!}\Big(\frac{\lambda}{\mu}\Big)^k\Big(\frac{k\mu}{k\mu-\lambda}\
 <div class="box">
 <h3>Burger Dome 兩個 server（一步一步）</h3>
 <ol class="step">
-<li><b>檢查：</b>λ = 0.4 &lt; kμ = 2 × 0.5 = 1，OK</li>
-<li><b>P0：</b>分母第一部分 = Σ (λ/μ)ⁿ/n!（n = 0 到 1）= 1 + 0.8 = 1.8<br>第二部分 = (0.8²/2!) × [2 × 0.5 ÷ (1 − 0.4)] = 0.32 × 1.6667 = 0.5333<br>P0 = 1 ÷ (1.8 + 0.5333) = 1 ÷ 2.3333 = <b>0.4286</b>（考試通常直接查表）</li>
-<li><b>Lq</b> = 0.1524（算法見下方「逐步例題：M/M/2 的 Lq」）</li>
-<li><b>L</b> = Lq + λ/μ = 0.1524 + 0.8 = <b>0.9524</b></li>
-<li><b>Wq</b> = Lq ÷ λ = 0.1524 ÷ 0.4 = <b>0.381 分</b>；<b>W</b> = 0.381 + 2 = <b>2.381 分</b></li>
-<li><b>Pw</b> = (1/2!) × 0.8² × 1.6667 × 0.4286 = 0.5 × 0.64 × 1.6667 × 0.4286 = <b>0.2286</b></li>
+<li><b>檢查：</b>λ = 0.75 &lt; kμ = 2 × 1 = 2，OK</li>
+<li><b>P0：</b>分母第一部分 = Σ (λ/μ)ⁿ/n!（n = 0 到 1）= 1 + 0.75 = 1.75<br>第二部分 = (0.75²/2!) × [2 × 1 ÷ (2 − 0.75)] = 0.28125 × 1.6 = 0.45<br>P0 = 1 ÷ (1.75 + 0.45) = 1 ÷ 2.2 = <b>0.4545</b>（考試通常直接查表）</li>
+<li><b>Lq</b> = 0.1227（算法見下方「逐步例題：M/M/2 的 Lq」）</li>
+<li><b>L</b> = Lq + λ/μ = 0.1227 + 0.75 = <b>0.8727</b></li>
+<li><b>Wq</b> = Lq ÷ λ = 0.1227 ÷ 0.75 = <b>0.1636 分</b>；<b>W</b> = 0.1636 + 1 = <b>1.1636 分</b></li>
+<li><b>Pw</b> = (1/2!) × 0.75² × 1.6 × 0.4545 = 0.5 × 0.5625 × 1.6 × 0.4545 = <b>0.2045</b></li>
 </ol>
-<p class="note"><b>這題告訴你：</b>加開一個櫃台，排隊機率從 80% 掉到約 23%，平均排隊從 8 分鐘降到 0.38 分鐘。</p>
+<p class="note"><b>這題告訴你：</b>加開一個櫃台，排隊機率從 75% 掉到約 20%，平均排隊從 3 分鐘降到 0.16 分鐘。</p>
 </div>
 </div>
 <div>
@@ -529,10 +529,10 @@ $$P_w=\frac{1}{k!}\Big(\frac{\lambda}{\mu}\Big)^k\Big(\frac{k\mu}{k\mu-\lambda}\
 <h3>Murphy's Foodliner（用 Little 公式，一步一步）</h3>
 <p><b>情境：</b>服務時間不是指數分配，所以 M/M/1 公式不能用，但 Little's flow equations 一定能用。</p>
 <ol class="step">
-<li><b>已知：</b>λ = 0.30 人／分、μ = 0.40 人／分 → 平均服務時間 1/μ = 1 ÷ 0.4 = 2.5 分；實際測得 W = 6.5 分</li>
-<li><b>Wq：</b>總停留時間扣掉服務時間 → Wq = W − 1/μ = 6.5 − 2.5 = <b>4 分</b></li>
-<li><b>L：</b>L = λW = 0.30 × 6.5 = <b>1.95 人</b></li>
-<li><b>Lq：</b>Lq = λWq = 0.30 × 4 = <b>1.2 人</b></li>
+<li><b>已知：</b>λ = 0.40 人／分、μ = 0.50 人／分 → 平均服務時間 1/μ = 1 ÷ 0.5 = 2 分；實際測得 W = 4.5 分</li>
+<li><b>Wq：</b>總停留時間扣掉服務時間 → Wq = W − 1/μ = 4.5 − 2 = <b>2.5 分</b></li>
+<li><b>L：</b>L = λW = 0.40 × 4.5 = <b>1.8 人</b></li>
+<li><b>Lq：</b>Lq = λWq = 0.40 × 2.5 = <b>1.0 人</b></li>
 </ol>
 </div>
 <h3>11.5 Economic analysis</h3>
@@ -541,11 +541,11 @@ $$TC=c_wL+c_sk$$
 <div class="box">
 <h3>Burger Dome 開幾個櫃台最省？（一步一步）</h3>
 <ol class="step">
-<li><b>兩種成本：</b>cw = 每位客人在店裡每小時的等候成本 $12；cs = 每個櫃台每小時 $18</li>
+<li><b>兩種成本：</b>cw = 每位客人在店裡每小時的等候成本 $15；cs = 每個櫃台每小時 $10</li>
 <li><b>公式：</b>TC = cw × L + cs × k（L 用「系統內人數」，因為客人在點餐時也算在「花時間」）</li>
-<li><b>一個櫃台：</b>L = 4 → TC = 12 × 4 + 18 × 1 = 48 + 18 = <b>$66／小時</b></li>
-<li><b>兩個櫃台：</b>L = 0.9524 → TC = 12 × 0.9524 + 18 × 2 = 11.43 + 36 = <b>$47.43／小時</b></li>
-<li><b>結論：</b>兩個櫃台比較便宜（多付 $18 薪水，但省下約 $36.57 的等候成本）</li>
+<li><b>一個櫃台：</b>L = 3 → TC = 15 × 3 + 10 × 1 = 45 + 10 = <b>$55／小時</b></li>
+<li><b>兩個櫃台：</b>L = 0.8727 → TC = 15 × 0.8727 + 10 × 2 = 13.09 + 20 = <b>$33.09／小時</b></li>
+<li><b>結論：</b>兩個櫃台比較便宜（多付 $10 薪水，但省下 $32 的等候成本）</li>
 </ol>
 </div>
 <h3>11.6 Kendall's notation A/B/k</h3>
@@ -555,11 +555,11 @@ $$TC=c_wL+c_sk$$
 <div class="calc">
 <h3>計算器：M/M/k + 經濟分析</h3>
 <div class="fields">
-<div><label for="i11l">λ 到達率</label><input id="i11l" type="number" value="0.4" step="any"></div>
-<div><label for="i11m">μ 每個 server 服務率</label><input id="i11m" type="number" value="0.5" step="any"></div>
+<div><label for="i11l">λ 到達率</label><input id="i11l" type="number" value="0.75" step="any"></div>
+<div><label for="i11m">μ 每個 server 服務率</label><input id="i11m" type="number" value="1" step="any"></div>
 <div><label for="i11k">k server 數</label><input id="i11k" type="number" value="2" min="1"></div>
-<div><label for="i11cw">cw 等候成本</label><input id="i11cw" type="number" value="12" step="any"></div>
-<div><label for="i11cs">cs 服務成本</label><input id="i11cs" type="number" value="18" step="any"></div>
+<div><label for="i11cw">cw 等候成本</label><input id="i11cw" type="number" value="15" step="any"></div>
+<div><label for="i11cs">cs 服務成本</label><input id="i11cs" type="number" value="10" step="any"></div>
 </div>
 <div class="out" id="o11"></div>
 </div>
@@ -579,32 +579,32 @@ $$TC=c_wL+c_sk$$
 <h3>為什麼 λ 要小於 μ</h3>
 <p>M/M/1 的 \(L_q=\dfrac{\rho^2}{1-\rho}\)（ρ = λ/μ）。utilization 越接近 1，隊伍爆炸性變長：</p>
 <div class="hist" id="rhoBars"></div>
-<p class="note">ρ = 0.5 → 0.5、0.8 → 3.2、0.9 → 8.1、0.95 → 18.05</p>
+<p class="note">ρ = 0.5 → 0.5、0.75 → 2.25、0.9 → 8.1、0.95 → 18.05</p>
 <h3>Pn 與「超過 k 人」的機率</h3>
-<p>Burger Dome（ρ = 0.8）：P0 = 0.2、P1 = 0.16、P2 = 0.128、P3 = 0.1024。</p>
-<p>P(n ≤ 3) = 0.5904；P(n &gt; 3) = 1 − 0.5904 = 0.4096 = ρ<sup>4</sup>。一般 M/M/1：<b>P(n &gt; k) = ρ<sup>k+1</sup></b>。</p>
+<p>Burger Dome（ρ = 0.75）：P0 = 0.25、P1 = 0.1875、P2 = 0.1406、P3 = 0.1055。</p>
+<p>P(n ≤ 3) = 0.6836；P(n &gt; 3) = 1 − 0.6836 = 0.3164 = ρ<sup>4</sup>。一般 M/M/1：<b>P(n &gt; k) = ρ<sup>k+1</sup></b>。</p>
 <h3>Poisson 與 exponential 練習</h3>
-<p>λ = 0.4/min：P(0) = 0.6703、P(1) = 0.2681、P(2) = 0.0536、P(x ≥ 3) = 1 − 0.9921 = 0.0079。</p>
-<p>μ = 0.5/min：P(服務 ≤ 1 min) = 0.3935、≤ 2 min = 0.6321、≤ 3 min = 0.7769。</p>
+<p>λ = 0.75/min：P(0) = 0.4724、P(1) = 0.3543、P(2) = 0.1329、P(x ≥ 3) = 1 − 0.9596 = 0.0404。</p>
+<p>μ = 1/min：P(服務 ≤ 0.5 min) = 0.3935、≤ 1 min = 0.6321、≤ 2 min = 0.8647。</p>
 </div>
 <div class="box">
 <h3>逐步例題：M/M/2 的 Lq</h3>
-<p>λ = 0.4、μ = 0.5、k = 2 → λ/μ = 0.8，查表 P0 = 0.4286。</p>
+<p>λ = 0.75、μ = 1、k = 2 → λ/μ = 0.75，查表 P0 = 0.4545。</p>
 <ol class="step">
-<li>分子：(λ/μ)<sup>k</sup>λμ = 0.8² × 0.4 × 0.5 = 0.128</li>
-<li>分母：(k − 1)!(kμ − λ)² = 1! × (1 − 0.4)² = 0.36</li>
-<li>Lq = 0.128/0.36 × 0.4286 = <b>0.1524</b></li>
-<li>L = Lq + λ/μ = 0.9524；Wq = Lq/λ = 0.381；W = Wq + 1/μ = 2.381</li>
+<li>分子：(λ/μ)<sup>k</sup>λμ = 0.75² × 0.75 × 1 = 0.4219</li>
+<li>分母：(k − 1)!(kμ − λ)² = 1! × (2 − 0.75)² = 1.5625</li>
+<li>Lq = 0.4219/1.5625 × 0.4545 = <b>0.1227</b></li>
+<li>L = Lq + λ/μ = 0.8727；Wq = Lq/λ = 0.1636；W = Wq + 1/μ = 1.1636</li>
 </ol>
 <h3>那三個 server 呢？</h3>
-<p>k = 3：P0 = 0.4472、Lq = 0.0189、L = 0.8189。TC = 12(0.8189) + 18(3) = <b>$63.83</b>，比兩個 server 的 $47.43 高 → <b>兩個最便宜</b>。這就是 Figure 11.4：service cost 一直上升、waiting cost 一直下降，總成本 U 形。</p>
+<p>k = 3：P0 = 0.4706、Lq = 0.0147、L = 0.7647。TC = 15(0.7647) + 10(3) = <b>$41.47</b>，比兩個 server 的 $33.09 高 → <b>兩個最便宜</b>。這就是 Figure 11.4：service cost 一直上升、waiting cost 一直下降，總成本 U 形。</p>
 </div>
 </div>
 <div class="box red">
 <h3>Ch11 考試陷阱</h3>
 <ul>
-<li>λ、μ 時間單位要一致：「每小時 24 人」換成每分鐘 = 0.4。</li>
-<li>μ 是「服務率」，平均服務時間是 1/μ。題目給「平均服務 4 分鐘」→ μ = 0.25/min。</li>
+<li>λ、μ 時間單位要一致：「每小時 45 人」換成每分鐘 = 0.75。</li>
+<li>μ 是「服務率」，平均服務時間是 1/μ。題目給「平均服務 2 分鐘」→ μ = 0.5/min。</li>
 <li>Pw = λ/μ <strong>只適用單一 server</strong>；多 server 要用 M/M/k 的 Pw 公式。</li>
 <li>多 server 的穩定條件是 λ &lt; kμ，λ/μ 可以大於 1（例如 λ/μ = 1.2 配 k = 2）。</li>
 <li>經濟分析的等候成本用 <b>L</b>（系統內人數），不是 Lq。</li>
@@ -619,43 +619,43 @@ $$TC=c_wL+c_sk$$
 <!-- CH12 -->
 <section data-view="ch12" class="band"><div class="wrap">
 <h2>Ch12 Simulation <span class="tag">唯一考 Excel</span></h2>
-<p><a href="#ch12-wait">排隊模擬的等待機率（0.62、0.09）怎麼算：從隨機數開始一步一步 →</a></p>
+<p><a href="#ch12-wait">練習題的等待機率（0.62、0.09）怎麼算：從隨機數開始一步一步 →</a></p>
 <p>Simulation 用隨機產生的輸入（random variables）跑很多次 trial，得到輸出的機率分配，用來做 <strong>risk analysis</strong>（不良結果的機率與大小）。注意：simulation <strong>不是 optimization</strong>，不保證最佳解。</p>
 <div class="grid2">
 <div>
 <h3>12.1 What-if analysis：Sanotronics</h3>
 $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
-<p>p = $279、ca = $1,200,000；cl 介於 $48–52、cp 介於 $90–120、需求 d 介於 0–32,000。</p>
+<p>p = $249、ca = $1,000,000；cl 介於 $43–47、cp 介於 $80–100、需求 d 介於 0–30,000。</p>
 <div class="scroll"><table>
 <tr><th>Scenario</th><th>cl</th><th>cp</th><th>d</th><th>Profit</th></tr>
-<tr><td>Base case</td><td>50</td><td>105</td><td>16,000</td><td>$784,000</td></tr>
-<tr><td>Worst case</td><td>52</td><td>120</td><td>0</td><td>−$1,200,000</td></tr>
-<tr><td>Best case</td><td>48</td><td>90</td><td>32,000</td><td>$3,312,000</td></tr>
+<tr><td>Base case</td><td>45</td><td>90</td><td>15,000</td><td>$710,000</td></tr>
+<tr><td>Worst case</td><td>47</td><td>100</td><td>0</td><td>−$1,000,000</td></tr>
+<tr><td>Best case</td><td>43</td><td>80</td><td>30,000</td><td>$2,780,000</td></tr>
 </table></div>
 <p>What-if 只告訴你範圍，<strong>不知道各結果的機率</strong> → 需要 simulation。</p>
 <div class="box">
 <h3>表格的利潤怎麼算（一步一步）</h3>
-<p><b>公式意思：</b>每台賺 (售價 − 人工 − 零件)，乘上賣幾台，再扣掉一次性的廣告費 $1,200,000。</p>
+<p><b>公式意思：</b>每台賺 (售價 − 人工 − 零件)，乘上賣幾台，再扣掉一次性的廣告費 $1,000,000。</p>
 <ol class="step">
-<li><b>Base case：</b>每台賺 279 − 50 − 105 = $124；× 16,000 台 = 1,984,000；− 1,200,000 = <b>$784,000</b></li>
-<li><b>Worst case：</b>每台賺 279 − 52 − 120 = $107；但需求 0 台 → 0；− 1,200,000 = <b>−$1,200,000</b></li>
-<li><b>Best case：</b>每台賺 279 − 48 − 90 = $141；× 32,000 = 4,512,000；− 1,200,000 = <b>$3,312,000</b></li>
+<li><b>Base case：</b>每台賺 249 − 45 − 90 = $114；× 15,000 台 = 1,710,000；− 1,000,000 = <b>$710,000</b></li>
+<li><b>Worst case：</b>每台賺 249 − 47 − 100 = $102；但需求 0 台 → 0；− 1,000,000 = <b>−$1,000,000</b></li>
+<li><b>Best case：</b>每台賺 249 − 43 − 80 = $126；× 30,000 = 3,780,000；− 1,000,000 = <b>$2,780,000</b></li>
 </ol>
 <h3>隨機數怎麼換成成本（一步一步）</h3>
 <ol class="step">
-<li><b>Discrete（人工成本）：</b>把機率累加成區間：48 → [0, 0.15)、49 → [0.15, 0.35)、50 → [0.35, 0.65)、51 → [0.65, 0.9)、52 → [0.9, 1)。RAND = 0.2263 落在 [0.15, 0.35) → <b>$49</b></li>
-<li><b>Uniform（零件成本）：</b>90 + (120 − 90) × RAND = 90 + 30 × 0.6130 = 90 + 18.39 = <b>$108.39</b></li>
-<li><b>Normal（需求）：</b>NORM.INV(0.7257, 16000, 4000)：0.7257 對應 z ≈ 0.6 → 16,000 + 0.6 × 4,000 ≈ <b>18,400 台</b></li>
-<li><b>這一次 trial 的利潤：</b>(279 − 49 − 108.39) × 18,400 − 1,200,000 = 121.61 × 18,400 − 1,200,000 ≈ <b>$1,037,624</b>。重複 1,000 次，就能算平均利潤和虧損機率。</li>
+<li><b>Discrete（人工成本）：</b>把機率累加成區間：43 → [0, 0.1)、44 → [0.1, 0.3)、45 → [0.3, 0.7)、46 → [0.7, 0.9)、47 → [0.9, 1)。RAND = 0.2841 落在 [0.1, 0.3) → <b>$44</b></li>
+<li><b>Uniform（零件成本）：</b>80 + (100 − 80) × RAND = 80 + 20 × 0.4576 = 80 + 9.15 = <b>$89.15</b></li>
+<li><b>Normal（需求）：</b>NORM.INV(0.6026, 15000, 4500)：0.6026 對應 z ≈ 0.26 → 15,000 + 0.26 × 4,500 ≈ <b>16,170 台</b></li>
+<li><b>這一次 trial 的利潤：</b>(249 − 44 − 89.15) × 16,170 − 1,000,000 ≈ 115.85 × 16,170 − 1,000,000 ≈ <b>$873,000</b>。重複 1,000 次，就能算平均利潤和虧損機率。</li>
 </ol>
 </div>
 <h3>12.2 用機率分配產生隨機值</h3>
 <ul>
-<li>Direct labor cost：<b>discrete</b>（48:0.15、49:0.2、50:0.3、51:0.25、52:0.1）→ 區間 [0,0.15)、[0.15,0.35)、[0.35,0.65)、[0.65,0.9)、[0.9,1.0)。RAND = 0.9342 → $52；0.2263 → $49。</li>
-<li>Parts cost：<b>uniform</b>(90,120) → 90 + 30×RAND。RAND = 0.6130 → $108.39。</li>
-<li>Demand：<b>normal</b>(16000, 4000) → NORM.INV(RAND(),16000,4000)。RAND = 0.7257 → 18,400。</li>
+<li>Direct labor cost：<b>discrete</b>（43:0.1、44:0.2、45:0.4、46:0.2、47:0.1）→ 區間 [0,0.1)、[0.1,0.3)、[0.3,0.7)、[0.7,0.9)、[0.9,1.0)。RAND = 0.9109 → $47；0.2841 → $44。</li>
+<li>Parts cost：<b>uniform</b>(80,100) → 80 + 20×RAND。RAND = 0.4576 → $89.15。</li>
+<li>Demand：<b>normal</b>(15000, 4500) → NORM.INV(RAND(),15000,4500)。RAND = 0.6026 → 16,170。</li>
 </ul>
-<p>模擬結果（跑很多次的長期值）：mean profit ≈ $785,000、std ≈ $517,000、P(loss) ≈ <strong>0.061</strong>。只跑 1000 trials 會在這附近小幅變動。P(loss) = 虧損的 trial 數 ÷ 總 trial 數，例如 1000 次有 61 次虧損 → 0.061。</p>
+<p>1000 trials 結果：mean profit ≈ $717,663、std ≈ $521,536、P(loss) ≈ <strong>0.078</strong>。P(loss) = 虧損的 trial 數 ÷ 總 trial 數，例如 1000 次有 78 次虧損 → 0.078。</p>
 </div>
 <div class="box">
 <h3>Excel 函數一定要會</h3>
@@ -671,10 +671,10 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <tr><td>直方圖次數</td><td><code>=FREQUENCY(E22:E1021,J23:J41)</code></td></tr>
 <tr><td>重算一次</td><td>按 <b>F9</b></td></tr>
 <tr><td>Butler 銷售量</td><td><code>=MIN(D,Q)</code></td></tr>
-<tr><td>Butler holding cost</td><td><code>=IF(Q&gt;D,(Q-D)*12,0)</code></td></tr>
-<tr><td>Butler shortage cost</td><td><code>=IF(D&gt;Q,(D-Q)*25,0)</code></td></tr>
+<tr><td>Butler holding cost</td><td><code>=IF(Q&gt;D,(Q-D)*15,0)</code></td></tr>
+<tr><td>Butler shortage cost</td><td><code>=IF(D&gt;Q,(D-Q)*30,0)</code></td></tr>
 <tr><td>排隊：開始服務時間</td><td><code>=MAX(到達時間, 前一位完成時間)</code></td></tr>
-<tr><td>排隊：interarrival U(0,6)</td><td><code>=RAND()*6</code></td></tr>
+<tr><td>排隊：interarrival U(0,5)</td><td><code>=RAND()*5</code></td></tr>
 </table></div>
 <p><b>跑 1000 次 trial：Data Table</b> — 選取 A22:E1021 → Data → What-If Analysis → Data Table → <b>Column input cell</b> 填任一空白格（如 D1）→ OK。</p>
 </div>
@@ -682,29 +682,29 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <div class="grid2">
 <div>
 <h3>12.3 Inventory simulation：Butler</h3>
-<p>每台成本 $90、售價 $150 → 毛利 $60；月需求 Normal(120, 25)；每月補到 replenishment level Q。賣不完每單位 holding $12；缺貨每單位 shortage (goodwill) $25。</p>
+<p>每台成本 $75、售價 $125 → 毛利 $50；月需求 Normal(100, 20)；每月補到 replenishment level Q。賣不完每單位 holding $15；缺貨每單位 shortage (goodwill) $30。</p>
 <ul>
-<li>D ≤ Q：Net profit = 60D − 12(Q − D)</li>
-<li>D &gt; Q：Net profit = 60Q − 25(D − Q)</li>
+<li>D ≤ Q：Net profit = 50D − 15(Q − D)</li>
+<li>D &gt; Q：Net profit = 50Q − 30(D − Q)</li>
 <li><strong>Service level</strong> = 總銷售量 ÷ 總需求</li>
 </ul>
-<p>Q = 120：平均約 $6,230、service level 91.7%（最大利潤 $7,200 在 D = Q 時）。Q = 150：最高平均 <b>約 $6,700</b>、service level 98.8% → 選 150。Q 越大，利潤標準差越大、service level 越高。</p>
-<p class="note">這些平均值是模擬很多個月得到的：每個月用 <code>=NORM.INV(RAND(),120,25)</code> 產生需求，照下面的步驟算利潤，最後取平均。</p>
-<p class="note">例：Q = 120、D = 95 → 60(95) − 12(25) = $5,400。</p>
+<p>Q = 100：平均 $4276、service level 92.4%（最大利潤 $5000 在 D = Q 時）。Q = 120：最高平均 <b>$4573</b>、service level 98.1% → 選 120。Q 越大，利潤標準差越大、service level 越高。</p>
+<p class="note">這些平均值是模擬很多個月得到的：每個月用 <code>=NORM.INV(RAND(),100,20)</code> 產生需求，照下面的步驟算利潤，最後取平均。</p>
+<p class="note">例：Q = 100、D = 79 → 50(79) − 15(21) = $3635。</p>
 <div class="box">
 <h3>Butler 一個月的利潤（一步一步）</h3>
 <ol class="step">
-<li><b>每台毛利：</b>150 − 90 = $60</li>
-<li><b>情況 A：需求比庫存少（D ≤ Q）</b>，例如 Q = 120、D = 95：賣出 95 台賺 60 × 95 = 5,700；剩 120 − 95 = 25 台要付持有成本 25 × 12 = 300 → 利潤 5,700 − 300 = <b>$5,400</b></li>
-<li><b>情況 B：需求比庫存多（D &gt; Q）</b>，例如 Q = 120、D = 150：只能賣 120 台賺 60 × 120 = 7,200；缺 30 台付缺貨成本 30 × 25 = 750 → 利潤 7,200 − 750 = <b>$6,450</b></li>
-<li><b>Service level：</b>把所有月份的「賣出量」加總 ÷「需求量」加總。上面兩個月：(95 + 120) ÷ (95 + 150) = 215 ÷ 245 ≈ 87.8%</li>
+<li><b>每台毛利：</b>125 − 75 = $50</li>
+<li><b>情況 A：需求比庫存少（D ≤ Q）</b>，例如 Q = 100、D = 79：賣出 79 台賺 50 × 79 = 3,950；剩 100 − 79 = 21 台要付持有成本 21 × 15 = 315 → 利潤 3,950 − 315 = <b>$3,635</b></li>
+<li><b>情況 B：需求比庫存多（D &gt; Q）</b>，例如 Q = 100、D = 130：只能賣 100 台賺 50 × 100 = 5,000；缺 30 台付缺貨成本 30 × 30 = 900 → 利潤 5,000 − 900 = <b>$4,100</b></li>
+<li><b>Service level：</b>把所有月份的「賣出量」加總 ÷「需求量」加總。上面兩個月：(79 + 100) ÷ (79 + 130) = 179 ÷ 209 ≈ 85.6%</li>
 </ol>
 </div>
 </div>
 <div>
 <h3>12.4 Waiting line simulation：Black Sheep Scarves</h3>
 <p>Sanotronics 與 Butler 是 <strong>static</strong>（trial 互相獨立）；排隊是 <strong>dynamic</strong>（狀態隨時間演變），以事件順序推進叫 <strong>discrete-event simulation</strong>。</p>
-<p>Interarrival U(0,6) 分、inspection time Normal(2.4, 0.4)。</p>
+<p>Interarrival U(0,5) 分、inspection time Normal(2, 0.5)。</p>
 <ol class="step">
 <li>Arrival(i) = Arrival(i−1) + IAT</li>
 <li>Start(i) = MAX(Arrival(i), Completion(i−1))</li>
@@ -712,7 +712,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li>Completion(i) = Start(i) + ST</li>
 <li>System time(i) = Completion(i) − Arrival(i)</li>
 </ol>
-<p>前 100 件當 <strong>startup (warm-up) period</strong> 排除（避開 transient）。一個 inspector：P(wait) ≈ 0.62、平均等 1.78 分（超過 1 分鐘標準）、utilization ≈ 0.80；兩個 inspector：P(wait) ≈ 0.09、平均等 0.08 分。這些是模擬跑出來的，<a href="#ch12-wait">看怎麼來的 →</a></p>
+<p>前 100 件當 <strong>startup (warm-up) period</strong> 排除（避開 transient）。一個 inspector：P(wait) = 0.59、平均等 1.21 分（超過 1 分鐘標準）、utilization 0.7829；兩個 inspector：P(wait) = 0.0967、平均等 0.07 分。這些是模擬跑出來的，算法<a href="#ch12-wait">看練習題版本的一步一步（0.62、0.09）→</a></p>
 </div>
 </div>
 <div class="box" id="ch12-wait">
@@ -785,8 +785,8 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <h3>動手跑：Sanotronics 模擬</h3>
 <div class="fields">
 <div><label for="i12n">Trials 次數</label><input id="i12n" type="number" value="1000" min="10" max="20000"></div>
-<div><label for="i12mu">需求平均</label><input id="i12mu" type="number" value="16000"></div>
-<div><label for="i12sd">需求標準差</label><input id="i12sd" type="number" value="4000"></div>
+<div><label for="i12mu">需求平均</label><input id="i12mu" type="number" value="15000"></div>
+<div><label for="i12sd">需求標準差</label><input id="i12sd" type="number" value="4500"></div>
 <div style="align-self:end"><button id="run12" type="button">再跑一次 (F9)</button></div>
 </div>
 <div class="out" id="o12"></div>
@@ -799,46 +799,46 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li>替每個 random variable 指定 probability distribution（discrete、uniform、normal…）。</li>
 <li>用 RAND() 產生每次 trial 的值，算出輸出。</li>
 <li>重複很多次 trial（Data Table），用 AVERAGE、STDEV.S、MIN、MAX、COUNTIF 整理輸出分配。</li>
-<li>改變 controllable input 再跑，比較政策（如 Butler 的 Q = 120～160）。</li>
+<li>改變 controllable input 再跑，比較政策（如 Butler 的 Q = 100～140）。</li>
 </ol>
 <div class="grid2">
 <div>
 <h3>建立 discrete 隨機數區間（Table 12.1 做法）</h3>
 <div class="scroll"><table>
 <tr><th>Cost</th><th>Prob.</th><th>Lower (A)</th><th>Upper (B)</th></tr>
-<tr><td>48</td><td>0.15</td><td>0</td><td>0.15</td></tr>
-<tr><td>49</td><td>0.2</td><td>0.15</td><td>0.35</td></tr>
-<tr><td>50</td><td>0.3</td><td>0.35</td><td>0.65</td></tr>
-<tr><td>51</td><td>0.25</td><td>0.65</td><td>0.9</td></tr>
-<tr><td>52</td><td>0.1</td><td>0.9</td><td>1.0</td></tr>
+<tr><td>43</td><td>0.1</td><td>0</td><td>0.1</td></tr>
+<tr><td>44</td><td>0.2</td><td>0.1</td><td>0.3</td></tr>
+<tr><td>45</td><td>0.4</td><td>0.3</td><td>0.7</td></tr>
+<tr><td>46</td><td>0.2</td><td>0.7</td><td>0.9</td></tr>
+<tr><td>47</td><td>0.1</td><td>0.9</td><td>1.0</td></tr>
 </table></div>
 <p>Excel 寫法：A15 = 0，B15 = D15 + A15（下限 + 機率），A16 = B15……所以下限欄就是累積機率。<code>VLOOKUP(RAND(),A15:C19,3,TRUE)</code> 的 TRUE 表示<strong>近似比對</strong>：找「≤ RAND 的最大下限」那列，第一欄必須遞增排序。</p>
-<p class="note">課本註腳：若要更精確，parts cost 可用 <code>=ROUND(90+30*RAND(),2)</code>，需求用 <code>=MAX(ROUND(NORM.INV(RAND(),16000,4000),0),0)</code> 避免負數。</p>
+<p class="note">課本註腳：若要更精確，parts cost 可用 <code>=ROUND(80+20*RAND(),2)</code>，需求用 <code>=MAX(ROUND(NORM.INV(RAND(),15000,4500),0),0)</code> 避免負數。</p>
 </div>
 <div class="box">
 <h3>手算排隊模擬（前三件 scarf）</h3>
 <div class="scroll"><table>
 <tr><th>#</th><th>IAT</th><th>Arrive</th><th>Start</th><th>Wait</th><th>ST</th><th>Done</th><th>System</th></tr>
-<tr><td>1</td><td>1.8</td><td>1.8</td><td>1.8</td><td>0</td><td>2.9</td><td>4.7</td><td>2.9</td></tr>
-<tr><td>2</td><td>1.4</td><td>3.2</td><td>4.7</td><td>1.5</td><td>2.2</td><td>6.9</td><td>3.7</td></tr>
-<tr><td>3</td><td>5.1</td><td>8.3</td><td>8.3</td><td>0</td><td>2.4</td><td>10.7</td><td>2.4</td></tr>
+<tr><td>1</td><td>1.4</td><td>1.4</td><td>1.4</td><td>0</td><td>2.3</td><td>3.7</td><td>2.3</td></tr>
+<tr><td>2</td><td>1.3</td><td>2.7</td><td>3.7</td><td>1.0</td><td>1.5</td><td>5.2</td><td>2.5</td></tr>
+<tr><td>3</td><td>4.9</td><td>7.6</td><td>7.6</td><td>0</td><td>2.2</td><td>9.8</td><td>2.2</td></tr>
 </table></div>
-<p>10 件的結果：總等待 9.0 → 平均 0.90 分；總系統時間 33.4 → 平均 3.34 分；10 件中 6 件要等；最後完成時間 29.5 分。10 件太少，不能下結論 → 跑 1000 件。</p>
-<p><b>Utilization</b> = server 忙碌時間 ÷ 總時間（一個 inspector 約 0.80；這個可以手算：平均檢查 2.4 ÷ 平均間隔 3 = 0.80）。</p>
+<p>10 件的結果：總等待 11.2 → 平均 1.12 分；總系統時間 32.1 → 平均 3.21 分；10 件中 7 件要等；最後完成時間 26.0 分。10 件太少，不能下結論 → 跑 1000 件。</p>
+<p><b>Utilization</b> = server 忙碌時間 ÷ 總時間（一個 inspector 0.7829；長期可以手算：平均檢查 2 ÷ 平均間隔 2.5 = 0.80）。</p>
 </div>
 </div>
 <div class="grid2">
 <div>
 <h3>Butler 手算練習</h3>
-<p>Q = 120，毛利 $60、holding $12、shortage $25：</p>
+<p>Q = 100，毛利 $50、holding $15、shortage $30：</p>
 <div class="scroll"><table>
 <tr><th>D</th><th>Sales</th><th>Gross</th><th>Hold</th><th>Short</th><th>Net</th></tr>
-<tr><td>95</td><td>95</td><td>5700</td><td>300</td><td>0</td><td>5400</td></tr>
-<tr><td>132</td><td>120</td><td>7200</td><td>0</td><td>300</td><td>6900</td></tr>
-<tr><td>120</td><td>120</td><td>7200</td><td>0</td><td>0</td><td>7200</td></tr>
-<tr><td>108</td><td>108</td><td>6480</td><td>144</td><td>0</td><td>6336</td></tr>
+<tr><td>79</td><td>79</td><td>3950</td><td>315</td><td>0</td><td>3635</td></tr>
+<tr><td>111</td><td>100</td><td>5000</td><td>0</td><td>330</td><td>4670</td></tr>
+<tr><td>100</td><td>100</td><td>5000</td><td>0</td><td>0</td><td>5000</td></tr>
+<tr><td>90</td><td>90</td><td>4500</td><td>150</td><td>0</td><td>4350</td></tr>
 </table></div>
-<p>這四個月的 service level = (95 + 120 + 120 + 108)/(95 + 132 + 120 + 108) = 443/455 = 97.4%。</p>
+<p>這四個月的 service level = (79 + 100 + 100 + 90)/(79 + 111 + 100 + 90) = 369/380 = 97.1%。</p>
 </div>
 <div class="box red">
 <h3>Ch12 考試陷阱</h3>
@@ -846,7 +846,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li>RAND() 是 [0, 1)：可能是 0、不會是 1；每次重算（F9 或任何編輯）都會變。</li>
 <li>NORM.INV 的引數順序：<code>NORM.INV(probability, mean, standard_dev)</code>。</li>
 <li>COUNTIF 的條件要加引號：<code>"&lt;0"</code>；機率要再除以 COUNT。</li>
-<li>區間是左閉右開：0.35 屬於 $50 的 [0.35, 0.65)。</li>
+<li>區間是左閉右開：0.3 屬於 $45 的 [0.3, 0.7)。</li>
 <li>Sanotronics、Butler 是 <b>static</b>；排隊是 <b>dynamic / discrete-event</b>。</li>
 <li>Simulation 可以處理 transient period，Ch11 公式只能算 steady state。</li>
 <li>Verification ≠ validation；simulation 不是 optimization。</li>
@@ -873,7 +873,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 </div>
 <div class="box">
 <h3>PDC 決策樹</h3>
-<div class="scroll"><svg viewBox="0 0 440 290" width="100%" style="max-width:480px;display:block;margin:0 auto" role="img" aria-label="PDC decision tree: a square decision node with three branches Small, Medium, Large, each leading to a circle chance node with branches Strong 0.75 and Weak 0.25 and payoffs">
+<div class="scroll"><svg viewBox="0 0 440 290" width="100%" style="max-width:480px;display:block;margin:0 auto" role="img" aria-label="PDC decision tree: a square decision node with three branches Small, Medium, Large, each leading to a circle chance node with branches Strong 0.8 and Weak 0.2 and payoffs">
 <g fill="none" stroke="var(--ink)" stroke-width="1.5">
 <path d="M52 145 L140 45 M52 145 L140 145 M52 145 L140 245"/>
 <path d="M156 45 L300 15 M156 45 L300 75 M156 145 L300 115 M156 145 L300 175 M156 245 L300 215 M156 245 L300 275"/>
@@ -883,8 +883,8 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <g fill="#fff" stroke="var(--ink)" stroke-width="2"><circle cx="148" cy="45" r="16"/><circle cx="148" cy="145" r="16"/><circle cx="148" cy="245" r="16"/></g>
 <g font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700"><text x="148" y="50">2</text><text x="148" y="150">3</text><text x="148" y="250">4</text></g>
 <g font-size="13" fill="var(--blue)" font-weight="700"><text x="66" y="84">Small</text><text x="72" y="139">Medium</text><text x="66" y="214">Large</text></g>
-<g font-size="12" fill="var(--mut)"><text x="190" y="17">Strong (0.75)</text><text x="196" y="80">Weak (0.25)</text><text x="190" y="117">Strong (0.75)</text><text x="196" y="180">Weak (0.25)</text><text x="190" y="217">Strong (0.75)</text><text x="196" y="280">Weak (0.25)</text></g>
-<g font-size="15" font-weight="700" fill="var(--ink)"><text x="310" y="20">9</text><text x="310" y="80">6</text><text x="310" y="120">16</text><text x="310" y="180">3</text><text x="310" y="220">22</text><text x="310" y="280">−6</text></g>
+<g font-size="12" fill="var(--mut)"><text x="190" y="17">Strong (0.8)</text><text x="196" y="80">Weak (0.2)</text><text x="190" y="117">Strong (0.8)</text><text x="196" y="180">Weak (0.2)</text><text x="190" y="217">Strong (0.8)</text><text x="196" y="280">Weak (0.2)</text></g>
+<g font-size="15" font-weight="700" fill="var(--ink)"><text x="310" y="20">8</text><text x="310" y="80">7</text><text x="310" y="120">14</text><text x="310" y="180">5</text><text x="310" y="220">20</text><text x="310" y="280">−9</text></g>
 <text x="350" y="150" font-size="12" fill="var(--mut)">payoff</text><text x="350" y="166" font-size="12" fill="var(--mut)">（百萬）</text>
 </svg></div>
 <p class="note">□ 1 = decision node；○ 2、3、4 = chance node。讀法：從左往右「先選蓋多大 → 再看需求強弱 → 得到 payoff」。</p>
@@ -895,18 +895,18 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <h3>PDC 公寓案（百萬元）</h3>
 <div class="scroll"><table>
 <tr><th>Decision</th><th>Strong s1</th><th>Weak s2</th></tr>
-<tr><td>Small d1</td><td>9</td><td>6</td></tr>
-<tr><td>Medium d2</td><td>16</td><td>3</td></tr>
-<tr><td>Large d3</td><td>22</td><td>−6</td></tr>
+<tr><td>Small d1</td><td>8</td><td>7</td></tr>
+<tr><td>Medium d2</td><td>14</td><td>5</td></tr>
+<tr><td>Large d3</td><td>20</td><td>−9</td></tr>
 </table></div>
-<p>P(s1) = 0.75、P(s2) = 0.25</p>
+<p>P(s1) = 0.8、P(s2) = 0.2</p>
 </div>
 <div>
 <h3>13.2 Without probabilities</h3>
 <ul>
-<li><b>Optimistic</b>（maximax）：各方案取最好 → 22 → <b>Large</b>。最小化問題叫 minimin。</li>
-<li><b>Conservative</b>（maximin）：各方案取最差 6, 3, −6 → <b>Small</b>（保證至少 6）。最小化問題叫 minimax。</li>
-<li><b>Minimax regret</b>：regret (opportunity loss) = 該 state 最佳 − 該格。最大 regret：Small 13、Medium 6、Large 12 → <b>Medium</b>。</li>
+<li><b>Optimistic</b>（maximax）：各方案取最好 → 20 → <b>Large</b>。最小化問題叫 minimin。</li>
+<li><b>Conservative</b>（maximin）：各方案取最差 7, 5, −9 → <b>Small</b>（保證至少 7）。最小化問題叫 minimax。</li>
+<li><b>Minimax regret</b>：regret (opportunity loss) = 該 state 最佳 − 該格。最大 regret：Small 12、Medium 6、Large 16 → <b>Medium</b>。</li>
 </ul>
 $$R_{ij}=\lvert V_j^*-V_{ij}\rvert$$
 </div>
@@ -915,29 +915,29 @@ $$R_{ij}=\lvert V_j^*-V_{ij}\rvert$$
 <div>
 <h3>13.3 With probabilities</h3>
 $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
-<p>EV(d1) = 8.25、EV(d2) = 12.75、EV(d3) = <b>15</b> → Large。</p>
-<p><b>EVwPI</b>：知道會發生哪個 state 再選 → 0.75(22) + 0.25(6) = 18。</p>
-<p><span class="tag">必背</span> <b>EVPI</b> = |18 − 15| = <b>3</b>（百萬）：為完美資訊最多願付的錢。</p>
-<p><b>EOL</b>（expected opportunity loss）：用 regret 表算期望值，EOL(d1) = 9.75、EOL(d2) = 5.25、EOL(d3) = 3；<strong>最小 EOL = EVPI</strong>。</p>
+<p>EV(d1) = 7.8、EV(d2) = 12.2、EV(d3) = <b>14.2</b> → Large。</p>
+<p><b>EVwPI</b>：知道會發生哪個 state 再選 → 0.8(20) + 0.2(7) = 17.4。</p>
+<p><span class="tag">必背</span> <b>EVPI</b> = |17.4 − 14.2| = <b>3.2</b>（百萬）：為完美資訊最多願付的錢。</p>
+<p><b>EOL</b>（expected opportunity loss）：用 regret 表算期望值，EOL(d1) = 9.6、EOL(d2) = 5.2、EOL(d3) = 3.2；<strong>最小 EOL = EVPI</strong>。</p>
 <div class="box">
 <h3>EV 和 EVPI（一步一步）</h3>
 <ol class="step">
 <li><b>EV 的意思：</b>每個方案「平均」能賺多少 = 每種情況的機率 × 那種情況的報酬，再加起來</li>
-<li><b>Small：</b>0.75 × 9 + 0.25 × 6 = 6.75 + 1.5 = <b>8.25</b></li>
-<li><b>Medium：</b>0.75 × 16 + 0.25 × 3 = 12 + 0.75 = <b>12.75</b></li>
-<li><b>Large：</b>0.75 × 22 + 0.25 × (−6) = 16.5 − 1.5 = <b>15</b> → 最大，選 Large</li>
-<li><b>EVwPI：</b>假設有人事先告訴你會不會 strong：strong 選 Large 賺 22，weak 選 Small 賺 6 → 0.75 × 22 + 0.25 × 6 = 16.5 + 1.5 = <b>18</b></li>
-<li><b>EVPI：</b>有完美資訊比沒有多賺 18 − 15 = <b>3（百萬）</b></li>
+<li><b>Small：</b>0.8 × 8 + 0.2 × 7 = 6.4 + 1.4 = <b>7.8</b></li>
+<li><b>Medium：</b>0.8 × 14 + 0.2 × 5 = 11.2 + 1.0 = <b>12.2</b></li>
+<li><b>Large：</b>0.8 × 20 + 0.2 × (−9) = 16 − 1.8 = <b>14.2</b> → 最大，選 Large</li>
+<li><b>EVwPI：</b>假設有人事先告訴你會不會 strong：strong 選 Large 賺 20，weak 選 Small 賺 7 → 0.8 × 20 + 0.2 × 7 = 16 + 1.4 = <b>17.4</b></li>
+<li><b>EVPI：</b>有完美資訊比沒有多賺 17.4 − 14.2 = <b>3.2（百萬）</b></li>
 </ol>
-<p class="note"><b>這題告訴你：</b>任何預測資訊（市調、顧問）最多值 $3 百萬，超過這個價錢就不值得買。</p>
+<p class="note"><b>這題告訴你：</b>任何預測資訊（市調、顧問）最多值 $3.2 百萬，超過這個價錢就不值得買。</p>
 </div>
 </div>
 <div>
 <h3>13.4 Risk &amp; sensitivity analysis</h3>
-<p><b>Risk profile</b>：某方案可能的 payoff 與機率。Large：22 (0.75)、−6 (0.25)；Medium 沒有虧損機率，較保守的人可能選它，即使 EV 少 2.25。</p>
-<p><b>Sensitivity analysis</b>（兩個 state，令 P(s1) = p）：EV(d1) = 3p + 6、EV(d2) = 13p + 3、EV(d3) = 28p − 6。</p>
-<ul><li>p ≤ 0.30 → Small；0.30 ≤ p ≤ 0.60 → Medium；p ≥ 0.60 → Large</li>
-<li>Payoff：只要 strong 時 d3 的 S ≥ 19，或 weak 時 W ≥ −15，d3 仍最佳。</li></ul>
+<p><b>Risk profile</b>：某方案可能的 payoff 與機率。Large：20 (0.8)、−9 (0.2)；Medium 沒有虧損機率，較保守的人可能選它，即使 EV 少 2。</p>
+<p><b>Sensitivity analysis</b>（兩個 state，令 P(s1) = p）：EV(d1) = p + 7、EV(d2) = 9p + 5、EV(d3) = 29p − 9。</p>
+<ul><li>p ≤ 0.25 → Small；0.25 ≤ p ≤ 0.70 → Medium；p ≥ 0.70 → Large</li>
+<li>Payoff：只要 strong 時 d3 的 S ≥ 17.5，或 weak 時 W ≥ −19，d3 仍最佳。</li></ul>
 <p>Tornado diagram：最寬的 bar = 最敏感的輸入。</p>
 </div>
 </div>
@@ -945,41 +945,41 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <div>
 <h3>13.5 Sample information</h3>
 <p>市場調查結果：Favorable (F) / Unfavorable (U)。<b>Prior</b> = 原本機率；用樣本資訊修正後是 <b>posterior</b>。</p>
-<p>P(F) = 0.70、P(U) = 0.30；P(s1|F) = 0.90、P(s1|U) = 0.40。</p>
+<p>P(F) = 0.77、P(U) = 0.23；P(s1|F) = 0.94、P(s1|U) = 0.35。</p>
 <p><b>Backward pass</b>（從右往左）：chance node 算期望值、decision node 取最佳。</p>
 <ul>
-<li>F：Large 0.90(22)+0.10(−6) = <b>19.2</b></li>
-<li>U：Medium 0.40(16)+0.60(3) = <b>8.2</b></li>
-<li>EVwSI = 0.70(19.2) + 0.30(8.2) = <b>15.9</b></li>
+<li>F：Large 0.94(20)+0.06(−9) = <b>18.26</b></li>
+<li>U：Medium 0.35(14)+0.65(5) = <b>8.15</b></li>
+<li>EVwSI = 0.77(18.26) + 0.23(8.15) = <b>15.93</b></li>
 </ul>
-<p><span class="tag">必背</span> <b>EVSI</b> = |15.9 − 15| = <b>0.9</b>；Efficiency = 0.9/3 = <b>30%</b>。</p>
+<p><span class="tag">必背</span> <b>EVSI</b> = |15.93 − 14.20| = <b>1.73</b>；Efficiency = 1.73/3.2 = <b>54.1%</b>。</p>
 <div class="box">
 <h3>EVSI（一步一步）</h3>
 <ol class="step">
-<li><b>市調結果好（F）時：</b>用更新後的機率 0.90 / 0.10 重算三個方案，Large 最高：0.90 × 22 + 0.10 × (−6) = 19.8 − 0.6 = <b>19.2</b></li>
-<li><b>市調結果差（U）時：</b>機率變 0.40 / 0.60，Medium 最高：0.40 × 16 + 0.60 × 3 = 6.4 + 1.8 = <b>8.2</b></li>
-<li><b>做市調的期望值 EVwSI：</b>F 的機率 0.70、U 的機率 0.30 → 0.70 × 19.2 + 0.30 × 8.2 = 13.44 + 2.46 = <b>15.9</b></li>
-<li><b>EVSI：</b>做市調比不做多賺 15.9 − 15 = <b>0.9（百萬）</b></li>
-<li><b>Efficiency：</b>市調的價值是完美資訊的幾成 = 0.9 ÷ 3 = <b>30%</b></li>
+<li><b>市調結果好（F）時：</b>用更新後的機率 0.94 / 0.06 重算三個方案，Large 最高：0.94 × 20 + 0.06 × (−9) = 18.8 − 0.54 = <b>18.26</b></li>
+<li><b>市調結果差（U）時：</b>機率變 0.35 / 0.65，Medium 最高：0.35 × 14 + 0.65 × 5 = 4.9 + 3.25 = <b>8.15</b></li>
+<li><b>做市調的期望值 EVwSI：</b>F 的機率 0.77、U 的機率 0.23 → 0.77 × 18.26 + 0.23 × 8.15 = 14.06 + 1.87 = <b>15.93</b></li>
+<li><b>EVSI：</b>做市調比不做多賺 15.93 − 14.20 = <b>1.73（百萬）</b></li>
+<li><b>Efficiency：</b>市調的價值是完美資訊的幾成 = 1.73 ÷ 3.2 = <b>54.1%</b></li>
 </ol>
-<p class="note"><b>這題告訴你：</b>市調費用低於 $0.9 百萬才值得做。</p>
+<p class="note"><b>這題告訴你：</b>市調費用低於 $1.73 百萬才值得做。</p>
 </div>
-<p><b>Decision strategy</b>：做調查；F → Large、U → Medium。Risk profile：22 (0.63)、−6 (0.07)、16 (0.12)、3 (0.18)，虧損機率從 0.25 降到 0.07。</p>
+<p><b>Decision strategy</b>：做調查；F → Large、U → Medium。Risk profile：20 (0.72)、−9 (0.05)、14 (0.08)、5 (0.15)，虧損機率從 0.20 降到 0.05。</p>
 </div>
 <div>
 <h3>13.6 Bayes' theorem 算分支機率</h3>
-<p>已知 P(F|s1) = 0.84、P(U|s1) = 0.16、P(F|s2) = 0.28、P(U|s2) = 0.72。</p>
+<p>已知 P(F|s1) = 0.90、P(U|s1) = 0.10、P(F|s2) = 0.25、P(U|s2) = 0.75。</p>
 <div class="scroll"><table>
 <tr><th>State</th><th>Prior</th><th>P(F|s)</th><th>Joint</th><th>Posterior</th></tr>
-<tr><td>s1</td><td>0.75</td><td>0.84</td><td>0.63</td><td>0.90</td></tr>
-<tr><td>s2</td><td>0.25</td><td>0.28</td><td>0.07</td><td>0.10</td></tr>
-<tr><td colspan="3"></td><td>P(F) = 0.70</td><td></td></tr>
+<tr><td>s1</td><td>0.8</td><td>0.90</td><td>0.72</td><td>0.94</td></tr>
+<tr><td>s2</td><td>0.2</td><td>0.25</td><td>0.05</td><td>0.06</td></tr>
+<tr><td colspan="3"></td><td>P(F) = 0.77</td><td></td></tr>
 </table></div>
 <div class="scroll"><table>
 <tr><th>State</th><th>Prior</th><th>P(U|s)</th><th>Joint</th><th>Posterior</th></tr>
-<tr><td>s1</td><td>0.75</td><td>0.16</td><td>0.12</td><td>0.40</td></tr>
-<tr><td>s2</td><td>0.25</td><td>0.72</td><td>0.18</td><td>0.60</td></tr>
-<tr><td colspan="3"></td><td>P(U) = 0.30</td><td></td></tr>
+<tr><td>s1</td><td>0.8</td><td>0.10</td><td>0.08</td><td>0.35</td></tr>
+<tr><td>s2</td><td>0.2</td><td>0.75</td><td>0.15</td><td>0.65</td></tr>
+<tr><td colspan="3"></td><td>P(U) = 0.23</td><td></td></tr>
 </table></div>
 <p>口訣：<b>prior × conditional = joint → 加總得 P(I) → joint ÷ P(I) = posterior</b>。</p>
 </div>
@@ -987,19 +987,19 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <div class="calc">
 <h3>計算器：payoff table（3 方案 × 2 states，最大化）</h3>
 <div class="fields">
-<div><label for="i13a">d1, s1</label><input id="i13a" type="number" value="9" step="any"></div>
-<div><label for="i13b">d1, s2</label><input id="i13b" type="number" value="6" step="any"></div>
-<div><label for="i13c">d2, s1</label><input id="i13c" type="number" value="16" step="any"></div>
-<div><label for="i13d">d2, s2</label><input id="i13d" type="number" value="3" step="any"></div>
-<div><label for="i13e">d3, s1</label><input id="i13e" type="number" value="22" step="any"></div>
-<div><label for="i13f">d3, s2</label><input id="i13f" type="number" value="-6" step="any"></div>
-<div><label for="i13p">P(s1)</label><input id="i13p" type="number" value="0.75" step="0.01"></div>
+<div><label for="i13a">d1, s1</label><input id="i13a" type="number" value="8" step="any"></div>
+<div><label for="i13b">d1, s2</label><input id="i13b" type="number" value="7" step="any"></div>
+<div><label for="i13c">d2, s1</label><input id="i13c" type="number" value="14" step="any"></div>
+<div><label for="i13d">d2, s2</label><input id="i13d" type="number" value="5" step="any"></div>
+<div><label for="i13e">d3, s1</label><input id="i13e" type="number" value="20" step="any"></div>
+<div><label for="i13f">d3, s2</label><input id="i13f" type="number" value="-9" step="any"></div>
+<div><label for="i13p">P(s1)</label><input id="i13p" type="number" value="0.8" step="0.01"></div>
 </div>
 <div class="out" id="o13"></div>
 <h3 style="font-size:17px">Bayes 計算器</h3>
 <div class="fields">
-<div><label for="i13q">P(I | s1)</label><input id="i13q" type="number" value="0.84" step="0.01"></div>
-<div><label for="i13r">P(I | s2)</label><input id="i13r" type="number" value="0.28" step="0.01"></div>
+<div><label for="i13q">P(I | s1)</label><input id="i13q" type="number" value="0.90" step="0.01"></div>
+<div><label for="i13r">P(I | s2)</label><input id="i13r" type="number" value="0.25" step="0.01"></div>
 </div>
 <div class="out" id="o13b"></div>
 </div>
@@ -1026,13 +1026,13 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <h3>Regret 表怎麼做（PDC）</h3>
 <p>每一欄（state）找最大值，再用它減掉該欄每一格：</p>
 <div class="scroll"><table>
-<tr><th></th><th>Strong（最大 22）</th><th>Weak（最大 6）</th><th>Max regret</th></tr>
-<tr><td>Small</td><td>22 − 9 = 13</td><td>6 − 6 = 0</td><td>13</td></tr>
-<tr><td>Medium</td><td>22 − 16 = 6</td><td>6 − 3 = 3</td><td><b>6</b></td></tr>
-<tr><td>Large</td><td>22 − 22 = 0</td><td>6 − (−6) = 12</td><td>12</td></tr>
+<tr><th></th><th>Strong（最大 20）</th><th>Weak（最大 7）</th><th>Max regret</th></tr>
+<tr><td>Small</td><td>20 − 8 = 12</td><td>7 − 7 = 0</td><td>12</td></tr>
+<tr><td>Medium</td><td>20 − 14 = 6</td><td>7 − 5 = 2</td><td><b>6</b></td></tr>
+<tr><td>Large</td><td>20 − 20 = 0</td><td>7 − (−9) = 16</td><td>16</td></tr>
 </table></div>
 <h3>EVwPI 的意思</h3>
-<p>想像先知道 state 再決策：strong → 選 Large 得 22；weak → 選 Small 得 6。事前不知道哪個會發生，所以期望值 0.75(22) + 0.25(6) = 18。這個 <b>decision strategy</b>（依 state 決定方案）就是 perfect information 的價值來源。</p>
+<p>想像先知道 state 再決策：strong → 選 Large 得 20；weak → 選 Small 得 7。事前不知道哪個會發生，所以期望值 0.8(20) + 0.2(7) = 17.4。這個 <b>decision strategy</b>（依 state 決定方案）就是 perfect information 的價值來源。</p>
 </div>
 </div>
 <div class="grid2">
@@ -1040,14 +1040,14 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <h3>完整 backward pass（PDC 加市調）</h3>
 <div class="scroll"><table>
 <tr><th>Node</th><th>計算</th><th>EV</th></tr>
-<tr><td>6 F-Small</td><td>0.90(9) + 0.10(6)</td><td>8.7</td></tr>
-<tr><td>7 F-Medium</td><td>0.90(16) + 0.10(3)</td><td>14.7</td></tr>
-<tr><td>8 F-Large</td><td>0.90(22) + 0.10(−6)</td><td><b>19.2</b></td></tr>
-<tr><td>9 U-Small</td><td>0.40(9) + 0.60(6)</td><td>7.2</td></tr>
-<tr><td>10 U-Medium</td><td>0.40(16) + 0.60(3)</td><td><b>8.2</b></td></tr>
-<tr><td>11 U-Large</td><td>0.40(22) + 0.60(−6)</td><td>5.2</td></tr>
-<tr><td>2 Research</td><td>0.70(19.2) + 0.30(8.2)</td><td><b>15.9</b></td></tr>
-<tr><td>5 No research</td><td>max(8.25, 12.75, 15)</td><td>15</td></tr>
+<tr><td>6 F-Small</td><td>0.94(8) + 0.06(7)</td><td>7.94</td></tr>
+<tr><td>7 F-Medium</td><td>0.94(14) + 0.06(5)</td><td>13.46</td></tr>
+<tr><td>8 F-Large</td><td>0.94(20) + 0.06(−9)</td><td><b>18.26</b></td></tr>
+<tr><td>9 U-Small</td><td>0.35(8) + 0.65(7)</td><td>7.35</td></tr>
+<tr><td>10 U-Medium</td><td>0.35(14) + 0.65(5)</td><td><b>8.15</b></td></tr>
+<tr><td>11 U-Large</td><td>0.35(20) + 0.65(−9)</td><td>1.15</td></tr>
+<tr><td>2 Research</td><td>0.77(18.26) + 0.23(8.15)</td><td><b>15.93</b></td></tr>
+<tr><td>5 No research</td><td>max(7.8, 12.2, 14.2)</td><td>14.20</td></tr>
 </table></div>
 </div>
 <div class="box">
@@ -1067,11 +1067,11 @@ $$EV(d_i)=\sum_j P(s_j)V_{ij}$$
 <ul>
 <li>最小化問題名稱相反：optimistic = <b>minimin</b>、conservative = <b>minimax</b>；EV 取最小。</li>
 <li>Regret 在最小化問題是「該格 − 該欄最小」，公式加絕對值統一處理。</li>
-<li>EVwoPI 是<strong>最佳方案</strong>的 EV（15），不是平均。</li>
+<li>EVwoPI 是<strong>最佳方案</strong>的 EV（14.2），不是平均。</li>
 <li>EVPI = 最小 EOL；EVPI 是任何資訊價值的上限，所以 EVSI ≤ EVPI、efficiency ≤ 100%。</li>
 <li>EVSI 是「願意付的上限」；若題目給市調成本，要比較 EVSI 與成本。</li>
 <li>P(F|s1) 是 conditional（市調準度），P(s1|F) 才是 posterior，別搞反。</li>
-<li>Risk profile 的機率是路徑上 chance branches 相乘（0.70 × 0.90 = 0.63）。</li>
+<li>Risk profile 的機率是路徑上 chance branches 相乘（0.77 × 0.94 ≈ 0.72）。</li>
 <li>Sensitivity：只改一個輸入、其他不變；兩條 EV 線交點就是改變決策的 p。</li>
 </ul>
 </div>
@@ -1099,34 +1099,34 @@ $$\text{MAPE}=\frac{\sum\big|\frac{e_t}{Y_t}\big|\times100}{n-k}$$
 </div>
 <div class="box">
 <h3>Gasoline sales（千加侖，12 週）</h3>
-<p>28, 33, 29, 34, 27, 29, 28, 27, 35, 28, 30, 32</p>
+<p>17, 21, 19, 23, 18, 16, 20, 18, 22, 20, 15, 22</p>
 <div class="scroll"><table>
 <tr><th>方法</th><th>MAE</th><th>MSE</th><th>MAPE</th></tr>
-<tr><td>Naive（最近一期）</td><td>4.00</td><td>22.00</td><td>13.14%</td></tr>
-<tr><td>Average of past values</td><td>2.77</td><td>10.23</td><td>8.99%</td></tr>
-<tr><td>3-week moving average</td><td>2.56</td><td>11.22</td><td>8.32%</td></tr>
-<tr><td>Exponential smoothing α=0.3</td><td>2.68</td><td>11.06</td><td>8.60%</td></tr>
+<tr><td>Naive（最近一期）</td><td>3.73</td><td>16.27</td><td>19.24%</td></tr>
+<tr><td>Average of past values</td><td>2.44</td><td>8.10</td><td>12.85%</td></tr>
+<tr><td>3-week moving average</td><td>2.67</td><td>10.22</td><td>14.36%</td></tr>
+<tr><td>Exponential smoothing α=0.2</td><td>—</td><td>8.98</td><td>—</td></tr>
 </table></div>
 <ul>
-<li>Naive：week 2 預測 28、實際 33 → e<sub>2</sub> = 5；percentage error 15.15%。</li>
-<li>3-week MA：week 4 = (28+33+29)/3 = 30；week 13 = (28+30+32)/3 = 30。試 k = 1 到 6，最佳 k = 5（MSE 8.07）。</li>
-<li>Weighted MA（3/6, 2/6, 1/6）：week 4 = (3·29 + 2·33 + 1·28)/6 = 30.17。</li>
+<li>Naive：week 2 預測 17、實際 21 → e<sub>2</sub> = 4；percentage error 19.05%。</li>
+<li>3-week MA：week 4 = (17+21+19)/3 = 19；week 13 = (20+15+22)/3 = 19。最佳 k = 6（MSE 6.79）。</li>
+<li>Weighted MA（3/6, 2/6, 1/6）：week 4 = (3·19 + 2·21 + 1·17)/6 = 19.33。</li>
 </ul>
 <h3>Naive 的 MAE、MSE、MAPE（一步一步）</h3>
 <ol class="step">
-<li><b>Naive 預測：</b>下週的預測 = 這週的實際值。所以 week 2 預測 28、week 3 預測 33……</li>
-<li><b>誤差 e = 實際 − 預測：</b>week 2：33 − 28 = 5；week 3：29 − 33 = −4；week 4：34 − 29 = 5……共 11 個誤差（week 2 到 12）</li>
-<li><b>MAE：</b>誤差取絕對值加總 = 5 + 4 + 5 + 7 + 2 + 1 + 1 + 8 + 7 + 2 + 2 = 44 → 44 ÷ 11 = <b>4.00</b></li>
-<li><b>MSE：</b>誤差平方加總 = 25 + 16 + 25 + 49 + 4 + 1 + 1 + 64 + 49 + 4 + 4 = 242 → 242 ÷ 11 = <b>22.00</b></li>
-<li><b>MAPE：</b>每週算 |e| ÷ 實際值 × 100，例如 week 2：5 ÷ 33 × 100 = 15.15%；11 週加總 144.52 → ÷ 11 = <b>13.14%</b></li>
+<li><b>Naive 預測：</b>下週的預測 = 這週的實際值。所以 week 2 預測 17、week 3 預測 21……</li>
+<li><b>誤差 e = 實際 − 預測：</b>week 2：21 − 17 = 4；week 3：19 − 21 = −2；week 4：23 − 19 = 4……共 11 個誤差（week 2 到 12）</li>
+<li><b>MAE：</b>誤差取絕對值加總 = 41 → 41 ÷ 11 = <b>3.73</b></li>
+<li><b>MSE：</b>誤差平方加總 = 16 + 4 + 16 + 25 + 4 + 16 + 4 + 16 + 4 + 25 + 49 = 179 → 179 ÷ 11 = <b>16.27</b></li>
+<li><b>MAPE：</b>每週算 |e| ÷ 實際值 × 100，例如 week 2：4 ÷ 21 × 100 = 19.05%；11 週加總 211.69 → ÷ 11 = <b>19.24%</b></li>
 </ol>
-<h3>Exponential smoothing α = 0.3（一步一步）</h3>
+<h3>Exponential smoothing α = 0.2（一步一步）</h3>
 <ol class="step">
-<li><b>起點：</b>Ŷ2 = Y1 = 28</li>
-<li><b>Ŷ3</b> = Ŷ2 + α(Y2 − Ŷ2) = 28 + 0.3 × (33 − 28) = 28 + 1.5 = <b>29.5</b></li>
-<li><b>Ŷ4</b> = 29.5 + 0.3 × (29 − 29.5) = 29.5 − 0.15 = <b>29.35</b></li>
-<li><b>Ŷ5</b> = 29.35 + 0.3 × (34 − 29.35) = 29.35 + 1.395 ≈ <b>30.75</b></li>
-<li>意思：新預測 = 舊預測 + 「這次猜錯多少」的 30%。</li>
+<li><b>起點：</b>Ŷ2 = Y1 = 17</li>
+<li><b>Ŷ3</b> = Ŷ2 + α(Y2 − Ŷ2) = 17 + 0.2 × (21 − 17) = 17 + 0.8 = <b>17.8</b></li>
+<li><b>Ŷ4</b> = 17.8 + 0.2 × (19 − 17.8) = 17.8 + 0.24 = <b>18.04</b></li>
+<li><b>Ŷ5</b> = 18.04 + 0.2 × (23 − 18.04) = 18.04 + 0.99 = <b>19.03</b></li>
+<li>意思：新預測 = 舊預測 + 「這次猜錯多少」的 20%。</li>
 </ol>
 </div>
 </div>
@@ -1144,17 +1144,17 @@ $$\hat Y_{t+1}=w_tY_t+w_{t-1}Y_{t-1}+\dots+w_{t-k+1}Y_{t-k+1}$$
 $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <p>α = smoothing constant（0 ≤ α ≤ 1）。起始令 \(\hat Y_1=Y_1\)，所以 \(\hat Y_2=Y_1\)。它其實是<strong>所有過去資料</strong>的加權平均，權重越舊越小。</p>
 <ul><li>隨機波動大 → 用<strong>小 α</strong>（不要過度反應）。</li><li>隨機波動小 → 用大 α，快速反應變化。</li><li>也用最小 MSE 選 α。</li></ul>
-<p>α = 0.3：\(\hat Y_3\) = 0.3(33) + 0.7(28) = 29.5。Week 13 預測 ≈ 30.44。</p>
+<p>α = 0.2：\(\hat Y_3\) = 0.2(21) + 0.8(17) = 17.8。Week 13 預測 ≈ 19.18。</p>
 <p class="note">這些 smoothing methods 適用 horizontal pattern；有明顯 trend 或 seasonality 時不適合直接用。</p>
 </div>
 </div>
 <div class="calc">
 <h3>計算器：預測與準確度</h3>
 <div class="fields">
-<div style="grid-column:1/-1"><label for="i15y">資料（逗號分隔）</label><input id="i15y" value="28,33,29,34,27,29,28,27,35,28,30,32"></div>
+<div style="grid-column:1/-1"><label for="i15y">資料（逗號分隔）</label><input id="i15y" value="17,21,19,23,18,16,20,18,22,20,15,22"></div>
 <div><label for="i15m">方法</label><select id="i15m"><option value="ma">Moving average</option><option value="es">Exponential smoothing</option><option value="avg">Average of past values</option></select></div>
 <div><label for="i15k">k（MA）</label><input id="i15k" type="number" value="3" min="1"></div>
-<div><label for="i15a">α（ES）</label><input id="i15a" type="number" value="0.3" step="0.05" min="0" max="1"></div>
+<div><label for="i15a">α（ES）</label><input id="i15a" type="number" value="0.2" step="0.05" min="0" max="1"></div>
 </div>
 <div class="out" id="o15"></div>
 <div class="scroll" id="t15"></div>
@@ -1163,31 +1163,31 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 <div class="grid2">
 <div class="scroll"><table>
 <tr><th>Week</th><th>Y</th><th>Naive</th><th>e</th><th>3-wk MA</th><th>e</th></tr>
-<tr><td>1</td><td>28</td><td></td><td></td><td></td><td></td></tr>
-<tr><td>2</td><td>33</td><td>28</td><td>5</td><td></td><td></td></tr>
-<tr><td>3</td><td>29</td><td>33</td><td>−4</td><td></td><td></td></tr>
-<tr><td>4</td><td>34</td><td>29</td><td>5</td><td>30</td><td>4</td></tr>
-<tr><td>5</td><td>27</td><td>34</td><td>−7</td><td>32</td><td>−5</td></tr>
-<tr><td>6</td><td>29</td><td>27</td><td>2</td><td>30</td><td>−1</td></tr>
-<tr><td>7</td><td>28</td><td>29</td><td>−1</td><td>30</td><td>−2</td></tr>
-<tr><td>8</td><td>27</td><td>28</td><td>−1</td><td>28</td><td>−1</td></tr>
-<tr><td>9</td><td>35</td><td>27</td><td>8</td><td>28</td><td>7</td></tr>
-<tr><td>10</td><td>28</td><td>35</td><td>−7</td><td>30</td><td>−2</td></tr>
-<tr><td>11</td><td>30</td><td>28</td><td>2</td><td>30</td><td>0</td></tr>
-<tr><td>12</td><td>32</td><td>30</td><td>2</td><td>31</td><td>1</td></tr>
-<tr><td>13</td><td></td><td>32</td><td></td><td>30</td><td></td></tr>
+<tr><td>1</td><td>17</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>21</td><td>17</td><td>4</td><td></td><td></td></tr>
+<tr><td>3</td><td>19</td><td>21</td><td>−2</td><td></td><td></td></tr>
+<tr><td>4</td><td>23</td><td>19</td><td>4</td><td>19</td><td>4</td></tr>
+<tr><td>5</td><td>18</td><td>23</td><td>−5</td><td>21</td><td>−3</td></tr>
+<tr><td>6</td><td>16</td><td>18</td><td>−2</td><td>20</td><td>−4</td></tr>
+<tr><td>7</td><td>20</td><td>16</td><td>4</td><td>19</td><td>1</td></tr>
+<tr><td>8</td><td>18</td><td>20</td><td>−2</td><td>18</td><td>0</td></tr>
+<tr><td>9</td><td>22</td><td>18</td><td>4</td><td>18</td><td>4</td></tr>
+<tr><td>10</td><td>20</td><td>22</td><td>−2</td><td>20</td><td>0</td></tr>
+<tr><td>11</td><td>15</td><td>20</td><td>−5</td><td>20</td><td>−5</td></tr>
+<tr><td>12</td><td>22</td><td>15</td><td>7</td><td>19</td><td>3</td></tr>
+<tr><td>13</td><td></td><td>22</td><td></td><td>19</td><td></td></tr>
 </table></div>
 <div>
-<p><b>Naive</b>：Σe = 4 → MFE = 4/11 = 0.36（正，略低估）；Σ|e| = 44 → MAE = 4.00；Σe² = 242 → MSE = 22.00。</p>
-<p><b>3-week MA</b>：只有 9 個預測（n − k = 12 − 3）；Σ|e| = 23 → MAE = 2.56；Σe² = 101 → MSE = 11.22；MAPE = 74.85/9 = 8.32%。</p>
-<p><b>Exponential smoothing α = 0.3</b>：Ŷ2 = 28、Ŷ3 = 29.5、Ŷ4 = 29.35、Ŷ5 = 30.75、Ŷ6 = 29.62…，Ŷ13 = 30.44；Σe² = 121.65 → MSE = 11.06。</p>
-<p><b>Average of past values</b>：Ŷ3 = (28 + 33)/2 = 30.5、Ŷ4 = (28 + 33 + 29)/3 = 30；MSE = 10.23。stationary 序列用全部歷史平均通常最準，但遇到水準 shift（Vermont 州警合約後）調整很慢；naive 則調整最快。</p>
+<p><b>Naive</b>：Σe = 5 → MFE = 5/11 = 0.45（正，略低估）；Σ|e| = 41 → MAE = 3.73；Σe² = 179 → MSE = 16.27。</p>
+<p><b>3-week MA</b>：只有 9 個預測（n − k = 12 − 3）；Σ|e| = 24 → MAE = 2.67；Σe² = 92 → MSE = 10.22；MAPE = 129.21/9 = 14.36%。</p>
+<p><b>Exponential smoothing α = 0.2</b>：Ŷ2 = 17、Ŷ3 = 17.8、Ŷ4 = 18.04、Ŷ5 = 19.03、Ŷ6 = 18.83…，Ŷ13 = 19.18；Σe² = 98.80 → MSE = 8.98。</p>
+<p><b>Average of past values</b>：Ŷ3 = (17 + 21)/2 = 19、Ŷ4 = (17 + 21 + 19)/3 = 19；MSE = 8.10。stationary 序列用全部歷史平均通常最準，但遇到水準 shift（Vermont 州警合約後）調整很慢；naive 則調整最快。</p>
 </div>
 </div>
 <div class="grid2">
 <div>
 <h3>為什麼 exponential smoothing 是「所有過去資料」的加權平均</h3>
-<p>展開三期：\(\hat Y_4=\alpha Y_3+\alpha(1-\alpha)Y_2+(1-\alpha)^2Y_1\)。α = 0.3 時權重是 0.3、0.21、0.49，加總 = 1。越舊的資料權重乘上 (1 − α) 越來越小（第一期因為是起始值，權重特別大）。</p>
+<p>展開三期：\(\hat Y_4=\alpha Y_3+\alpha(1-\alpha)Y_2+(1-\alpha)^2Y_1\)。α = 0.2 時權重是 0.2、0.16、0.64，加總 = 1。越舊的資料權重乘上 (1 − α) 越來越小（第一期因為是起始值，權重特別大）。</p>
 <h3>選方法的原則</h3>
 <ul>
 <li>先畫 time series plot 看 pattern（horizontal / trend / seasonal / cyclical）。</li>
@@ -2849,10 +2849,10 @@ $('o11').innerHTML=tile(`M/M/${k}`,'Kendall')+tile(f(P0,4),'P0')+tile(f(Lq,4),'L
 
 /* ch12 sim */
 function c12(){const n=Math.min(20000,Math.max(10,Math.round(num('i12n')))),mu=num('i12mu'),sd=num('i12sd');const out=[];
-for(let i=0;i<n;i++){const u=Math.random(),cl=u<.15?48:u<.35?49:u<.65?50:u<.9?51:52,cp=90+30*Math.random(),d=mu+sd*ninv(Math.random()||1e-9);out.push((279-cl-cp)*d-1.2e6)}
+for(let i=0;i<n;i++){const u=Math.random(),cl=u<.1?43:u<.3?44:u<.7?45:u<.9?46:47,cp=80+20*Math.random(),d=mu+sd*ninv(Math.random()||1e-9);out.push((249-cl-cp)*d-1e6)}
 const mean=out.reduce((a,b)=>a+b,0)/n,sdv=Math.sqrt(out.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)),loss=out.filter(x=>x<0).length/n;
 $('o12').innerHTML=tile('$'+f(mean,0),'AVERAGE 平均利潤')+tile('$'+f(sdv,0),'STDEV.S')+tile('$'+f(Math.min(...out),0),'MIN')+tile('$'+f(Math.max(...out),0),'MAX')+tile(f(loss,3),'P(loss) = COUNTIF(<0)/COUNT');
-const bins=[];for(let b=-1.5e6;b<3.5e6;b+=5e5)bins.push(b);const cnt=bins.map(b=>out.filter(x=>x>=b&&x<b+5e5).length),mx=Math.max(...cnt);
+const bins=[];for(let b=-1.5e6;b<3e6;b+=5e5)bins.push(b);const cnt=bins.map(b=>out.filter(x=>x>=b&&x<b+5e5).length),mx=Math.max(...cnt);
 $('h12').innerHTML=bins.map((b,i)=>`<div><span>${f(b/1e6,1)}M ~ ${f((b+5e5)/1e6,1)}M</span><i class="${b<0?'neg':''}" style="width:${cnt[i]/mx*100}%"></i><span>${cnt[i]}</span></div>`).join('')}
 $('run12').addEventListener('click',c12);['i12n','i12mu','i12sd'].forEach(i=>$(i).addEventListener('change',c12));c12();
 
@@ -2892,7 +2892,7 @@ $('o15').innerHTML=tile(f(ae/n,2),'MAE')+tile(f(se/n,2),'MSE')+tile(f(pe/n,2)+'%
 $('t15').innerHTML=`<table><tr><th>t</th><th>Y<sub>t</sub></th><th>Forecast</th><th>Error</th></tr>${rows.join('')}</table>`}
 ['i15y','i15m','i15k','i15a'].forEach(i=>$(i).addEventListener('input',c15));c15();
 
-$('rhoBars').innerHTML=[0.5,0.8,0.9,0.95].map(r=>{const v=r*r/(1-r);return`<div><span>ρ = ${r}</span><i style="width:${v/18.05*100}%"></i><span>${f(v,2)}</span></div>`}).join('');
+$('rhoBars').innerHTML=[0.5,0.75,0.9,0.95].map(r=>{const v=r*r/(1-r);return`<div><span>ρ = ${r}</span><i style="width:${v/18.05*100}%"></i><span>${f(v,2)}</span></div>`}).join('');
 /* formula table */
 const FT=[
 ['Annual holding cost per unit',"C_h=IC",'持有成本率 × 單位成本','10'],
@@ -2993,7 +2993,7 @@ const Q=[
 [11, "For an M/M/1 system with λ = 0.4 customers per minute and μ = 0.5 customer per minute, the average number of customers in the waiting line Lq is", ["3.2", "4", "0.8", "0.16"], "公式：M/M/1  Lq = λ²/(μ(μ − λ))（考卷會給）\n符號：λ = 到達率 0.4 人/分；μ = 服務率 0.5 人/分；Lq = 平均排隊人數（不含正在服務的）\n步驟 1：分子 λ² = 0.4² = 0.16\n步驟 2：分母 μ(μ − λ) = 0.5 × (0.5 − 0.4) = 0.05\n步驟 3：Lq = 0.16 ÷ 0.05 = 3.2\n結論：平均 3.2 人在排隊。", ["4 是 L（系統內人數 = Lq + λ/μ = 3.2 + 0.8），包含正在服務的人。", "0.8 是 λ/μ（utilization），不是人數。", "0.16 只算了分子 λ²，忘了除以 μ(μ − λ)。"]],
 [11, "For an M/M/1 system with λ = 0.4 and μ = 0.5 per minute, the average time a customer spends in the system W is", ["10 minutes", "8 minutes", "2 minutes", "0.4 minute"], "【必背】Little's flow equations：Lq = λWq\n公式：W = Wq + 1/μ（考卷會給）\n步驟 1：Lq = λ²/(μ(μ − λ)) = 0.16 ÷ 0.05 = 3.2\n步驟 2：Wq = Lq/λ = 3.2 ÷ 0.4 = 8 分鐘（排隊時間）\n步驟 3：平均服務時間 1/μ = 1/0.5 = 2 分鐘\n步驟 4：W = 8 + 2 = 10 分鐘\n捷徑：M/M/1 也可用 W = 1/(μ − λ) = 1/0.1 = 10\n結論：10 分鐘。", ["8 分鐘是 Wq（只算排隊），沒加服務時間。", "2 分鐘只是服務時間 1/μ。", "0.4 是 λ，不是時間。"]],
 [11, "For an M/M/1 system with λ = 0.4 and μ = 0.5, the probability that an arriving customer has to wait is", ["0.8", "0.2", "0.64", "1"], "公式：M/M/1  Pw = λ/μ（考卷會給）\n意思：到達的人要等 = server 正在忙，忙的機率 = utilization λ/μ\n步驟：Pw = 0.4/0.5 = 0.8\n結論：0.8。", ["0.2 是 P0 = 1 − λ/μ，系統空著（不用等）的機率。", "0.64 是 (λ/μ)²，不是等待機率。", "1 代表一定要等，只有 λ ≥ μ 時才會。"]],
-[11, "The ratio λ/μ in the single-server model is referred to as the", ["utilization factor", "service rate", "queue discipline", "arrival rate"], "定義：λ/μ = 到達率 ÷ 服務率 = server 忙碌的時間比例\n英文名：utilization factor（使用率），也記為 ρ\n例：λ = 0.4、μ = 0.5 → server 80% 時間在工作\n結論：utilization factor。", ["Service rate 是 μ 本身。", "Queue discipline 是排隊規則（如 FCFS）。", "Arrival rate 是 λ 本身。"]],
+[11, "The ratio λ/μ in the single-server model is referred to as the", ["utilization factor", "service rate", "queue discipline", "arrival rate"], "定義：λ/μ = 到達率 ÷ 服務率 = server 忙碌的時間比例\n英文名：utilization factor（使用率），也記為 ρ\n例：λ = 0.75、μ = 1 → server 75% 時間在工作\n結論：utilization factor。", ["Service rate 是 μ 本身。", "Queue discipline 是排隊規則（如 FCFS）。", "Arrival rate 是 λ 本身。"]],
 [11, "Little's flow equations state that", ["L = λW and Lq = λWq", "L = μW and Lq = μWq", "W = λL and Wq = λLq", "L = Lq + λ"], "【必背】Little's flow equations：\nL = λW（系統內人數 = 到達率 × 系統內時間）\nLq = λWq（排隊人數 = 到達率 × 排隊時間）\n記法：人數 = 速度 × 時間，λ 永遠在乘的那邊\n結論：L = λW and Lq = λWq。", ["用的是到達率 λ，不是服務率 μ。", "左右放反了：應該是 L = λW，不是 W = λL。", "L = Lq + λ/μ，不是 + λ。"]],
 [11, "Little's flow equations can be applied", ["to any waiting line model, regardless of the arrival and service time distributions", "only when arrivals are Poisson", "only when service times are exponential", "only to single-server systems"], "【必背】Little's flow equations 的特點：\n不需要任何到達或服務的分配假設（不必 Poisson、不必 exponential）\n任何 steady-state 排隊模型都適用，單一或多個 server 都可以\n結論：to any waiting line model。", ["不限 Poisson 到達。", "不限 exponential 服務。", "多 server 也適用。"]],
 [11, "At a checkout, λ = 0.30 customers per minute, μ = 0.40 customers per minute, and W = 6.5 minutes. What is Lq?", ["1.2 customers", "1.95 customers", "4.0 customers", "0.75 customer"], "【必背】Little's flow equations：Lq = λWq、L = λW\n公式：W = Wq + 1/μ\n步驟 1：平均服務時間 1/μ = 1/0.4 = 2.5 分鐘\n步驟 2：Wq = W − 1/μ = 6.5 − 2.5 = 4 分鐘\n步驟 3：Lq = λWq = 0.30 × 4 = 1.2 人\n（順便：L = λW = 0.3 × 6.5 = 1.95）\n結論：Lq = 1.2。", ["1.95 是 L = λW（系統內人數，含服務中的）。", "4.0 是 Wq（時間），還沒乘 λ 變成人數。", "0.75 是 λ/μ = 平均正在服務的人數。"]],
@@ -3011,7 +3011,7 @@ const Q=[
 [11, "Compared with each server having its own line, a single shared waiting line for multiple servers generally", ["gives better operating characteristics and is perceived as fairer", "always increases the average waiting time", "requires a higher service rate", "cannot be analyzed with formulas"], "課本 Notes：多個 server 共用一條隊伍（single waiting line）\n・不會有「我這排比較慢」的問題 → operating characteristics 較好（平均等待較短）\n・先到先服務，被認為比較公平\n結論：better operating characteristics and fairer。", ["正好相反，共用隊伍通常等得更短。", "服務率不用提高。", "M/M/k 公式就是在分析共用隊伍。"]],
 [11, "If the service rate is increased from μ = 0.5 to μ = 0.8 with λ = 0.4 in an M/M/1 system, the new Lq is", ["0.5", "3.2", "0.2", "1"], "公式：Lq = λ²/(μ(μ − λ))\n步驟 1：λ² = 0.4² = 0.16\n步驟 2：μ(μ − λ) = 0.8 × (0.8 − 0.4) = 0.8 × 0.4 = 0.32\n步驟 3：Lq = 0.16 ÷ 0.32 = 0.5\n結論：服務變快後排隊人數從 3.2 降到 0.5。", ["3.2 是原本 μ = 0.5 時的 Lq。", "0.2 = 0.16 ÷ 0.8，忘了乘 (μ − λ)。", "1 = λ/(μ − λ)，那是新的 L（系統人數）。"]],
 [12, "Sanotronics: price $279, admin and advertising cost $1,200,000, labor $50, parts $105, demand 16,000 units. The base-case profit is", ["$784,000", "$1,984,000", "$3,312,000", "−$1,200,000"], "公式：Profit = (p − c1 − c2)x − ad\n符號：p = 售價 $279；c1 = 每台人工 $50；c2 = 每台零件 $105；x = 需求 16,000 台；ad = 固定的管理與廣告費 $1,200,000\n步驟 1：每台賺 279 − 50 − 105 = $124\n步驟 2：124 × 16,000 = $1,984,000\n步驟 3：減掉固定成本：1,984,000 − 1,200,000 = $784,000\n結論：base-case profit $784,000。", ["$1,984,000 忘了扣 $1,200,000 固定成本。", "$3,312,000 是 best case（人工 $48、零件 $90、需求 32,000 台）的利潤。", "−$1,200,000 是需求 0 台時的利潤。"]],
-[12, "What is the main limitation of what-if analysis (base-, worst-, and best-case scenarios)?", ["It does not indicate the likelihood of the possible outcomes", "It cannot compute profit", "It requires the RAND function", "It always gives the optimal decision"], "觀念：what-if analysis 給你 base / worst / best case 三個數字\n問題：只知道「可能虧 X、可能賺 Y」，但不知道各自發生的機率有多大\n所以才要做 simulation，得到利潤的機率分配（例如虧損機率）\n結論：It does not indicate the likelihood of the possible outcomes。", ["What-if 能算利潤（base case 就是 $784,000）。", "What-if 不需要 RAND，直接代數字。", "What-if 不會給最佳解，simulation 也不會。"]],
+[12, "What is the main limitation of what-if analysis (base-, worst-, and best-case scenarios)?", ["It does not indicate the likelihood of the possible outcomes", "It cannot compute profit", "It requires the RAND function", "It always gives the optimal decision"], "觀念：what-if analysis 給你 base / worst / best case 三個數字\n問題：只知道「可能虧 X、可能賺 Y」，但不知道各自發生的機率有多大\n所以才要做 simulation，得到利潤的機率分配（例如虧損機率）\n結論：It does not indicate the likelihood of the possible outcomes。", ["What-if 能算利潤（base case 就是 $710,000）。", "What-if 不需要 RAND，直接代數字。", "What-if 不會給最佳解，simulation 也不會。"]],
 [12, "The Excel function RAND() generates", ["a random number between 0 and 1, including 0 but not 1", "a random integer between 0 and 100", "a random number from a normal distribution", "a random number between −1 and 1"], "RAND()：產生 0 到 1 之間的均勻隨機數，包含 0、不包含 1，寫作 [0, 1)\n它是所有其他分配（uniform、discrete、normal）的基礎\n結論：between 0 and 1, including 0 but not 1。", ["整數要用 RANDBETWEEN，不是 RAND。", "常態要用 NORM.INV(RAND(), μ, σ)。", "RAND 不會產生負數。"]],
 [12, "Labor cost has the distribution $48 (0.15), $49 (0.20), $50 (0.30), $51 (0.25), $52 (0.10). Using cumulative random number intervals, a random number of 0.2263 corresponds to", ["$49", "$48", "$50", "$51"], "方法：把機率累加成區間（左閉右開）\n$48：機率 0.15 → [0.0, 0.15)\n$49：機率 0.20 → [0.15, 0.35)\n$50：機率 0.30 → [0.35, 0.65)\n$51：機率 0.25 → [0.65, 0.9)\n$52：機率 0.10 → [0.9, 1.0)\n步驟：0.2263 在 0.15 和 0.35 之間 → $49\n結論：$49。", ["$48 的區間只有 [0, 0.15)。", "$50 的區間從 0.35 開始，0.2263 還沒到。", "$51 的區間是 [0.65, 0.9)。"]],
 [12, "Which Excel formula generates a value from a discrete distribution stored in A15:C19 (lower bound, upper bound, value)?", ["=VLOOKUP(RAND(),A15:C19,3,TRUE)", "=NORM.INV(RAND(),A15,C19)", "=COUNTIF(A15:C19,RAND())", "=RAND()*A15:C19"], "VLOOKUP(要找的值, 表格範圍, 回傳第幾欄, TRUE)\n步驟 1：要找的值 = RAND()\n步驟 2：表格 A15:C19 第一欄是區間下限（累積機率）\n步驟 3：TRUE = 近似比對 → 找「≤ 隨機數的最大下限」那一列\n步驟 4：回傳第 3 欄（value）\n結論：=VLOOKUP(RAND(),A15:C19,3,TRUE)。", ["NORM.INV 是產生常態分配，不是離散表格。", "COUNTIF 是計數，不會產生隨機值。", "RAND() 乘一個範圍沒有意義。"]],
@@ -3023,8 +3023,8 @@ const Q=[
 [12, "Which Excel function computes the sample standard deviation of simulated profits?", ["STDEV.S", "STDEV.P", "VAR.S", "AVERAGE"], "STDEV.S = sample standard deviation（樣本標準差，除以 n − 1）\n模擬的 1000 次是從所有可能結果抽出的樣本，所以用 .S\n結論：STDEV.S。", ["STDEV.P 是母體標準差。", "VAR.S 是變異數，不是標準差（差一個平方根）。", "AVERAGE 是平均。"]],
 [12, "Butler Inventory: gross profit $60 per unit sold, holding cost $12 per unsold unit, shortage cost $25 per unit of unmet demand. With replenishment level Q = 120 and demand D = 95, the net profit is", ["$5,400", "$5,700", "$6,000", "$7,200"], "公式（D ≤ Q，有剩貨）：Net profit = 60D − 12(Q − D)\n步驟 1：賣出 95 個 → 毛利 60 × 95 = $5,700\n步驟 2：剩 120 − 95 = 25 個，持有成本 12 × 25 = $300\n步驟 3：5,700 − 300 = $5,400\n結論：$5,400。", ["$5,700 忘了扣剩貨的持有成本。", "$6,000 是把成本加上去（5,700 + 300），方向錯。", "$7,200 是賣光 120 個，但需求只有 95。"]],
 [12, "Butler Inventory with Q = 120 and demand D = 132 (gross profit $60/unit, shortage cost $25/unit). The net profit is", ["$6,900", "$7,200", "$7,920", "$6,480"], "公式（D > Q，缺貨）：Net profit = 60Q − 25(D − Q)\n步驟 1：最多只能賣 120 個 → 毛利 60 × 120 = $7,200\n步驟 2：缺 132 − 120 = 12 個，缺貨成本 25 × 12 = $300\n步驟 3：7,200 − 300 = $6,900\n結論：$6,900。", ["$7,200 忘了扣缺貨成本。", "$7,920 = 60 × 132，賣不到 132 個。", "$6,480 = 7,200 − 60 × 12，缺貨成本用了 $60 而不是 $25。"]],
-[12, "In the Butler inventory simulation, the service level is defined as", ["total units sold divided by total demand", "the probability of a stock-out", "average net profit divided by gross profit", "the replenishment level divided by mean demand"], "定義：Service level = 滿足的需求比例 = 總賣出量 ÷ 總需求\n例：需求 455、賣出 443 → 97.4%\n結論：total units sold divided by total demand。", ["Service level 看的是「需求被滿足的數量比例」，不是發生缺貨的機率。", "利潤比率不是 service level。", "Q / 平均需求不是課本定義。"]],
-[12, "In the Butler spreadsheet, the formula for units sold, given demand in B7 and replenishment level in B10, is", ["=MIN(B7,B10)", "=MAX(B7,B10)", "=B7-B10", "=IF(B7>B10,B7,0)"], "邏輯：賣出量不能超過需求（B7），也不能超過庫存（B10）\n所以賣出量 = 兩者取小 = MIN(B7, B10)\n例：需求 95、庫存 120 → 賣 95；需求 132、庫存 120 → 賣 120\n結論：=MIN(B7,B10)。", ["MAX 會讓你賣出超過庫存或需求的量。", "B7 − B10 是缺貨量或剩貨量（可能是負的）。", "需求 ≤ 庫存時會回傳 0，錯。"]],
+[12, "In the Butler inventory simulation, the service level is defined as", ["total units sold divided by total demand", "the probability of a stock-out", "average net profit divided by gross profit", "the replenishment level divided by mean demand"], "定義：Service level = 滿足的需求比例 = 總賣出量 ÷ 總需求\n例：需求 380、賣出 369 → 97.1%\n結論：total units sold divided by total demand。", ["Service level 看的是「需求被滿足的數量比例」，不是發生缺貨的機率。", "利潤比率不是 service level。", "Q / 平均需求不是課本定義。"]],
+[12, "In the Butler spreadsheet, the formula for units sold, given demand in B7 and replenishment level in B10, is", ["=MIN(B7,B10)", "=MAX(B7,B10)", "=B7-B10", "=IF(B7>B10,B7,0)"], "邏輯：賣出量不能超過需求（B7），也不能超過庫存（B10）\n所以賣出量 = 兩者取小 = MIN(B7, B10)\n例：需求 79、庫存 100 → 賣 79；需求 111、庫存 100 → 賣 100\n結論：=MIN(B7,B10)。", ["MAX 會讓你賣出超過庫存或需求的量。", "B7 − B10 是缺貨量或剩貨量（可能是負的）。", "需求 ≤ 庫存時會回傳 0，錯。"]],
 [12, "Simulation models in which the results of one trial do not affect subsequent trials, such as Sanotronics, are called", ["static simulation models", "dynamic simulation models", "discrete-event models", "optimization models"], "Static simulation：每次 trial 各自獨立，前一次不影響下一次，系統不隨時間演變（例：Sanotronics、Butler）\nDynamic simulation：系統狀態隨時間變化（例：排隊模擬 Black Sheep Scarves）\n結論：static simulation models。", ["Dynamic 是狀態隨時間改變的模型（如排隊）。", "Discrete-event 屬於 dynamic。", "Simulation 不是 optimization。"]],
 [12, "A simulation model of a waiting line that tracks arrivals and departures over time with a simulation clock is a", ["discrete-event (dynamic) simulation", "static simulation", "what-if analysis", "Monte Carlo optimization"], "觀念：排隊模擬用模擬時鐘（simulation clock），每次「事件」（到達、離開）發生時推進\n系統狀態（隊伍長度）隨時間變化 → dynamic\n以事件推進 → discrete-event simulation\n結論：discrete-event (dynamic) simulation。", ["Static 是每次 trial 互相獨立（Sanotronics），沒有時鐘。", "What-if 只代幾組情境。", "Simulation 不是 optimization。"]],
 [12, "In a single-server waiting line simulation, the service start time for customer i is", ["the maximum of customer i's arrival time and customer i−1's completion time", "customer i's arrival time plus the service time", "the minimum of arrival time and completion time", "customer i−1's arrival time"], "邏輯：第 i 位要開始服務，必須同時滿足：\n① 他已經到了（Arrival(i)）\n② 前一位已經服務完（Completion(i − 1)）\n兩個時間取「比較晚」的 → MAX\n結論：Start(i) = MAX(Arrival(i), Completion(i − 1))。", ["Arrival + service time 是假設不用等，算的是完成時間。", "MIN 會讓他在前一位還沒完成時就開始。", "前一位的到達時間跟他何時開始無關。"]],
@@ -3043,9 +3043,9 @@ const Q=[
 [13, "In decision analysis, regret is also called", ["opportunity loss", "expected value", "payoff", "utility"], "定義：Regret = 某 state 下最佳 payoff − 你選的方案 payoff\n就是「早知道就選別的」少賺的錢 → opportunity loss（機會損失）\n結論：opportunity loss。", ["Expected value 是加權平均。", "Payoff 是結果本身，不是差距。", "Utility 是另一個概念（效用）。"]],
 [13, "With P(strong) = 0.75 and P(weak) = 0.25, the expected value of the Large complex (22, −6) is", ["15", "16", "22", "18"], "公式：EV(di) = Σ P(sj) × Vij（期望值）\n步驟 1：strong：0.75 × 22 = 16.5\n步驟 2：weak：0.25 × (−6) = −1.5\n步驟 3：EV = 16.5 + (−1.5) = 15\n結論：15。", ["16 = 22 + (−6)，沒乘機率。", "22 是最好的情況，沒考慮 weak。", "18 是 EVwPI（有完全資訊的期望值）。"]],
 [13, "PDC: best payoff under strong demand is 22, under weak demand is 6; P(strong) = 0.75. EV of the best decision without information is 15. What is the EVPI?", ["3", "18", "15", "1.5"], "【必背】EVPI = |EVwPI − EVwoPI|\n符號：EVwPI = 有完全資訊時的期望值（先知道 state 再選最好的）；EVwoPI = 沒資訊時最佳 EV\n步驟 1：strong 時選最好的 22、weak 時選最好的 6\n步驟 2：EVwPI = 0.75 × 22 + 0.25 × 6 = 16.5 + 1.5 = 18\n步驟 3：EVwoPI = 15（Large 的 EV）\n步驟 4：EVPI = 18 − 15 = 3\n結論：完全資訊最多值 3 百萬。", ["18 是 EVwPI，還沒減 15。", "15 是沒資訊時的 EV。", "1.5 只算了 weak 那一項 0.25 × 6。"]],
-[13, "The expected value of perfect information (EVPI) is equal to", ["the minimum expected opportunity loss", "the maximum expected value", "the expected value with sample information", "the efficiency of sample information"], "【必背】EVPI 的性質：EVPI = 最佳方案的 expected opportunity loss（EOL，最小的 EOL）\nPDC 驗證：Large 的 regret (0, 12) → EOL = 0.75 × 0 + 0.25 × 12 = 3 = EVPI ✓\n結論：the minimum expected opportunity loss。", ["最大 EV 是 EVwoPI（15），不是 EVPI。", "EVwSI 是有樣本資訊的期望值。", "Efficiency = EVSI/EVPI，不是 EVPI 本身。"]],
+[13, "The expected value of perfect information (EVPI) is equal to", ["the minimum expected opportunity loss", "the maximum expected value", "the expected value with sample information", "the efficiency of sample information"], "【必背】EVPI 的性質：EVPI = 最佳方案的 expected opportunity loss（EOL，最小的 EOL）\nPDC 驗證：Large 的 regret (0, 16) → EOL = 0.8 × 0 + 0.2 × 16 = 3.2 = EVPI ✓\n結論：the minimum expected opportunity loss。", ["最大 EV 是 EVwoPI（14.2），不是 EVPI。", "EVwSI 是有樣本資訊的期望值。", "Efficiency = EVSI/EVPI，不是 EVPI 本身。"]],
 [13, "The expected value of perfect information represents", ["the maximum amount a decision maker should be willing to pay for perfect information", "the expected value of the best decision", "the cost of a market research study", "the probability of the best state of nature"], "【必背】EVPI 的意思：完全資訊能讓期望值增加多少\n所以是你最多願意為「完美預測」付的錢，任何資訊（如市場調查）都不該付超過 EVPI\n結論：the maximum amount willing to pay for perfect information。", ["最佳決策的 EV 是 EVwoPI。", "市場調查成本跟 EVPI 不同，調查價值上限是 EVSI。", "EVPI 是金額，不是機率。"]],
-[13, "A risk profile for a decision alternative shows", ["the possible payoffs along with their associated probabilities", "the expected value of each state of nature", "the regret for each state of nature", "the sensitivity of the probabilities"], "Risk profile：某方案所有可能的 payoff 和各自機率（機率分配圖）\n例：Large → 22（0.75）、−6（0.25）\n結論：possible payoffs with their probabilities。", ["是各方案的 payoff 分配，不是各 state 的 EV。", "Regret 是 opportunity loss table。", "機率敏感度是 sensitivity analysis。"]],
+[13, "A risk profile for a decision alternative shows", ["the possible payoffs along with their associated probabilities", "the expected value of each state of nature", "the regret for each state of nature", "the sensitivity of the probabilities"], "Risk profile：某方案所有可能的 payoff 和各自機率（機率分配圖）\n例：Large → 20（0.8）、−9（0.2）\n結論：possible payoffs with their probabilities。", ["是各方案的 payoff 分配，不是各 state 的 EV。", "Regret 是 opportunity loss table。", "機率敏感度是 sensitivity analysis。"]],
 [13, "For PDC, EV(d1) = 3p + 6, EV(d2) = 13p + 3, EV(d3) = 28p − 6, where p = P(strong demand). The medium complex is optimal for", ["0.30 ≤ p ≤ 0.60", "0 ≤ p ≤ 0.30", "p ≥ 0.60", "0.60 ≤ p ≤ 0.90"], "方法：找兩條 EV 線相等的交點\n步驟 1：d1 = d2：3p + 6 = 13p + 3 → 3 = 10p → p = 0.30\n步驟 2：d2 = d3：13p + 3 = 28p − 6 → 9 = 15p → p = 0.60\n步驟 3：檢查 p = 0.5：d1 = 7.5、d2 = 9.5、d3 = 8 → Medium 最大 ✓\n結論：0.30 ≤ p ≤ 0.60 時 Medium 最佳。", ["p 很小時 weak 很可能 → Small（d1）最佳。", "p ≥ 0.60 時 Large 最佳。", "這一段在 0.60 以上，是 Large 的範圍。"]],
 [13, "Revised probabilities of the states of nature obtained after considering sample information are called", ["posterior probabilities", "prior probabilities", "joint probabilities", "conditional probabilities of the sample"], "名詞：\nPrior probability：沒做調查前的機率 P(s)\nPosterior probability：用樣本資訊（調查結果）修正後的 P(s | 結果)\n用 Bayes' theorem 算\n結論：posterior probabilities。", ["Prior 是修正之前的。", "Joint 是 P(結果 ∩ s)，是 Bayes 的中間步驟。", "P(結果 | s) 是 conditional（likelihood），是調查的準確度。"]],
 [13, "The expected value with sample information is 15.9, and the expected value without sample information is 15. The EVSI is", ["0.9", "15.9", "30.9", "3"], "【必背】EVSI = |EVwSI − EVwoSI|\n步驟：15.9 − 15 = 0.9\n意思：市場調查讓期望值增加 0.9 百萬\n結論：0.9。", ["15.9 是 EVwSI，還沒減。", "30.9 是相加，應該相減。", "3 是 EVPI。"]],
@@ -3075,7 +3075,7 @@ const Q=[
 [15, "A common criterion for choosing the order k of a moving average or the smoothing constant α is to", ["minimize the mean squared error (MSE)", "maximize the MAPE", "set k equal to the number of observations", "maximize the forecast error"], "方法：trial and error 試不同的 k 或 α，選讓 MSE 最小的那個\n結論：minimize the MSE。", ["MAPE 是誤差，應該越小越好，不是最大化。", "k = n 只會得到一個預測，沒有意義。", "誤差應該越小越好。"]],
 [15, "Moving averages, weighted moving averages, and exponential smoothing are most appropriate for a time series with", ["a horizontal pattern", "a strong linear trend", "strong seasonality", "a cyclical pattern only"], "觀念：MA、weighted MA、exponential smoothing 都是在追「平均水準」\n適合沒有明顯趨勢或季節性的 horizontal pattern\n有 trend 會一直落後（lag），有 seasonality 會抓不到\n結論：a horizontal pattern。", ["有強烈趨勢時這些方法會落後。", "強季節性需要其他方法。", "Cyclical 也不適合直接用。"]],
 [15, "The errors for three forecasts are 5, −2, and −4. The mean squared error is", ["15", "3.67", "−0.33", "45"], "公式：MSE = Σet² / 誤差個數\n步驟 1：平方：5² = 25、(−2)² = 4、(−4)² = 16\n步驟 2：總和 25 + 4 + 16 = 45\n步驟 3：45 ÷ 3 = 15\n結論：15。", ["3.67 是 MAE = (5 + 2 + 4)/3。", "−0.33 是 MFE = (5 − 2 − 4)/3。", "45 是平方和，忘了除以 3。"]],
-[15, "For the gasoline data, the naïve method gives MSE = 22.00 and the three-week moving average gives MSE = 11.22. Based on MSE,", ["the three-week moving average is more accurate", "the naïve method is more accurate", "both are equally accurate", "MSE cannot be compared"], "規則：MSE 越小 → 預測越準\n步驟：11.22 < 22.00 → 三週 moving average 較準\n結論：the three-week moving average is more accurate。", ["Naïve 的 MSE 22.00 比較大，比較不準。", "兩者 MSE 不同。", "同一份資料的 MSE 可以直接比較。"]],
+[15, "For a gasoline sales series, the naïve method gives MSE = 22.00 and the three-week moving average gives MSE = 11.22. Based on MSE,", ["the three-week moving average is more accurate", "the naïve method is more accurate", "both are equally accurate", "MSE cannot be compared"], "規則：MSE 越小 → 預測越準\n步驟：11.22 < 22.00 → 三週 moving average 較準\n結論：the three-week moving average is more accurate。", ["Naïve 的 MSE 22.00 比較大，比較不準。", "兩者 MSE 不同。", "同一份資料的 MSE 可以直接比較。"]],
 [15, "Exponential smoothing provides a forecast that is a weighted average of", ["all previous actual values, with weights decreasing for older observations", "only the last k observations, each with equal weight", "the last two observations only", "the forecast errors"], "展開：Ŷt+1 = αYt + α(1 − α)Yt−1 + α(1 − α)²Yt−2 + …\n・所有過去實際值都有權重\n・越舊的乘越多次 (1 − α)，權重越小\n結論：all previous values, with weights decreasing for older data。", ["等權重最近 k 期是 moving average。", "不只兩期，全部都有。", "是實際值的加權平均，不是誤差。"]],
 [15, "A weighted moving average requires that the weights", ["be nonnegative and sum to 1", "be equal to 1/k", "increase with the age of the data", "sum to k"], "Weighted moving average 的權重規則：非負、加總 = 1\n通常最近的權重較大，但這不是硬性規定\n權重全部 = 1/k 就變成一般 moving average\n結論：nonnegative and sum to 1。", ["1/k 只是特例（一般 MA）。", "通常是越新權重越大，不是越舊越大。", "加總是 1，不是 k。"]],
 [10, "In the EOQ model, if annual demand D increases by a factor of 4 while Co and Ch stay the same, the optimal order quantity Q*", ["doubles", "quadruples", "stays the same", "is halved"], "公式：Q* = √(2DCo/Ch)，Q* 跟 √D 成正比\n步驟：D 變成 4 倍 → Q* 變成 √4 = 2 倍\n結論：doubles。", ["Quadruples 是忘了平方根。", "D 在公式裡，所以 Q* 一定會變。", "D 在分子，D 變大 Q* 變大，不會減半。"]],
@@ -3103,7 +3103,7 @@ const Q=[
 [11, "Customers arrive at a rate of 24 per hour. Expressed per minute, λ equals", ["0.4", "2.5", "24", "0.24"], "步驟：1 小時 = 60 分鐘 → λ = 24 ÷ 60 = 0.4 人/分鐘\n陷阱：λ 和 μ 單位一定要一致才能代公式\n結論：0.4。", ["2.5 = 60/24，是平均到達間隔（分鐘），除反了。", "24 是每小時的數字，沒換算。", "0.24 是誤把 24 ÷ 100。"]],
 [11, "In an M/M/1 system with λ = 4 per hour and μ = 6 per hour, the average time in the system W is", ["0.5 hour", "0.33 hour", "2 hours", "0.17 hour"], "公式：Lq = λ²/(μ(μ − λ))、Wq = Lq/λ【必背 Little】、W = Wq + 1/μ\n步驟 1：Lq = 4²/(6 × 2) = 16/12 = 1.333\n步驟 2：Wq = 1.333 ÷ 4 = 0.333 小時\n步驟 3：W = 0.333 + 1/6 = 0.5 小時\n捷徑：M/M/1  W = 1/(μ − λ) = 1/(6 − 4) = 0.5\n結論：0.5 小時。", ["0.33 是 Wq（只算排隊）。", "2 是 L = λ/(μ − λ)（人數）。", "0.17 是服務時間 1/μ。"]],
 [11, "In any waiting line, L − Lq equals", ["the average number of units being served, λ/μ", "the probability of waiting", "the service rate", "zero"], "公式：L = Lq + λ/μ\n步驟：L − Lq = λ/μ = 平均正在被服務的人數\n（單一 server 時 λ/μ 也等於 server 忙的機率）\n結論：average number of units being served, λ/μ。", ["Pw 是機率，不是人數差（M/M/1 數值剛好相同，但意思不同）。", "服務率是 μ。", "只要有人在服務，L 就大於 Lq。"]],
-[11, "As the utilization factor λ/μ of an M/M/1 system approaches 1, the average length of the waiting line", ["increases dramatically", "decreases to zero", "stays constant", "equals 1"], "公式：Lq = λ²/(μ(μ − λ)) = ρ²/(1 − ρ)，ρ = λ/μ\n步驟：ρ → 1 → 分母 (1 − ρ) → 0 → Lq → 無限大\n例：ρ = 0.8 → Lq = 3.2；ρ = 0.9 → Lq = 8.1；ρ = 0.99 → Lq = 98\n結論：increases dramatically。", ["相反，越忙隊伍越長。", "會劇烈增加，不是常數。", "沒有理由等於 1。"]],
+[11, "As the utilization factor λ/μ of an M/M/1 system approaches 1, the average length of the waiting line", ["increases dramatically", "decreases to zero", "stays constant", "equals 1"], "公式：Lq = λ²/(μ(μ − λ)) = ρ²/(1 − ρ)，ρ = λ/μ\n步驟：ρ → 1 → 分母 (1 − ρ) → 0 → Lq → 無限大\n例：ρ = 0.75 → Lq = 2.25；ρ = 0.9 → Lq = 8.1；ρ = 0.99 → Lq = 98\n結論：increases dramatically。", ["相反，越忙隊伍越長。", "會劇烈增加，不是常數。", "沒有理由等於 1。"]],
 [11, "Adding more servers to a waiting line system will generally", ["increase service cost and decrease waiting cost", "decrease both service cost and waiting cost", "increase both service cost and waiting cost", "have no effect on waiting cost"], "觀念（Figure 11.4）：\n・server 多 → 服務成本 csk 上升\n・server 多 → 排隊變短 → 等候成本 cwL 下降\n・總成本呈 U 形，最低點就是最佳 server 數\n結論：increase service cost and decrease waiting cost。", ["服務成本一定上升（多請人）。", "等候成本會下降。", "等候成本會受影響。"]],
 [11, "For the Burger Dome problem (cw = $12, cs = $18), a three-server system has L = 0.8189. Its total hourly cost is about", ["$63.83", "$47.43", "$66.00", "$27.83"], "公式：TC = cwL + csk\n步驟 1：等候成本 cwL = 12 × 0.8189 = 9.83\n步驟 2：服務成本 csk = 18 × 3 = 54\n步驟 3：TC = 9.83 + 54 = $63.83/小時\n比較：兩個 server $47.43 較便宜，所以不用加到三個\n結論：$63.83。", ["$47.43 是兩個 server 的成本。", "$66.00 是一個 server 的成本。", "$27.83 = 9.83 + 18，服務成本只算了一個 server（應該 18 × 3 = 54）。"]],
 [11, "Using the table of P0 values for multiple-server systems, you need", ["the ratio λ/μ and the number of servers k", "only λ", "only the number of servers", "Lq and Wq"], "觀念：M/M/k 的 P0 公式很長，課本附表直接查\n表格：列（row）= λ/μ，欄（column）= server 數 k\n結論：the ratio λ/μ and the number of servers k。", ["只有 λ 不夠，還要 μ 和 k。", "還要 λ/μ。", "Lq、Wq 是用 P0 算出來的，不是查表的輸入。"]],
@@ -3112,16 +3112,16 @@ const Q=[
 [11, "In the multiple-server model, the probability that an arriving unit has to wait, Pw, equals", ["the probability that all k servers are busy", "λ/μ", "1 − P0 for any k", "Lq/L"], "觀念：多個 server 時，來的人要等 ⇔ k 個 server 全部都在忙\n所以 Pw = P(所有 k 個 server 都忙)，要用 M/M/k 的 Pw 公式（考卷會給）\n結論：the probability that all k servers are busy。", ["λ/μ 是 M/M/1 的 Pw，多 server 時不適用。", "1 − P0 是「系統有人」，但有人不代表全部 server 都忙。", "Lq/L 不是機率定義。"]],
 [12, "In a simulation model, a set of values generated for the random variables is called a", ["trial", "scenario analysis", "parameter", "replenishment level"], "定義：trial = 為所有隨機變數產生一組值，再算出一次結果\n例：Sanotronics 一次 trial = 一組（人工、零件、需求）→ 一個利潤\n結論：trial。", ["Scenario analysis 是 what-if 的 base/worst/best case。", "Parameter 是已知固定的輸入。", "Replenishment level 是 Butler 的決策變數 Q。"]],
 [12, "In the Butler inventory simulation, the replenishment level Q is a", ["controllable input (decision variable)", "random variable", "output measure", "probability distribution"], "Simulation 的輸入分兩種：\n・controllable input（可控制，決策變數）：管理者自己決定，例如補貨量 Q\n・probabilistic input（隨機變數）：例如需求 D\n結論：Q 是 controllable input。", ["需求 D 才是 random variable。", "Output 是淨利、service level。", "Q 是一個值，不是分配。"]],
-[12, "Using Excel's VLOOKUP with the last argument TRUE in a simulation means", ["approximate match: return the row with the largest lower bound ≤ the random number", "exact match only", "the lookup table is sorted in descending order", "the function returns TRUE or FALSE"], "VLOOKUP 最後一個引數：\nTRUE = approximate match：找「≤ 要找的值的最大值」那一列\nFALSE = exact match\n所以第一欄要放遞增的區間下限（0, 0.15, 0.35, 0.65, 0.9）\n結論：approximate match。", ["Exact match 是 FALSE。", "TRUE 要求遞增排序，不是遞減。", "VLOOKUP 回傳的是指定欄的值，不是 TRUE/FALSE。"]],
+[12, "Using Excel's VLOOKUP with the last argument TRUE in a simulation means", ["approximate match: return the row with the largest lower bound ≤ the random number", "exact match only", "the lookup table is sorted in descending order", "the function returns TRUE or FALSE"], "VLOOKUP 最後一個引數：\nTRUE = approximate match：找「≤ 要找的值的最大值」那一列\nFALSE = exact match\n所以第一欄要放遞增的區間下限（0, 0.1, 0.3, 0.7, 0.9）\n結論：approximate match。", ["Exact match 是 FALSE。", "TRUE 要求遞增排序，不是遞減。", "VLOOKUP 回傳的是指定欄的值，不是 TRUE/FALSE。"]],
 [12, "A random number of 0.35 is generated for the labor cost distribution with intervals [0.15, 0.35) for $49 and [0.35, 0.65) for $50. The simulated labor cost is", ["$50", "$49", "$48", "$51"], "規則：區間左閉右開 [下限, 上限)\n步驟：0.35 不屬於 [0.15, 0.35)（不含 0.35），屬於 [0.35, 0.65)\n結論：$50。", ["$49 的區間不包含 0.35。", "$48 的區間是 [0, 0.15)。", "$51 的區間是 [0.65, 0.9)。"]],
 [12, "In the Butler simulation with Q = 120 over four months with demands 95, 132, 120, and 108, the service level is about", ["97.4%", "91.7%", "100%", "75.0%"], "公式：Service level = 總賣出 ÷ 總需求\n步驟 1：每月賣出 = MIN(需求, 120)：95、120、120、108\n步驟 2：總賣出 = 95 + 120 + 120 + 108 = 443\n步驟 3：總需求 = 95 + 132 + 120 + 108 = 455\n步驟 4：443 ÷ 455 = 0.974 = 97.4%\n結論：97.4%。", ["91.7% 是 Q = 120 長期模擬的結果，不是這四個月。", "100% 忽略了第二個月缺 12 個。", "75.0% = 3/4，是「沒缺貨的月份」比例，service level 要看數量。"]],
-[12, "In the Butler simulation, why does the standard deviation of monthly net profit increase as the replenishment level increases?", ["More inventory brings more sales in high-demand months but more holding cost in low-demand months", "Demand becomes more variable", "The gross profit per unit increases", "The shortage cost increases"], "觀念：Q 越大\n・需求高的月份：能賣更多 → 利潤更高\n・需求低的月份：剩更多 → 持有成本更高 → 利潤更低\n好月更好、壞月更壞 → 利潤波動（標準差）變大\n結論：more sales in high-demand months but more holding cost in low-demand months。", ["需求分配沒有改變。", "每單位毛利固定 $60。", "缺貨成本每單位固定 $25。"]],
+[12, "In the Butler simulation, why does the standard deviation of monthly net profit increase as the replenishment level increases?", ["More inventory brings more sales in high-demand months but more holding cost in low-demand months", "Demand becomes more variable", "The gross profit per unit increases", "The shortage cost increases"], "觀念：Q 越大\n・需求高的月份：能賣更多 → 利潤更高\n・需求低的月份：剩更多 → 持有成本更高 → 利潤更低\n好月更好、壞月更壞 → 利潤波動（標準差）變大\n結論：more sales in high-demand months but more holding cost in low-demand months。", ["需求分配沒有改變。", "每單位毛利固定 $50。", "缺貨成本每單位固定 $30。"]],
 [12, "In the Black Sheep Scarves simulation, the waiting time of a scarf equals", ["service start time minus arrival time", "completion time minus arrival time", "service time", "interarrival time"], "公式：Waiting time = Service start time − Arrival time\n（System time = Completion time − Arrival time，是等待 + 服務）\n結論：start time minus arrival time。", ["Completion − Arrival 是系統時間（含服務）。", "Service time 是被檢查的時間，不是等待。", "Interarrival time 是兩次到達的間隔。"]],
 [12, "The time a scarf spends in the system equals", ["completion time minus arrival time", "start time minus arrival time", "service time plus interarrival time", "completion time of the previous scarf"], "公式：Time in system = Completion time − Arrival time = 等待時間 + 服務時間\n結論：completion time minus arrival time。", ["Start − Arrival 只是等待時間。", "到達間隔跟系統時間無關。", "前一位的完成時間不是他自己的系統時間。"]],
 [12, "In a 10-scarf simulation, the total waiting time is 9.0 minutes and 6 scarves waited. The average waiting time per scarf is", ["0.90 minute", "1.5 minutes", "9.0 minutes", "0.6 minute"], "公式：平均等待時間 = 總等待時間 ÷ 全部件數\n步驟：9.0 ÷ 10 = 0.90 分鐘\n陷阱：沒等的 4 件等待時間 = 0，也要算進平均\n結論：0.90 分鐘。", ["1.5 = 9.0 ÷ 6，只除有等待的件數。", "9.0 是總和，沒有平均。", "0.6 = 6/10 是「需要等待的機率」。"]],
 [12, "One advantage of simulation over the analytical waiting line formulas of Chapter 11 is that simulation", ["can capture transient-period behavior and use any distributions", "always gives exact steady-state results", "does not require random numbers", "guarantees the optimal number of servers"], "比較：\n・Ch11 公式：只描述 steady state，且只適用特定分配（Poisson、exponential 等）\n・Simulation：可以看 transient period，任何分配都能用\n結論：can capture transient-period behavior and use any distributions。", ["Simulation 是估計值，不是精確解。", "Simulation 一定要用隨機數。", "Simulation 不保證最佳。"]],
 [12, "With interarrival times uniform(0, 6) and inspection times normal(2.4, 0.4) minutes, adding a second quality inspector in the Black Sheep Scarves simulation reduces the probability of waiting from 0.62 to about", ["0.09", "0.31", "0.80", "0.00"], "先知道：0.09 沒有公式可以直接算，是電腦模擬很多條圍巾後「數」出來的\n公式：P(wait) = 有等到的件數 ÷ 總件數\n步驟 1：隨機產生到達間隔 = 6*RAND()、檢查時間 = NORM.INV(RAND(),2.4,0.4)\n步驟 2：到達時間 = 前一條到達 + 間隔\n步驟 3：開始時間 = MAX(到達, 兩位檢查員中較早有空的時間)\n步驟 4：等待 = 開始 − 到達，大於 0 就算「有等」\n步驟 5：完成 = 開始 + 檢查時間，再做下一條\n小例子（5 條圍巾，兩位檢查員 A、B）：\n|#|到達|A 有空|B 有空|開始|完成|等待\n|1|1.8|0|0|1.8 (A)|4.7|0\n|2|3.2|4.7|0|3.2 (B)|5.4|0\n|3|8.3|4.7|5.4|8.3 (A)|10.7|0\n|4|8.9|10.7|5.4|8.9 (B)|11.4|0\n|5|9.8|10.7|11.4|10.7 (A)|12.8|0.9\n5 條有 1 條要等 → 1 ÷ 5 = 0.2。同樣 5 條只有一位檢查員時是 3 ÷ 5 = 0.6\n5 條太少、看運氣；跑很多條後穩定在一位約 0.62、兩位約 0.09\n考試判斷：兩位都在忙才要等，很少發生，所以降超過一半，但不會是 0\n[[ch12-wait|看完整教學和一位檢查員的表格]]\n[[ch12-qsim|自己按按鈕跑模擬]]\n結論：約 0.09。", ["0.31 = 0.62 ÷ 2，以為人數加倍機率就減半，實際降更多。", "0.80 是一位 inspector 的 utilization，比原本的等待機率還高，不合理。", "隨機到達還是可能兩位都在忙，不會是 0。"]],
-[12, "Which statement describes risk analysis in simulation?", ["Quantifying the likelihood and magnitude of an undesirable outcome", "Finding the optimal value of a decision variable", "Computing the base-case scenario", "Verifying the spreadsheet formulas"], "Risk analysis：量化不好結果（例如虧損）發生的可能性和嚴重程度\n例：Sanotronics 虧損機率約 0.061，最差可能虧多少\n結論：Quantifying the likelihood and magnitude of an undesirable outcome。", ["Simulation 不是最佳化。", "Base case 是 what-if analysis 的一部分。", "檢查公式是 verification。"]],
+[12, "Which statement describes risk analysis in simulation?", ["Quantifying the likelihood and magnitude of an undesirable outcome", "Finding the optimal value of a decision variable", "Computing the base-case scenario", "Verifying the spreadsheet formulas"], "Risk analysis：量化不好結果（例如虧損）發生的可能性和嚴重程度\n例：Sanotronics 虧損機率約 0.078，最差可能虧多少\n結論：Quantifying the likelihood and magnitude of an undesirable outcome。", ["Simulation 不是最佳化。", "Base case 是 what-if analysis 的一部分。", "檢查公式是 verification。"]],
 [13, "States of nature in a decision problem should be", ["mutually exclusive and collectively exhaustive", "controlled by the decision maker", "equally likely", "the same as decision alternatives"], "States of nature 要：\n・mutually exclusive（不會同時發生兩個）\n・collectively exhaustive（一定會發生其中一個）\n所以機率加總 = 1\n結論：mutually exclusive and collectively exhaustive。", ["State 是決策者無法控制的。", "不需要機率相等。", "State 和方案是兩回事。"]],
 [13, "Cost table (minimize): d1 (100, 130), d2 (120, 110), d3 (90, 170). The conservative (minimax) approach selects", ["d2", "d1", "d3", "d1 or d3"], "成本表（越小越好）：\n|方案|s1|s2\n|d1|100|130\n|d2|120|110\n|d3|90|170\nConservative（最小化 → minimax）：每方案先取最壞（最大成本），再挑最小\n步驟 1：各方案最大成本：d1 130、d2 120、d3 170\n步驟 2：取最小 → 120 → d2\n結論：d2。", ["d1 最壞是 130 > 120。", "d3 最壞是 170。", "d1 和 d3 都比 d2 差。"]],
 [13, "Cost table (minimize): d1 (100, 130), d2 (120, 110), d3 (90, 170). The optimistic (minimin) approach selects", ["d3", "d1", "d2", "none"], "成本表（越小越好）：\n|方案|s1|s2\n|d1|100|130\n|d2|120|110\n|d3|90|170\nOptimistic（最小化 → minimin）：每方案取最好（最小成本），再挑最小\n步驟 1：各方案最小成本：d1 100、d2 110、d3 90\n步驟 2：取最小 → 90 → d3\n結論：d3。", ["d1 最好是 100 > 90。", "d2 最好是 110。", "一定能選出一個。"]],
@@ -3140,7 +3140,7 @@ const Q=[
 [13, "The outcome resulting from a specific combination of a decision alternative and a state of nature is called a", ["payoff", "state of nature", "chance node", "prior probability"], "Payoff（consequence）：選了方案 i 又遇到 state j 時的結果，可以是利潤、成本或時間\n寫成 Vij\n結論：payoff。", ["State 是無法控制的情況本身。", "Chance node 是決策樹符號。", "Prior probability 是 state 的機率。"]],
 [13, "A problem has 3 decision alternatives and 2 states of nature. How many payoffs does its payoff table contain?", ["6", "5", "3", "9"], "Payoff table：每一格 = 一個（方案, state）組合\n步驟：3 個方案 × 2 個 state = 6 格\n結論：6（決策樹最右邊也有 6 個末端）。", ["5 = 3 + 2，應該相乘。", "3 只算方案數。", "9 = 3 × 3，state 只有 2 個。"]],
 [13, "In a decision tree, the branches leaving a decision node correspond to", ["decision alternatives", "states of nature", "probabilities", "payoffs"], "決策樹：□ decision node 出去的分支 = 你能選的方案（decision alternatives）\n○ chance node 出去的分支才是 states of nature\n結論：decision alternatives。", ["States of nature 是 chance node 的分支。", "機率標在 chance node 的分支上。", "Payoff 在最右端。"]],
-[15, "The mean forecast error (MFE) for the naïve method on the gasoline data is 0.36. This positive value indicates the method tends to", ["underforecast", "overforecast", "forecast perfectly", "be unbiased in every period"], "公式：et = Yt − Ŷt；MFE = 誤差平均\n步驟：MFE = 0.36 > 0 → 平均來說實際 > 預測 → 預測偏低\n結論：underforecast。", ["Overforecast 會讓 MFE 為負。", "MFE ≠ 0，不是完全準確。", "MFE 只看平均偏差，不能說每期都無偏。"]],
+[15, "The mean forecast error (MFE) for the naïve method on a gasoline sales series is 0.36. This positive value indicates the method tends to", ["underforecast", "overforecast", "forecast perfectly", "be unbiased in every period"], "公式：et = Yt − Ŷt；MFE = 誤差平均\n步驟：MFE = 0.36 > 0 → 平均來說實際 > 預測 → 預測偏低\n結論：underforecast。", ["Overforecast 會讓 MFE 為負。", "MFE ≠ 0，不是完全準確。", "MFE 只看平均偏差，不能說每期都無偏。"]],
 [15, "With n = 15 observations and a four-week moving average, the number of forecast errors used to compute MSE is", ["11", "15", "14", "4"], "觀念：k 期 moving average 前 k 期沒有預測（資料不夠）\n第一個預測是第 k + 1 期 → 誤差個數 = n − k\n步驟：15 − 4 = 11\n結論：11。", ["15 是全部觀測值，但前 4 期沒有預測。", "14 是 naïve（k = 1）的誤差個數。", "4 是 k。"]],
 [15, "MAPE is computed by dividing each forecast error by", ["the actual value of the time series in that period", "the forecast for that period", "the mean of the time series", "the number of periods"], "公式：percentage error = (et / Yt) × 100；MAPE = |percentage error| 的平均\n分母是當期「實際值」Yt\n結論：the actual value in that period。", ["分母是實際值，不是預測值。", "不是全體平均。", "期數是最後求平均時才除。"]],
 [15, "For exponential smoothing with α = 0.3, the weight given to Y2 when computing Ŷ4 (with Ŷ1 = Y1) is", ["0.21", "0.3", "0.49", "0.09"], "展開（Ŷ1 = Y1、Ŷ2 = Y1）：\nŶ3 = αY2 + (1 − α)Y1\nŶ4 = αY3 + (1 − α)Ŷ3 = αY3 + α(1 − α)Y2 + (1 − α)²Y1\n步驟：Y2 的權重 = α(1 − α) = 0.3 × 0.7 = 0.21\n（檢查：0.3 + 0.21 + 0.49 = 1 ✓）\n結論：0.21。", ["0.3 是 Y3（最新）的權重 α。", "0.49 是 Y1 的權重 (1 − α)²。", "0.09 = α²，公式錯。"]],
