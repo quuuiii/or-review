@@ -114,6 +114,11 @@ button.ghost{background:var(--soft);color:var(--ink)}
 footer{color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin:12px 0}
+.fs>div{border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;min-height:84px;font-size:17px}
+.fs>div>span{margin:auto;white-space:nowrap}
+.fsym summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue);font-weight:500}
+.fsym p{margin:.2em 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -126,7 +131,7 @@ footer{color:var(--mut);font-size:14px}
 </div>
 </header>
 <nav id="navOR"><div class="scroll">
-<a href="#home">總覽</a><a href="#ch10">Ch10 存貨</a><a href="#ch11">Ch11 等候線</a><a href="#ch12">Ch12 模擬</a><a href="#ch13">Ch13 決策</a><a href="#ch15">Ch15 預測</a><a href="#formulas">公式表</a><a href="#quiz">練習題</a>
+<a href="#home">總覽</a><a href="#ch10">Ch10 存貨</a><a href="#ch11">Ch11 等候線</a><a href="#ch12">Ch12 模擬</a><a href="#ch13">Ch13 決策</a><a href="#ch15">Ch15 預測</a><a href="#sheet">考卷公式（無名稱）</a><a href="#formulas">公式對照（有名稱）</a><a href="#quiz">練習題</a>
 </div></nav>
 <nav id="navMK" hidden><div class="scroll">
 <a href="#mk">總覽</a><a href="#mk-w7">W7 區隔與目標</a><a href="#mk-w11">W11 價值與定位</a><a href="#mk-w13">W13 產品</a><a href="#mk-w14">W14 服務</a><a href="#mk-quiz">練習題</a>
@@ -161,7 +166,7 @@ $$P(s_i\mid I)=\frac{P(I\mid s_i)\,P(s_i)}{\sum_j P(I\mid s_j)\,P(s_j)}$$
 <li>先讀每章「重點」+ 跑一次例題計算器，確認自己算得出課本數字。</li>
 <li>每章做完練習題，答錯的會自動進「錯題」。</li>
 <li>考前兩天做「模擬考 40 題」，再刷錯題。</li>
-<li>考前一晚看公式表：練習「看公式認模型」。</li>
+<li>考前一晚看<a href="#sheet">考卷公式（無名稱）</a>：每條都要說得出是什麼，再用<a href="#formulas">有名稱的對照表</a>對答案。</li>
 </ol>
 </div>
 </div></section>
@@ -1141,6 +1146,15 @@ $$\hat Y_{t+1}=\alpha Y_t+(1-\alpha)\hat Y_t=\hat Y_t+\alpha e_t$$
 </div>
 </div>
 <p><a href="#quiz" data-ch="15">做 Ch15 練習題 →</a></p>
+</div></section>
+
+<!-- NAMELESS SHEET -->
+<section data-view="sheet" class="band"><div class="wrap">
+<h2>考卷公式（無名稱）</h2>
+<p>照考卷的樣子，只有公式、沒有名稱。看到每一條，試著說出它是什麼、什麼時候用。想對答案就看<a href="#formulas">有名稱的公式對照表</a>。</p>
+<p class="note">這是依課本考試範圍整理的，老師實際附的公式、順序和寫法可能不同。左邊如果本來是英文名稱或縮寫，這裡只留右邊的算式。</p>
+<div class="box red"><b>這裡沒有、一定要自己背的四個：</b>Little's flow equations（包含移項後的寫法）、EVPI、EVSI、Bayes' theorem。內容在<a href="#home">總覽</a>。</div>
+<div id="fsheet"></div>
 </div></section>
 
 <!-- FORMULAS -->
@@ -2802,11 +2816,16 @@ $('t15').innerHTML=`<table><tr><th>t</th><th>Y<sub>t</sub></th><th>Forecast</th>
 $('rhoBars').innerHTML=[0.5,0.75,0.9,0.95].map(r=>{const v=r*r/(1-r);return`<div><span>ρ = ${r}</span><i style="width:${v/18.05*100}%"></i><span>${f(v,2)}</span></div>`}).join('');
 /* formula table */
 const FT=[
+['Annual holding cost per unit',"C_h=IC",'持有成本率 × 單位成本','10'],
 ['EOQ',"Q^*=\\sqrt{2DC_o/C_h}",'只有 D、Co、Ch','10'],
 ['EOQ total cost',"TC=\\tfrac12QC_h+\\tfrac DQC_o",'½Q 平均存貨','10'],
 ['Reorder point',"r=dm",'d 每日需求 × lead time','10'],
 ['Cycle time',"T=250Q^*/D",'工作天數','10'],
+['Maximum inventory (production lot size)',"(1-d/p)Q",'d/p 等於 D/P','10'],
+['Length of a production run',"t=Q/p",'批量 ÷ 每日產量','10'],
+['Production lot size total cost',"TC=\\tfrac12(1-\\tfrac DP)QC_h+\\tfrac DQC_o",'EOQ 總成本多了 (1 − D/P)','10'],
 ['Production lot size',"Q^*=\\sqrt{\\dfrac{2DC_o}{(1-D/P)C_h}}",'出現 (1 − D/P)','10'],
+['Planned shortages total cost',"TC=\\tfrac{(Q-S)^2}{2Q}C_h+\\tfrac DQC_o+\\tfrac{S^2}{2Q}C_b",'三項，最後一項有 Cb','10'],
 ['Planned shortages Q*',"Q^*=\\sqrt{\\dfrac{2DC_o}{C_h}\\Big(\\dfrac{C_h+C_b}{C_b}\\Big)}",'出現 Cb','10'],
 ['Planned backorders S*',"S^*=Q^*\\Big(\\dfrac{C_h}{C_h+C_b}\\Big)",'S 是缺貨量','10'],
 ['Reorder point with backorders',"r=dm-S^*",'減掉 S','10'],
@@ -2816,28 +2835,56 @@ const FT=[
 ['Exponential service time',"P(T\\le t)=1-e^{-\\mu t}",'e 的 −μt 次方','11'],
 ['M/M/1 P0',"P_0=1-\\lambda/\\mu",'','11'],
 ['M/M/1 Lq',"L_q=\\dfrac{\\lambda^2}{\\mu(\\mu-\\lambda)}",'λ² 除以 μ(μ−λ)','11'],
+['Average number in system L',"L=L_q+\\lambda/\\mu",'M/M/1 和 M/M/k 都能用','11'],
+['M/M/1 Pw',"P_w=\\lambda/\\mu",'到達要等的機率','11'],
 ['M/M/1 Pn',"P_n=(\\lambda/\\mu)^nP_0",'','11'],
 ['M/M/k P0',"P_0=\\Big[\\sum_{n=0}^{k-1}\\tfrac{(\\lambda/\\mu)^n}{n!}+\\tfrac{(\\lambda/\\mu)^k}{k!}\\tfrac{k\\mu}{k\\mu-\\lambda}\\Big]^{-1}",'有 Σ 與 kμ','11'],
 ['M/M/k Lq',"L_q=\\dfrac{(\\lambda/\\mu)^k\\lambda\\mu}{(k-1)!(k\\mu-\\lambda)^2}P_0",'(k−1)!','11'],
+['M/M/k Pw',"P_w=\\tfrac1{k!}(\\tfrac\\lambda\\mu)^k(\\tfrac{k\\mu}{k\\mu-\\lambda})P_0",'1/k! 開頭','11'],
+['M/M/k Pn (n ≤ k)',"P_n=\\tfrac{(\\lambda/\\mu)^n}{n!}P_0",'除以 n!','11'],
+['M/M/k Pn (n > k)',"P_n=\\tfrac{(\\lambda/\\mu)^n}{k!\\,k^{(n-k)}}P_0",'有 k 的 (n−k) 次方','11'],
 ['Little\'s flow equations ★必背',"L=\\lambda W,\\; L_q=\\lambda W_q",'考卷不給','11'],
 ['Time relationship',"W=W_q+1/\\mu",'','11'],
 ['Waiting line total cost',"TC=c_wL+c_sk",'cw、cs','11'],
 ['Sanotronics profit',"\\text{Profit}=(p-c_l-c_p)d-c_a",'','12'],
 ['Uniform random value',"a+(b-a)\\times\\text{RAND()}",'','12'],
+['Normal random value',"\\text{NORM.INV(RAND(), }\\mu,\\ \\sigma)",'平均和標準差','12'],
 ['Regret',"R_{ij}=|V_j^*-V_{ij}|",'最佳減該格','13'],
+['State probabilities sum to 1',"\\sum_jP(s_j)=1",'只有機率，沒有 V','13'],
 ['Expected value',"EV(d_i)=\\sum_jP(s_j)V_{ij}",'','13'],
 ['EVPI ★必背',"\\text{EVPI}=|\\text{EVwPI}-\\text{EVwoPI}|",'考卷不給','13'],
 ['EVSI ★必背',"\\text{EVSI}=|\\text{EVwSI}-\\text{EVwoSI}|",'考卷不給','13'],
 ['Efficiency of sample info',"E=\\dfrac{\\text{EVSI}}{\\text{EVPI}}\\times100",'','13'],
 ['Bayes\' theorem ★必背',"P(s_i|I)=\\dfrac{P(I|s_i)P(s_i)}{\\sum_jP(I|s_j)P(s_j)}",'考卷不給','13'],
 ['Forecast error',"e_t=Y_t-\\hat Y_t",'','15'],
+['MFE',"\\sum e_t/(n-k)",'沒有絕對值也沒有平方','15'],
 ['MAE',"\\sum|e_t|/(n-k)",'絕對值','15'],
 ['MSE',"\\sum e_t^2/(n-k)",'平方','15'],
 ['MAPE',"\\sum|e_t/Y_t|\\times100/(n-k)",'除以 Yt','15'],
 ['Moving average',"\\hat Y_{t+1}=\\tfrac1k\\sum(\\text{most recent }k)",'除以 k','15'],
 ['Weighted moving average',"\\hat Y_{t+1}=w_tY_t+w_{t-1}Y_{t-1}+\\cdots",'w 權重','15'],
-['Exponential smoothing',"\\hat Y_{t+1}=\\alpha Y_t+(1-\\alpha)\\hat Y_t",'α','15']];
+['Exponential smoothing',"\\hat Y_{t+1}=\\alpha Y_t+(1-\\alpha)\\hat Y_t",'α','15'],
+['Exponential smoothing (error form)',"\\hat Y_{t+1}=\\hat Y_t+\\alpha e_t",'舊預測加上 α 倍誤差','15']];
 document.querySelector('#ftable tbody').innerHTML=FT.map(r=>`<tr><td>${r[0].includes('必背')?r[0].replace(' ★必背','')+'<span class="tag">必背</span>':r[0]}<br><span class="note">Ch${r[3]}</span></td><td>\\(${r[1]}\\)</td><td>${r[2]}</td></tr>`).join('');
+
+/* nameless exam sheet: [chapter, formulas, input symbols]. No names here on purpose; Little's flow, EVPI, EVSI and Bayes are left out (must be memorized) */
+const FS=[
+['10',["C_h=IC","TC=\\frac12QC_h+\\frac DQC_o","Q^*=\\sqrt{\\frac{2DC_o}{C_h}}","r=dm","T=\\frac{250\\,Q^*}{D}",
+"\\Big(1-\\frac dp\\Big)Q","t=\\frac Qp","TC=\\frac12\\Big(1-\\frac DP\\Big)QC_h+\\frac DQC_o","Q^*=\\sqrt{\\frac{2DC_o}{(1-D/P)\\,C_h}}",
+"TC=\\frac{(Q-S)^2}{2Q}C_h+\\frac DQC_o+\\frac{S^2}{2Q}C_b","Q^*=\\sqrt{\\frac{2DC_o}{C_h}\\Big(\\frac{C_h+C_b}{C_b}\\Big)}","S^*=Q^*\\Big(\\frac{C_h}{C_h+C_b}\\Big)","r=dm-S^*",
+"TC=\\frac Q2C_h+\\frac DQC_o+DC","P(\\text{demand}\\le Q^*)=\\frac{c_u}{c_u+c_o}"],
+"D、d：每年、每天的需求｜P、p：每年、每天的產量｜Q：一次訂購或生產的數量｜S：缺貨補單的數量｜C：單位成本｜I：年持有成本率｜C_h：每單位每年的持有成本｜C_o：每次訂購或開工的成本｜C_b：每單位每年的缺貨補單成本｜m：lead time（天）｜250：每年工作天數｜c_u：少訂一單位的損失｜c_o：多訂一單位的損失"],
+['11',["P(x)=\\frac{\\lambda^xe^{-\\lambda}}{x!}","P(T\\le t)=1-e^{-\\mu t}","P_0=1-\\frac\\lambda\\mu","L_q=\\frac{\\lambda^2}{\\mu(\\mu-\\lambda)}","L=L_q+\\frac\\lambda\\mu","W=W_q+\\frac1\\mu","P_w=\\frac\\lambda\\mu","P_n=\\Big(\\frac\\lambda\\mu\\Big)^nP_0",
+"P_0=\\frac1{\\displaystyle\\sum_{n=0}^{k-1}\\frac{(\\lambda/\\mu)^n}{n!}+\\frac{(\\lambda/\\mu)^k}{k!}\\Big(\\frac{k\\mu}{k\\mu-\\lambda}\\Big)}","L_q=\\frac{(\\lambda/\\mu)^k\\lambda\\mu}{(k-1)!\\,(k\\mu-\\lambda)^2}P_0","P_w=\\frac1{k!}\\Big(\\frac\\lambda\\mu\\Big)^k\\Big(\\frac{k\\mu}{k\\mu-\\lambda}\\Big)P_0","P_n=\\frac{(\\lambda/\\mu)^n}{n!}P_0\\quad(n\\le k)","P_n=\\frac{(\\lambda/\\mu)^n}{k!\\,k^{(n-k)}}P_0\\quad(n>k)","TC=c_wL+c_sk"],
+"λ：平均每單位時間到達數｜μ：每個 server 平均每單位時間服務數｜k：server 數｜n：系統內人數｜x：某段時間的到達數｜T：一位顧客的服務時間｜e：2.71828｜c_w：每位顧客每單位時間的等候成本｜c_s：每個 server 每單位時間的成本"],
+['12',["(p-c_l-c_p)\\times d-c_a","a+(b-a)\\times\\text{RAND()}","\\text{NORM.INV(RAND(), }\\mu,\\ \\sigma)"],
+"p：每單位售價｜c_l：每單位人工成本｜c_p：每單位零件成本｜d：需求量｜c_a：管理與廣告費用｜a、b：下限、上限｜μ、σ：平均、標準差｜RAND()：0 到 1 之間的隨機數"],
+['13',["R_{ij}=\\lvert V_j^*-V_{ij}\\rvert","\\sum_{j=1}^NP(s_j)=1","\\sum_{j=1}^NP(s_j)V_{ij}","\\frac{\\text{EVSI}}{\\text{EVPI}}\\times100"],
+"d_i：第 i 個方案｜s_j：第 j 個 state of nature｜N：state 的個數｜V_ij：選 d_i 且發生 s_j 的 payoff｜V_j*：s_j 那一欄最好的 payoff｜P(s_j)：s_j 發生的機率"],
+['15',["e_t=Y_t-\\hat Y_t","\\frac{\\sum\\limits_{t=k+1}^ne_t}{n-k}","\\frac{\\sum\\limits_{t=k+1}^n\\lvert e_t\\rvert}{n-k}","\\frac{\\sum\\limits_{t=k+1}^ne_t^2}{n-k}","\\frac{\\sum\\limits_{t=k+1}^n\\left\\lvert\\Big(\\dfrac{e_t}{Y_t}\\Big)100\\right\\rvert}{n-k}",
+"\\hat Y_{t+1}=\\frac{Y_{t-k+1}+\\cdots+Y_{t-1}+Y_t}{k}","\\begin{aligned}\\hat Y_{t+1}=\\,&w_tY_t+w_{t-1}Y_{t-1}\\\\&+\\cdots+w_{t-k+1}Y_{t-k+1}\\end{aligned}","\\hat Y_{t+1}=\\alpha Y_t+(1-\\alpha)\\hat Y_t","\\hat Y_{t+1}=\\hat Y_t+\\alpha e_t"],
+"Y_t：第 t 期的實際值｜Ŷ_t：第 t 期的預測值｜n：總期數｜k：前面沒有預測值的期數，或計算時用的最近期數｜w_t：第 t 期的權重｜α：0 到 1 之間的常數"]];
+$('fsheet').innerHTML=FS.map(([c,a,y])=>`<h3>Ch${c}</h3><div class="fs">${a.map(x=>`<div><span>\\(\\displaystyle ${x.replace(/</g,'&lt;')}\\)</span></div>`).join('')}</div><details class="fsym"><summary>忘記符號代表什麼？點開看</summary>${y.split('｜').map(x=>`<p>${x.replace(/([A-Za-zŶ])_([a-z]+)/g,'$1<sub>$2</sub>')}</p>`).join('')}</details>`).join('');
 
 /* questions: [ch, question, [correct, wrong...], explanation] */
 const Q=[
