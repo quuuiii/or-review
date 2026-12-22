@@ -654,7 +654,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li>Parts cost：<b>uniform</b>(90,120) → 90 + 30×RAND。RAND = 0.6130 → $108.39。</li>
 <li>Demand：<b>normal</b>(16000, 4000) → NORM.INV(RAND(),16000,4000)。RAND = 0.7257 → 18,400。</li>
 </ul>
-<p>模擬結果（跑很多次的長期值）：mean profit ≈ $785,000、std ≈ $517,000、P(loss) ≈ <strong>0.061</strong>。只跑 1000 trials 會在這附近小幅變動。</p>
+<p>模擬結果（跑很多次的長期值）：mean profit ≈ $785,000、std ≈ $517,000、P(loss) ≈ <strong>0.061</strong>。只跑 1000 trials 會在這附近小幅變動。P(loss) = 虧損的 trial 數 ÷ 總 trial 數，例如 1000 次有 61 次虧損 → 0.061。</p>
 </div>
 <div class="box">
 <h3>Excel 函數一定要會</h3>
@@ -688,6 +688,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li><strong>Service level</strong> = 總銷售量 ÷ 總需求</li>
 </ul>
 <p>Q = 120：平均約 $6,230、service level 91.7%（最大利潤 $7,200 在 D = Q 時）。Q = 150：最高平均 <b>約 $6,700</b>、service level 98.8% → 選 150。Q 越大，利潤標準差越大、service level 越高。</p>
+<p class="note">這些平均值是模擬很多個月得到的：每個月用 <code>=NORM.INV(RAND(),120,25)</code> 產生需求，照下面的步驟算利潤，最後取平均。</p>
 <p class="note">例：Q = 120、D = 95 → 60(95) − 12(25) = $5,400。</p>
 <div class="box">
 <h3>Butler 一個月的利潤（一步一步）</h3>
@@ -710,8 +711,56 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li>Completion(i) = Start(i) + ST</li>
 <li>System time(i) = Completion(i) − Arrival(i)</li>
 </ol>
-<p>前 100 件當 <strong>startup (warm-up) period</strong> 排除（避開 transient）。一個 inspector：P(wait) ≈ 0.62、平均等 1.78 分（超過 1 分鐘標準）、utilization ≈ 0.80；兩個 inspector：P(wait) ≈ 0.09、平均等 0.08 分。</p>
+<p>前 100 件當 <strong>startup (warm-up) period</strong> 排除（避開 transient）。一個 inspector：P(wait) ≈ 0.62、平均等 1.78 分（超過 1 分鐘標準）、utilization ≈ 0.80；兩個 inspector：P(wait) ≈ 0.09、平均等 0.08 分。這些是模擬跑出來的，<a href="#ch12-wait">看怎麼來的 →</a></p>
 </div>
+</div>
+<div class="box" id="ch12-wait">
+<h3>0.62 和 0.09 是怎麼來的？（一步一步）</h3>
+<p><b>先講結論：</b>這兩個數字<b>沒有公式可以直接算</b>，是讓電腦模擬很多條圍巾之後「數」出來的。Ch11 的 M/M/k 公式不能用，因為那要 Poisson 到達、exponential 服務，這題是 uniform 和 normal（硬套會得到 0.80 和 0.23，都不對）。</p>
+<p><b>P(wait) = 有等到的件數 ÷ 總件數。</b>下面用 5 條圍巾手算一次，電腦做的事完全一樣，只是件數很多。</p>
+<ol class="step">
+<li><b>產生隨機值：</b>到達間隔 IAT <code>=6*RAND()</code>；檢查時間 ST <code>=NORM.INV(RAND(),2.4,0.4)</code></li>
+<li><b>到達時間：</b>前一條的到達時間 + IAT。例：第 2 條 1.8 + 1.4 = 3.2</li>
+<li><b>開始時間：</b>一位檢查員 = MAX(到達, 前一條完成)；兩位檢查員 = MAX(到達, <b>兩人中較早有空的時間</b>)</li>
+<li><b>等待：</b>開始 − 到達。大於 0 就算「有等」</li>
+<li><b>完成時間：</b>開始 + ST，更新那位檢查員有空的時間，再做下一條</li>
+</ol>
+<h3>一位檢查員</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>IAT</th><th>到達</th><th>ST</th><th>開始</th><th>完成</th><th>等待</th></tr></thead>
+<tr><td>1</td><td>1.8</td><td>1.8</td><td>2.9</td><td>1.8</td><td>4.7</td><td>0</td></tr>
+<tr><td>2</td><td>1.4</td><td>3.2</td><td>2.2</td><td>4.7</td><td>6.9</td><td><b>1.5</b></td></tr>
+<tr><td>3</td><td>5.1</td><td>8.3</td><td>2.4</td><td>8.3</td><td>10.7</td><td>0</td></tr>
+<tr><td>4</td><td>0.6</td><td>8.9</td><td>2.5</td><td>10.7</td><td>13.2</td><td><b>1.8</b></td></tr>
+<tr><td>5</td><td>0.9</td><td>9.8</td><td>2.1</td><td>13.2</td><td>15.3</td><td><b>3.4</b></td></tr>
+</table></div>
+<p>5 條有 3 條要等 → P(wait) = 3 ÷ 5 = <b>0.6</b></p>
+<h3>同樣 5 條，改成兩位檢查員 A、B</h3>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>到達</th><th>A 有空</th><th>B 有空</th><th>誰做</th><th>開始</th><th>完成</th><th>等待</th></tr></thead>
+<tr><td>1</td><td>1.8</td><td>0</td><td>0</td><td>A</td><td>1.8</td><td>4.7</td><td>0</td></tr>
+<tr><td>2</td><td>3.2</td><td>4.7</td><td>0</td><td>B</td><td>3.2</td><td>5.4</td><td>0</td></tr>
+<tr><td>3</td><td>8.3</td><td>4.7</td><td>5.4</td><td>A</td><td>8.3</td><td>10.7</td><td>0</td></tr>
+<tr><td>4</td><td>8.9</td><td>10.7</td><td>5.4</td><td>B</td><td>8.9</td><td>11.4</td><td>0</td></tr>
+<tr><td>5</td><td>9.8</td><td>10.7</td><td>11.4</td><td>A</td><td>10.7</td><td>12.8</td><td><b>0.9</b></td></tr>
+</table></div>
+<p>第 5 條到的時候（9.8）A、B 都在忙，要等到 A 在 10.7 有空 → 等 10.7 − 9.8 = 0.9。只有 1 條要等 → P(wait) = 1 ÷ 5 = <b>0.2</b></p>
+<p><b>為什麼不是 0.09？</b>5 條太少，結果很看運氣。件數多了就會穩定在一位約 <b>0.62</b>、兩位約 <b>0.09</b>。Excel 最後一格：<code>=COUNTIF(等待欄,"&gt;0")/COUNT(等待欄)</code>，並去掉前 100 條。</p>
+<p><b>考試怎麼辦：</b>紙筆算不出 0.09。會手算的是小表格（算 Start、Wait，再數幾條有等）；若題目問長期模擬結果，就看題目給的模擬輸出。選項判斷：多一位檢查員後，等待機率會降<b>超過一半</b>，但不會變成 0。</p>
+</div>
+<div class="calc" id="ch12-qsim">
+<h3>動手跑：Black Sheep Scarves 排隊模擬</h3>
+<p class="note">同一批圍巾，分別給一位和兩位檢查員做。每按一次就換一批隨機數。</p>
+<div class="fields">
+<div><label for="q12n">圍巾件數（另先跑 100 件暖機）</label><input id="q12n" type="number" value="10000" min="5" max="100000"></div>
+<div><label for="q12a">到達間隔 U(0, ?)</label><input id="q12a" type="number" value="6" step="0.5"></div>
+<div><label for="q12m">檢查時間平均</label><input id="q12m" type="number" value="2.4" step="0.1"></div>
+<div><label for="q12s">檢查時間標準差</label><input id="q12s" type="number" value="0.4" step="0.1"></div>
+<div style="align-self:end"><button id="runq12" type="button">再跑一次 (F9)</button></div>
+</div>
+<div class="out" id="oq12"></div>
+<p class="note">統計中的前 10 條（時間從暖機後開始看）：</p>
+<div class="scroll" id="tq12"></div>
 </div>
 <div class="box">
 <b>Verification vs validation</b>：<b>Verification</b> = 確認程式／試算表邏輯正確（debug）；<b>Validation</b> = 確認模型能代表真實系統。<b>優點</b>：好懂、可處理解析公式不適用的情況、可測試不同政策而不動到真實系統。<b>缺點</b>：建模耗時、不保證最佳解、依賴輸入分配的正確性。
@@ -759,7 +808,7 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <tr><td>3</td><td>5.1</td><td>8.3</td><td>8.3</td><td>0</td><td>2.4</td><td>10.7</td><td>2.4</td></tr>
 </table></div>
 <p>10 件的結果：總等待 9.0 → 平均 0.90 分；總系統時間 33.4 → 平均 3.34 分；10 件中 6 件要等；最後完成時間 29.5 分。10 件太少，不能下結論 → 跑 1000 件。</p>
-<p><b>Utilization</b> = server 忙碌時間 ÷ 總時間（一個 inspector 約 0.80）。</p>
+<p><b>Utilization</b> = server 忙碌時間 ÷ 總時間（一個 inspector 約 0.80；這個可以手算：平均檢查 2.4 ÷ 平均間隔 3 = 0.80）。</p>
 </div>
 </div>
 <div class="grid2">
@@ -2791,6 +2840,20 @@ const bins=[];for(let b=-1.5e6;b<3.5e6;b+=5e5)bins.push(b);const cnt=bins.map(b=
 $('h12').innerHTML=bins.map((b,i)=>`<div><span>${f(b/1e6,1)}M ~ ${f((b+5e5)/1e6,1)}M</span><i class="${b<0?'neg':''}" style="width:${cnt[i]/mx*100}%"></i><span>${cnt[i]}</span></div>`).join('')}
 $('run12').addEventListener('click',c12);['i12n','i12mu','i12sd'].forEach(i=>$(i).addEventListener('change',c12));c12();
 
+/* ch12 waiting line sim: same scarves, one vs two inspectors */
+function cq12(){const n=Math.min(100000,Math.max(5,Math.round(num('q12n'))||5)),a=num('q12a'),m=num('q12m'),sd=num('q12s');
+if(!(a>0&&m>0&&sd>=0)){$('oq12').innerHTML=tile('—','請輸入正數');$('tq12').innerHTML='';return}
+let t=0,f1=0,A=0,B=0,w1=0,w2=0,s1=0,s2=0;const rows=[];
+for(let i=0;i<n+100;i++){const st=Math.max(0,m+sd*ninv(Math.random()||1e-9));t+=a*Math.random();
+const b1=Math.max(t,f1);f1=b1+st;
+const useA=A<=B,b2=Math.max(t,useA?A:B);if(useA)A=b2+st;else B=b2+st;
+if(i<100)continue;
+const x=b1-t,y=b2-t;if(x>0)w1++;if(y>0)w2++;s1+=x;s2+=y;
+if(rows.length<10)rows.push(`<tr><td>${i-99}</td><td>${f(t,1)}</td><td>${f(st,1)}</td><td>${x>0?'<b>'+f(x,2)+'</b>':0}</td><td>${useA?'A':'B'}</td><td>${y>0?'<b>'+f(y,2)+'</b>':0}</td></tr>`)}
+$('oq12').innerHTML=tile(f(w1/n,3),`一位 P(wait) = ${f(w1)} ÷ ${f(n)}`)+tile(f(w2/n,3),`兩位 P(wait) = ${f(w2)} ÷ ${f(n)}`)+tile(f(s1/n,2),'一位 平均等待（分）')+tile(f(s2/n,2),'兩位 平均等待（分）');
+$('tq12').innerHTML=`<table><thead><tr><th>#</th><th>到達</th><th>ST</th><th>一位：等待</th><th>兩位：誰做</th><th>兩位：等待</th></tr></thead><tbody>${rows.join('')}</tbody></table>`}
+$('runq12').addEventListener('click',cq12);['q12n','q12a','q12m','q12s'].forEach(i=>$(i).addEventListener('change',cq12));cq12();
+
 /* ch13 calc */
 function c13(){const V=[[num('i13a'),num('i13b')],[num('i13c'),num('i13d')],[num('i13e'),num('i13f')]],p=num('i13p'),q=1-p,nm=['d1','d2','d3'];
 const ev=V.map(r=>p*r[0]+q*r[1]),best=(a,fn)=>a.indexOf(fn(...a));
@@ -2955,7 +3018,7 @@ const Q=[
 [12, "The process of determining that the computer procedure performing the simulation calculations is logically correct is called", ["verification", "validation", "calibration", "optimization"], "Verification（驗證程式）：確認電腦程式／試算表的邏輯是正確的（debug）\nValidation（驗證模型）：確認模型能代表真實系統\n記法：verification = 程式寫對了嗎；validation = 模型像真的嗎\n結論：verification。", ["Validation 是檢查模型是否代表真實系統。", "Calibration 不是本章名詞。", "Optimization 是找最佳解。"]],
 [12, "Validation of a simulation model refers to", ["ensuring that the model provides an accurate representation of the real system", "checking the spreadsheet for formula errors", "choosing the number of trials", "finding the optimal solution"], "Validation：確認模型準確代表真實系統，需要分析師和管理者都同意\n對比 verification：只是檢查程式公式有沒有寫錯\n結論：accurate representation of the real system。", ["檢查公式錯誤是 verification。", "Trial 數多少不是 validation。", "Simulation 不保證最佳解。"]],
 [12, "Which statement about simulation is correct?", ["Simulation does not guarantee an optimal solution", "Simulation always finds the optimal decision", "Simulation cannot handle uncertainty", "Simulation requires Poisson arrivals"], "觀念：simulation 是 descriptive（描述性）方法，只能比較你測過的方案\n它不是 optimization technique，不保證找到最佳解\n結論：Simulation does not guarantee an optimal solution。", ["Simulation 不是最佳化，不保證最佳。", "Simulation 正是用來處理不確定性。", "任何分配都可以模擬，不限 Poisson。"]],
-[12, "Using a replenishment level of 150 instead of 120 in the Butler simulation (gross profit $60, holding $12, shortage $25, demand normal with mean 120 and standard deviation 25) results in", ["higher average profit and a higher service level", "lower average profit and a higher service level", "higher average profit and a lower service level", "no change in profit"], "模擬結果（跑很多個月的長期平均）：\nQ = 120：平均利潤約 $6,230、service level 91.7%\nQ = 150：平均利潤約 $6,700（最高）、service level 98.8%\n步驟：150 比 120 → 利潤 ↑、service level ↑\n直覺：少賣一個損失 60 + 25 = 85，多放一個只花 12，所以多備一點貨划算\n結論：higher average profit and a higher service level。", ["利潤其實上升了。", "Service level 也上升了。", "利潤有改變。"]],
+[12, "Using a replenishment level of 150 instead of 120 in the Butler simulation (gross profit $60, holding $12, shortage $25, demand normal with mean 120 and standard deviation 25) results in", ["higher average profit and a higher service level", "lower average profit and a higher service level", "higher average profit and a lower service level", "no change in profit"], "模擬結果（跑很多個月的長期平均，不是用一條公式算的）：\n怎麼來的：每個月用 NORM.INV(RAND(),120,25) 產生需求 → 算當月利潤 → 重複很多個月 → 取平均\nQ = 120：平均利潤約 $6,230、service level 91.7%\nQ = 150：平均利潤約 $6,700（最高）、service level 98.8%\n步驟：150 比 120 → 利潤 ↑、service level ↑\n直覺：少賣一個損失 60 + 25 = 85，多放一個只花 12，所以多備一點貨划算\n結論：higher average profit and a higher service level。", ["利潤其實上升了。", "Service level 也上升了。", "利潤有改變。"]],
 [12, "Which key can be pressed in Excel to recalculate the worksheet and generate a new set of random values?", ["F9", "F4", "F2", "Ctrl + Z"], "Excel：F9 = Calculate Now，重算整張工作表，所有 RAND() 都會產生新值\n結論：F9。", ["F4 是切換絕對/相對參照（$）。", "F2 是編輯儲存格。", "Ctrl + Z 是復原。"]],
 [13, "PDC payoffs ($ millions): Small (9, 6), Medium (16, 3), Large (22, −6) for strong and weak demand. Which alternative does the optimistic approach recommend?", ["Large complex", "Small complex", "Medium complex", "Cannot be determined"], "PDC payoff table（百萬元）：\n|方案|Strong s1|Weak s2\n|Small d1|9|6\n|Medium d2|16|3\n|Large d3|22|−6\nOptimistic approach（maximax，求最大利潤時）：每個方案先挑「最好的情況」，再從中挑最大\n步驟 1：各方案最大 payoff：Small 9、Medium 16、Large 22\n步驟 2：最大中取最大 → 22 → Large\n結論：Large complex。", ["Small 是 conservative 的答案。", "Medium 是 minimax regret 的答案。", "不需要機率就可以決定。"]],
 [13, "PDC payoffs: Small (9, 6), Medium (16, 3), Large (22, −6). Which alternative does the conservative approach recommend?", ["Small complex", "Medium complex", "Large complex", "Medium or Large"], "PDC payoff table（百萬元）：\n|方案|Strong s1|Weak s2\n|Small d1|9|6\n|Medium d2|16|3\n|Large d3|22|−6\nConservative approach（maximin，求最大利潤時）：每個方案先假設「最壞的情況」，再從中挑最好\n步驟 1：各方案最小 payoff：Small 6、Medium 3、Large −6\n步驟 2：最小中取最大 → 6 → Small\n結論：Small complex。", ["Medium 是 minimax regret 的答案。", "Large 是 optimistic 的答案，它最壞會虧 6。", "Medium 的最小值 3 < Small 的 6。"]],
@@ -3041,7 +3104,7 @@ const Q=[
 [12, "The time a scarf spends in the system equals", ["completion time minus arrival time", "start time minus arrival time", "service time plus interarrival time", "completion time of the previous scarf"], "公式：Time in system = Completion time − Arrival time = 等待時間 + 服務時間\n結論：completion time minus arrival time。", ["Start − Arrival 只是等待時間。", "到達間隔跟系統時間無關。", "前一位的完成時間不是他自己的系統時間。"]],
 [12, "In a 10-scarf simulation, the total waiting time is 9.0 minutes and 6 scarves waited. The average waiting time per scarf is", ["0.90 minute", "1.5 minutes", "9.0 minutes", "0.6 minute"], "公式：平均等待時間 = 總等待時間 ÷ 全部件數\n步驟：9.0 ÷ 10 = 0.90 分鐘\n陷阱：沒等的 4 件等待時間 = 0，也要算進平均\n結論：0.90 分鐘。", ["1.5 = 9.0 ÷ 6，只除有等待的件數。", "9.0 是總和，沒有平均。", "0.6 = 6/10 是「需要等待的機率」。"]],
 [12, "One advantage of simulation over the analytical waiting line formulas of Chapter 11 is that simulation", ["can capture transient-period behavior and use any distributions", "always gives exact steady-state results", "does not require random numbers", "guarantees the optimal number of servers"], "比較：\n・Ch11 公式：只描述 steady state，且只適用特定分配（Poisson、exponential 等）\n・Simulation：可以看 transient period，任何分配都能用\n結論：can capture transient-period behavior and use any distributions。", ["Simulation 是估計值，不是精確解。", "Simulation 一定要用隨機數。", "Simulation 不保證最佳。"]],
-[12, "With interarrival times uniform(0, 6) and inspection times normal(2.4, 0.4) minutes, adding a second quality inspector in the Black Sheep Scarves simulation reduces the probability of waiting from 0.62 to about", ["0.09", "0.31", "0.80", "0.00"], "模擬結果：\n一位 inspector：P(wait) ≈ 0.62\n兩位 inspector：P(wait) ≈ 0.09，平均等待約 0.08 分鐘\n觀念：兩位都在忙才需要等，這很少發生，所以降幅遠超過一半\n結論：約 0.09。", ["0.31 = 0.62 ÷ 2，以為人數加倍機率就減半，實際降更多。", "0.80 是一位 inspector 的 utilization，比原本的等待機率還高，不合理。", "隨機到達還是可能兩位都在忙，不會是 0。"]],
+[12, "With interarrival times uniform(0, 6) and inspection times normal(2.4, 0.4) minutes, adding a second quality inspector in the Black Sheep Scarves simulation reduces the probability of waiting from 0.62 to about", ["0.09", "0.31", "0.80", "0.00"], "先知道：0.09 沒有公式可以直接算，是電腦模擬很多條圍巾後「數」出來的\n公式：P(wait) = 有等到的件數 ÷ 總件數\n步驟 1：隨機產生到達間隔 = 6*RAND()、檢查時間 = NORM.INV(RAND(),2.4,0.4)\n步驟 2：到達時間 = 前一條到達 + 間隔\n步驟 3：開始時間 = MAX(到達, 兩位檢查員中較早有空的時間)\n步驟 4：等待 = 開始 − 到達，大於 0 就算「有等」\n步驟 5：完成 = 開始 + 檢查時間，再做下一條\n小例子（5 條圍巾，兩位檢查員 A、B）：\n|#|到達|A 有空|B 有空|開始|完成|等待\n|1|1.8|0|0|1.8 (A)|4.7|0\n|2|3.2|4.7|0|3.2 (B)|5.4|0\n|3|8.3|4.7|5.4|8.3 (A)|10.7|0\n|4|8.9|10.7|5.4|8.9 (B)|11.4|0\n|5|9.8|10.7|11.4|10.7 (A)|12.8|0.9\n5 條有 1 條要等 → 1 ÷ 5 = 0.2。同樣 5 條只有一位檢查員時是 3 ÷ 5 = 0.6\n5 條太少、看運氣；跑很多條後穩定在一位約 0.62、兩位約 0.09\n考試判斷：兩位都在忙才要等，很少發生，所以降超過一半，但不會是 0\n[[ch12-wait|看完整教學和一位檢查員的表格]]\n[[ch12-qsim|自己按按鈕跑模擬]]\n結論：約 0.09。", ["0.31 = 0.62 ÷ 2，以為人數加倍機率就減半，實際降更多。", "0.80 是一位 inspector 的 utilization，比原本的等待機率還高，不合理。", "隨機到達還是可能兩位都在忙，不會是 0。"]],
 [12, "Which statement describes risk analysis in simulation?", ["Quantifying the likelihood and magnitude of an undesirable outcome", "Finding the optimal value of a decision variable", "Computing the base-case scenario", "Verifying the spreadsheet formulas"], "Risk analysis：量化不好結果（例如虧損）發生的可能性和嚴重程度\n例：Sanotronics 虧損機率約 0.061，最差可能虧多少\n結論：Quantifying the likelihood and magnitude of an undesirable outcome。", ["Simulation 不是最佳化。", "Base case 是 what-if analysis 的一部分。", "檢查公式是 verification。"]],
 [13, "States of nature in a decision problem should be", ["mutually exclusive and collectively exhaustive", "controlled by the decision maker", "equally likely", "the same as decision alternatives"], "States of nature 要：\n・mutually exclusive（不會同時發生兩個）\n・collectively exhaustive（一定會發生其中一個）\n所以機率加總 = 1\n結論：mutually exclusive and collectively exhaustive。", ["State 是決策者無法控制的。", "不需要機率相等。", "State 和方案是兩回事。"]],
 [13, "Cost table (minimize): d1 (100, 130), d2 (120, 110), d3 (90, 170). The conservative (minimax) approach selects", ["d2", "d1", "d3", "d1 or d3"], "成本表（越小越好）：\n|方案|s1|s2\n|d1|100|130\n|d2|120|110\n|d3|90|170\nConservative（最小化 → minimax）：每方案先取最壞（最大成本），再挑最小\n步驟 1：各方案最大成本：d1 130、d2 120、d3 170\n步驟 2：取最小 → 120 → d2\n結論：d2。", ["d1 最壞是 130 > 120。", "d3 最壞是 170。", "d1 和 d3 都比 d2 差。"]],
@@ -3597,7 +3660,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function fmtExpl(q,mine){const L=String(q[3]).split('\n');let h='<div class="xb">',tb=[];
 const flush=()=>{if(tb.length){h+='<div class="xt"><table><thead><tr>'+tb[0].map(c=>`<th>${esc(c)}</th>`).join('')+'</tr></thead><tbody>'+tb.slice(1).map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';tb=[]}};
 L.forEach(l=>{if(l.startsWith('|')){tb.push(l.slice(1).split('|'));return}flush();if(!l.trim())return;
-let t=esc(l).replace(/【必背】/g,'<span class="tag">必背</span> ');const m=t.match(/^([^：]{1,14})：/);if(m&&!m[1].includes('<'))t=`<b>${m[1]}：</b>`+t.slice(m[0].length);
+let t=esc(l).replace(/【必背】/g,'<span class="tag">必背</span> ');t=t.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g,'<a href="#$1">$2 →</a>');const m=t.match(/^([^：]{1,14})：/);if(m&&!m[1].includes('<'))t=`<b>${m[1]}：</b>`+t.slice(m[0].length);
 h+=`<p${/^結論/.test(l)?' class="xc"':''}>${t}</p>`});flush();h+='</div>';
 if(q[4]){h+='<div class="xw"><b>其他選項為什麼錯</b><ul>'+q[2].slice(1).map((o,j)=>`<li${o===mine?' class="mine"':''}><b>✗ ${esc(o)}</b>${o===mine?' <span class="tag">你選的</span>':''}<br>${esc(q[4][j]||'')}</li>`).join('')+'</ul></div>'}
 return h}
@@ -3676,13 +3739,13 @@ $('mixBars').innerHTML=[['Pure tangible good',95],['Good + services',75],['Hybri
 /* routing */
 const views=[...document.querySelectorAll('section[data-view]')].map(s=>s.dataset.view);
 const SUB={or:'Ch10 Inventory · Ch11 Waiting Lines · Ch12 Simulation · Ch13 Decision Analysis · Ch15 Forecasting。重點、公式、例題、計算器、英文選擇題。',ob:'Ch1–7 個人層次 · Ch9–14 群體層次 · Ch16–17 組織層次。重點、對照表、考試陷阱、英文選擇題。',mk:'W7 Segmentation &amp; Targeting · W11 Value Proposition &amp; Positioning · W13 Products · W14 Services。重點、對照表、考試陷阱、英文選擇題。'};
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home',c=v.startsWith('mk')?'mk':v.startsWith('ob')?'ob':'or';
+function route(){const h=location.hash.slice(1),sub=views.includes(h)||!/^ch12-/.test(h)?null:$(h),v=sub?sub.closest('section[data-view]').dataset.view:views.includes(h)?h:'home',c=v.startsWith('mk')?'mk':v.startsWith('ob')?'ob':'or';
 document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
 $('navOR').hidden=c!=='or';$('navMK').hidden=c!=='mk';$('navOB').hidden=c!=='ob';$('cOR').setAttribute('aria-current',String(c==='or'));$('cMK').setAttribute('aria-current',String(c==='mk'));$('cOB').setAttribute('aria-current',String(c==='ob'));
 $('htitle').textContent={or:'作業研究期末複習',mk:'行銷學期末複習',ob:'組織行為期末複習'}[c];$('hsub').innerHTML=SUB[c];
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const a=document.querySelector(`nav a[href="#${v}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'});
-if(v==='quiz')orQ.ensure();if(v==='mk-quiz')mkQ.ensure();if(v==='ob-quiz')obQ.ensure();window.scrollTo(0,0)}
+if(v==='quiz')orQ.ensure();if(v==='mk-quiz')mkQ.ensure();if(v==='ob-quiz')obQ.ensure();window.scrollTo(0,0);if(sub)sub.scrollIntoView()}
 document.querySelectorAll('a[data-ch]').forEach(a=>a.addEventListener('click',()=>orQ.start(a.dataset.ch)));
 document.querySelectorAll('a[data-ob]').forEach(a=>a.addEventListener('click',()=>obQ.start(a.dataset.ob)));
 document.querySelectorAll('a[data-mk]').forEach(a=>a.addEventListener('click',()=>mkQ.start(a.dataset.mk)));
