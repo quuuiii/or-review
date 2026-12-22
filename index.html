@@ -619,6 +619,7 @@ $$TC=c_wL+c_sk$$
 <!-- CH12 -->
 <section data-view="ch12" class="band"><div class="wrap">
 <h2>Ch12 Simulation <span class="tag">唯一考 Excel</span></h2>
+<p><a href="#ch12-wait">排隊模擬的等待機率（0.62、0.09）怎麼算：從隨機數開始一步一步 →</a></p>
 <p>Simulation 用隨機產生的輸入（random variables）跑很多次 trial，得到輸出的機率分配，用來做 <strong>risk analysis</strong>（不良結果的機率與大小）。注意：simulation <strong>不是 optimization</strong>，不保證最佳解。</p>
 <div class="grid2">
 <div>
@@ -725,6 +726,21 @@ $$\text{Profit}=(p-c_l-c_p)\,d-c_a$$
 <li><b>等待：</b>開始 − 到達。大於 0 就算「有等」</li>
 <li><b>完成時間：</b>開始 + ST，更新那位檢查員有空的時間，再做下一條</li>
 </ol>
+<h3>先把隨機數換成時間</h3>
+<p>RAND() 會給一個 0 到 1 的數。每條圍巾用兩個：一個換成到達間隔，一個換成檢查時間。</p>
+<ul>
+<li><b>到達間隔 Uniform(0, 6)：</b>0 + (6 − 0) × 隨機數。例：6 × 0.3000 = 1.8 分</li>
+<li><b>檢查時間 Normal(2.4, 0.4)：</b>把隨機數當成「左邊累積機率」，查常態表得到 z，再算 平均 + z × 標準差。例：0.8944 對應 z = 1.25 → 2.4 + 1.25 × 0.4 = 2.9 分。Excel 直接寫 <code>=NORM.INV(0.8944,2.4,0.4)</code></li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>隨機數 1</th><th>到達間隔 IAT</th><th>隨機數 2</th><th>z</th><th>檢查時間 ST</th></tr></thead>
+<tr><td>1</td><td>0.3000</td><td>6 × 0.3000 = <b>1.8</b></td><td>0.8944</td><td>1.25</td><td>2.4 + 0.4 × (1.25) = <b>2.9</b></td></tr>
+<tr><td>2</td><td>0.2333</td><td>6 × 0.2333 = <b>1.4</b></td><td>0.3085</td><td>−0.5</td><td>2.4 + 0.4 × (−0.5) = <b>2.2</b></td></tr>
+<tr><td>3</td><td>0.8500</td><td>6 × 0.8500 = <b>5.1</b></td><td>0.5000</td><td>0</td><td>2.4 + 0.4 × (0) = <b>2.4</b></td></tr>
+<tr><td>4</td><td>0.1000</td><td>6 × 0.1000 = <b>0.6</b></td><td>0.5987</td><td>0.25</td><td>2.4 + 0.4 × (0.25) = <b>2.5</b></td></tr>
+<tr><td>5</td><td>0.1500</td><td>6 × 0.1500 = <b>0.9</b></td><td>0.2266</td><td>−0.75</td><td>2.4 + 0.4 × (−0.75) = <b>2.1</b></td></tr>
+</table></div>
+<p class="note">隨機數小於 0.5 → z 是負的 → 比平均快；大於 0.5 → 比平均慢。接下來兩張表就用這些 IAT 和 ST。</p>
 <h3>一位檢查員</h3>
 <div class="scroll"><table>
 <thead><tr><th>#</th><th>IAT</th><th>到達</th><th>ST</th><th>開始</th><th>完成</th><th>等待</th></tr></thead>
